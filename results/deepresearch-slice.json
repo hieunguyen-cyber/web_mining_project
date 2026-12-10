@@ -1,0 +1,953 @@
+{
+  "snapshot": "snapshot:b4fe79c781ccb15222ee024a",
+  "model": "lexical-nli-en/1",
+  "generator": "extractive-v1",
+  "retriever": "tfidf-lsa-v1",
+  "budget": {
+    "calls": 5,
+    "pages": 10,
+    "batch": 2,
+    "tokens": 12000,
+    "seconds": 90,
+    "cost_limit": 0,
+    "search_price": 0,
+    "page_price": 0,
+    "coverage_weight": 1,
+    "independence_weight": 0.8,
+    "conflict_weight": 1.2,
+    "cost_weight": 0.15,
+    "redundancy_weight": 0.45,
+    "min_gain": 0.12
+  },
+  "k": 10,
+  "repeats": 3,
+  "summary": {
+    "ampwm": {
+      "cited_publishers": 1,
+      "cited_origin_groups": 1,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 3,
+      "pages_admitted": 3,
+      "retrieval_tokens": 8068,
+      "latency_seconds": 0.7117190969875082,
+      "estimated_cost": 0.0
+    },
+    "hybrid": {
+      "cited_publishers": 1,
+      "cited_origin_groups": 1,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 3,
+      "pages_admitted": 3,
+      "retrieval_tokens": 8068,
+      "latency_seconds": 0.5399323890063291,
+      "estimated_cost": 0.0
+    },
+    "multiquery": {
+      "cited_publishers": 1,
+      "cited_origin_groups": 1,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 3,
+      "pages_admitted": 3,
+      "retrieval_tokens": 8068,
+      "latency_seconds": 0.7693602216507619,
+      "estimated_cost": 0.0
+    },
+    "storm": {
+      "cited_publishers": 1,
+      "cited_origin_groups": 1,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 2,
+      "pages_admitted": 2,
+      "retrieval_tokens": 6161,
+      "latency_seconds": 0.3105183333779375,
+      "estimated_cost": 0.0
+    },
+    "graphrag": {
+      "cited_publishers": 1,
+      "cited_origin_groups": 1,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 3,
+      "pages_admitted": 3,
+      "retrieval_tokens": 8068,
+      "latency_seconds": 0.7741218053270131,
+      "estimated_cost": 0.0
+    },
+    "confidence": {
+      "cited_publishers": 1,
+      "cited_origin_groups": 1,
+      "audit_completeness": 1.0,
+      "search_calls": 1,
+      "pages_fetched": 2,
+      "pages_admitted": 2,
+      "retrieval_tokens": 6161,
+      "latency_seconds": 0.3878169030261536,
+      "estimated_cost": 0.0
+    }
+  },
+  "paired_bootstrap": {
+    "hybrid": {
+      "cited_publishers": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 1,
+        "difference": 0.17178670798117912,
+        "ci95": [
+          0.17178670798117912,
+          0.17178670798117912
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "multiquery": {
+      "cited_publishers": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 1,
+        "difference": -0.05764112466325366,
+        "ci95": [
+          -0.05764112466325366,
+          -0.05764112466325366
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "storm": {
+      "cited_publishers": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 1,
+        "difference": 1,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 1,
+        "difference": 1,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 1,
+        "difference": 1907,
+        "ci95": [
+          1907.0,
+          1907.0
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 1,
+        "difference": 0.40120076360957074,
+        "ci95": [
+          0.40120076360957074,
+          0.40120076360957074
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "graphrag": {
+      "cited_publishers": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 1,
+        "difference": -0.0624027083395049,
+        "ci95": [
+          -0.0624027083395049,
+          -0.0624027083395049
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "confidence": {
+      "cited_publishers": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 1,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 1,
+        "difference": 4,
+        "ci95": [
+          4.0,
+          4.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 1,
+        "difference": 1,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 1,
+        "difference": 1,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 1,
+        "difference": 1907,
+        "ci95": [
+          1907.0,
+          1907.0
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 1,
+        "difference": 0.3239021939613546,
+        "ci95": [
+          0.3239021939613546,
+          0.3239021939613546
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 1,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "targets": {},
+  "rows": [
+    {
+      "task": "deepresearch/test/68",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.4867054589558393,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "hybrid",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.47761599998921156,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "multiquery",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.6586656660074368,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "storm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 6161,
+        "latency_seconds": 0.23596600000746548,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "graphrag",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.694350125035271,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "confidence",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 6161,
+        "latency_seconds": 0.2706610840978101,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "hybrid",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.6868193750269711,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "multiquery",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.8682214160216972,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "storm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 6161,
+        "latency_seconds": 0.36539058305788785,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "graphrag",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.8380327499471605,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "confidence",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 6161,
+        "latency_seconds": 0.3512350410455838,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "ampwm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.745730541064404,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "multiquery",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.7811935829231516,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "storm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 6161,
+        "latency_seconds": 0.3301984170684591,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "graphrag",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.7899825409986079,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "confidence",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 6161,
+        "latency_seconds": 0.5415545839350671,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "ampwm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.9027212909422815,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "deepresearch/test/68",
+      "variant": "hybrid",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": null,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": null,
+        "independent_evidence_recall": null,
+        "evidence_per_search": null,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": null,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 8068,
+        "latency_seconds": 0.4553617920028046,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    }
+  ]
+}

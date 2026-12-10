@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "pilot-01",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do night bus extensions have on waiting time for shift workers?",
+    "perspectives": {
+      "stakeholder": "shift workers",
+      "methodological": "measurement of waiting time and comparator design",
+      "scope": "urban and rural stops"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in waiting time and the comparison group.",
+      "Record direct evidence for shift workers and the study period.",
+      "Distinguish findings across urban and rural stops when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-02",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do protected cycle lanes have on injury rates for cyclists?",
+    "perspectives": {
+      "stakeholder": "cyclists",
+      "methodological": "measurement of injury rates and comparator design",
+      "scope": "junctions and mid-block segments"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in injury rates and the comparison group.",
+      "Record direct evidence for cyclists and the study period.",
+      "Distinguish findings across junctions and mid-block segments when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-03",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do low-floor trams have on boarding time for wheelchair users?",
+    "perspectives": {
+      "stakeholder": "wheelchair users",
+      "methodological": "measurement of boarding time and comparator design",
+      "scope": "modern and legacy platforms"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in boarding time and the comparison group.",
+      "Record direct evidence for wheelchair users and the study period.",
+      "Distinguish findings across modern and legacy platforms when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-04",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do school street closures have on traffic exposure for schoolchildren?",
+    "perspectives": {
+      "stakeholder": "schoolchildren",
+      "methodological": "measurement of traffic exposure and comparator design",
+      "scope": "closure zone and adjacent streets"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in traffic exposure and the comparison group.",
+      "Record direct evidence for schoolchildren and the study period.",
+      "Distinguish findings across closure zone and adjacent streets when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-05",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do integrated fare caps have on monthly travel spending for low-income riders?",
+    "perspectives": {
+      "stakeholder": "low-income riders",
+      "methodological": "measurement of monthly travel spending and comparator design",
+      "scope": "inner and outer fare zones"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in monthly travel spending and the comparison group.",
+      "Record direct evidence for low-income riders and the study period.",
+      "Distinguish findings across inner and outer fare zones when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-06",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do station lifts have on step-free journey completion for mobility aid users?",
+    "perspectives": {
+      "stakeholder": "mobility aid users",
+      "methodological": "measurement of step-free journey completion and comparator design",
+      "scope": "interchanges and terminal stops"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in step-free journey completion and the comparison group.",
+      "Record direct evidence for mobility aid users and the study period.",
+      "Distinguish findings across interchanges and terminal stops when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-07",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do electric school buses have on in-cabin air quality for pupils?",
+    "perspectives": {
+      "stakeholder": "pupils",
+      "methodological": "measurement of in-cabin air quality and comparator design",
+      "scope": "winter and summer routes"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in in-cabin air quality and the comparison group.",
+      "Record direct evidence for pupils and the study period.",
+      "Distinguish findings across winter and summer routes when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-08",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do bus priority signals have on schedule adherence for drivers and passengers?",
+    "perspectives": {
+      "stakeholder": "drivers and passengers",
+      "methodological": "measurement of schedule adherence and comparator design",
+      "scope": "peak and off-peak periods"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in schedule adherence and the comparison group.",
+      "Record direct evidence for drivers and passengers and the study period.",
+      "Distinguish findings across peak and off-peak periods when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-09",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do demand-responsive transit have on missed journeys for rural residents?",
+    "perspectives": {
+      "stakeholder": "rural residents",
+      "methodological": "measurement of missed journeys and comparator design",
+      "scope": "sparse and dense settlements"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in missed journeys and the comparison group.",
+      "Record direct evidence for rural residents and the study period.",
+      "Distinguish findings across sparse and dense settlements when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-10",
+    "type": "research",
+    "split": "test",
+    "sector": "transport",
+    "question": "What effects do public bicycle docks have on last-mile travel time for commuters?",
+    "perspectives": {
+      "stakeholder": "commuters",
+      "methodological": "measurement of last-mile travel time and comparator design",
+      "scope": "central and peripheral stations"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in last-mile travel time and the comparison group.",
+      "Record direct evidence for commuters and the study period.",
+      "Distinguish findings across central and peripheral stations when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-11",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do cool roofs have on indoor temperature for top-floor tenants?",
+    "perspectives": {
+      "stakeholder": "top-floor tenants",
+      "methodological": "measurement of indoor temperature and comparator design",
+      "scope": "humid and dry climates"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in indoor temperature and the comparison group.",
+      "Record direct evidence for top-floor tenants and the study period.",
+      "Distinguish findings across humid and dry climates when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-12",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do external shutters have on cooling energy for apartment residents?",
+    "perspectives": {
+      "stakeholder": "apartment residents",
+      "methodological": "measurement of cooling energy and comparator design",
+      "scope": "east and west facades"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in cooling energy and the comparison group.",
+      "Record direct evidence for apartment residents and the study period.",
+      "Distinguish findings across east and west facades when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-13",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do heat-pump retrofits have on seasonal electricity use for households?",
+    "perspectives": {
+      "stakeholder": "households",
+      "methodological": "measurement of seasonal electricity use and comparator design",
+      "scope": "insulated and uninsulated houses"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in seasonal electricity use and the comparison group.",
+      "Record direct evidence for households and the study period.",
+      "Distinguish findings across insulated and uninsulated houses when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-14",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do school ventilation upgrades have on classroom carbon dioxide for teachers?",
+    "perspectives": {
+      "stakeholder": "teachers",
+      "methodological": "measurement of classroom carbon dioxide and comparator design",
+      "scope": "occupied and vacant hours"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in classroom carbon dioxide and the comparison group.",
+      "Record direct evidence for teachers and the study period.",
+      "Distinguish findings across occupied and vacant hours when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-15",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do district heating meters have on heating expenditure for renters?",
+    "perspectives": {
+      "stakeholder": "renters",
+      "methodological": "measurement of heating expenditure and comparator design",
+      "scope": "mild and severe winters"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in heating expenditure and the comparison group.",
+      "Record direct evidence for renters and the study period.",
+      "Distinguish findings across mild and severe winters when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-16",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do rain gardens have on runoff volume for downstream residents?",
+    "perspectives": {
+      "stakeholder": "downstream residents",
+      "methodological": "measurement of runoff volume and comparator design",
+      "scope": "small and large storms"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in runoff volume and the comparison group.",
+      "Record direct evidence for downstream residents and the study period.",
+      "Distinguish findings across small and large storms when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-17",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do greywater reuse have on mains water demand for building managers?",
+    "perspectives": {
+      "stakeholder": "building managers",
+      "methodological": "measurement of mains water demand and comparator design",
+      "scope": "dry and wet seasons"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in mains water demand and the comparison group.",
+      "Record direct evidence for building managers and the study period.",
+      "Distinguish findings across dry and wet seasons when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-18",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do LED street lamps have on electricity use for night pedestrians?",
+    "perspectives": {
+      "stakeholder": "night pedestrians",
+      "methodological": "measurement of electricity use and comparator design",
+      "scope": "arterial and residential roads"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in electricity use and the comparison group.",
+      "Record direct evidence for night pedestrians and the study period.",
+      "Distinguish findings across arterial and residential roads when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-19",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do shared solar installations have on bill savings for apartment households?",
+    "perspectives": {
+      "stakeholder": "apartment households",
+      "methodological": "measurement of bill savings and comparator design",
+      "scope": "shaded and exposed roofs"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in bill savings and the comparison group.",
+      "Record direct evidence for apartment households and the study period.",
+      "Distinguish findings across shaded and exposed roofs when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-20",
+    "type": "research",
+    "split": "test",
+    "sector": "buildings",
+    "question": "What effects do accessible home retrofits have on independent access for older residents?",
+    "perspectives": {
+      "stakeholder": "older residents",
+      "methodological": "measurement of independent access and comparator design",
+      "scope": "single and multilevel dwellings"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in independent access and the comparison group.",
+      "Record direct evidence for older residents and the study period.",
+      "Distinguish findings across single and multilevel dwellings when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-21",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do evening library hours have on weekly attendance for working students?",
+    "perspectives": {
+      "stakeholder": "working students",
+      "methodological": "measurement of weekly attendance and comparator design",
+      "scope": "exam and teaching weeks"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in weekly attendance and the comparison group.",
+      "Record direct evidence for working students and the study period.",
+      "Distinguish findings across exam and teaching weeks when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-22",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do open textbooks have on course material spending for students?",
+    "perspectives": {
+      "stakeholder": "students",
+      "methodological": "measurement of course material spending and comparator design",
+      "scope": "introductory and advanced courses"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in course material spending and the comparison group.",
+      "Record direct evidence for students and the study period.",
+      "Distinguish findings across introductory and advanced courses when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-23",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do peer tutoring have on course completion for first-year students?",
+    "perspectives": {
+      "stakeholder": "first-year students",
+      "methodological": "measurement of course completion and comparator design",
+      "scope": "small and large classes"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in course completion and the comparison group.",
+      "Record direct evidence for first-year students and the study period.",
+      "Distinguish findings across small and large classes when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-24",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do laptop lending have on assignment submission for commuter students?",
+    "perspectives": {
+      "stakeholder": "commuter students",
+      "methodological": "measurement of assignment submission and comparator design",
+      "scope": "campus and home study"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in assignment submission and the comparison group.",
+      "Record direct evidence for commuter students and the study period.",
+      "Distinguish findings across campus and home study when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-25",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do captioned lectures have on comprehension scores for deaf learners?",
+    "perspectives": {
+      "stakeholder": "deaf learners",
+      "methodological": "measurement of comprehension scores and comparator design",
+      "scope": "live and recorded sessions"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in comprehension scores and the comparison group.",
+      "Record direct evidence for deaf learners and the study period.",
+      "Distinguish findings across live and recorded sessions when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-26",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do breakfast programs have on morning attendance for schoolchildren?",
+    "perspectives": {
+      "stakeholder": "schoolchildren",
+      "methodological": "measurement of morning attendance and comparator design",
+      "scope": "urban and rural schools"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in morning attendance and the comparison group.",
+      "Record direct evidence for schoolchildren and the study period.",
+      "Distinguish findings across urban and rural schools when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-27",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do mobile libraries have on book borrowing for remote readers?",
+    "perspectives": {
+      "stakeholder": "remote readers",
+      "methodological": "measurement of book borrowing and comparator design",
+      "scope": "weekday and weekend stops"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in book borrowing and the comparison group.",
+      "Record direct evidence for remote readers and the study period.",
+      "Distinguish findings across weekday and weekend stops when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-28",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do bilingual materials have on reading comprehension for multilingual pupils?",
+    "perspectives": {
+      "stakeholder": "multilingual pupils",
+      "methodological": "measurement of reading comprehension and comparator design",
+      "scope": "early and late grades"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in reading comprehension and the comparison group.",
+      "Record direct evidence for multilingual pupils and the study period.",
+      "Distinguish findings across early and late grades when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-29",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do quiet study rooms have on study duration for neurodivergent learners?",
+    "perspectives": {
+      "stakeholder": "neurodivergent learners",
+      "methodological": "measurement of study duration and comparator design",
+      "scope": "peak and off-peak hours"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in study duration and the comparison group.",
+      "Record direct evidence for neurodivergent learners and the study period.",
+      "Distinguish findings across peak and off-peak hours when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-30",
+    "type": "research",
+    "split": "test",
+    "sector": "education",
+    "question": "What effects do later school start times have on sleep duration for adolescents?",
+    "perspectives": {
+      "stakeholder": "adolescents",
+      "methodological": "measurement of sleep duration and comparator design",
+      "scope": "short and long commutes"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in sleep duration and the comparison group.",
+      "Record direct evidence for adolescents and the study period.",
+      "Distinguish findings across short and long commutes when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-31",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do refill stations have on single-use bottle waste for park visitors?",
+    "perspectives": {
+      "stakeholder": "park visitors",
+      "methodological": "measurement of single-use bottle waste and comparator design",
+      "scope": "busy and quiet parks"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in single-use bottle waste and the comparison group.",
+      "Record direct evidence for park visitors and the study period.",
+      "Distinguish findings across busy and quiet parks when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-32",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do deposit return systems have on container recovery for small retailers?",
+    "perspectives": {
+      "stakeholder": "small retailers",
+      "methodological": "measurement of container recovery and comparator design",
+      "scope": "urban and rural stores"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in container recovery and the comparison group.",
+      "Record direct evidence for small retailers and the study period.",
+      "Distinguish findings across urban and rural stores when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-33",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do compost collection have on landfill diversion for households?",
+    "perspectives": {
+      "stakeholder": "households",
+      "methodological": "measurement of landfill diversion and comparator design",
+      "scope": "apartments and detached homes"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in landfill diversion and the comparison group.",
+      "Record direct evidence for households and the study period.",
+      "Distinguish findings across apartments and detached homes when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-34",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do riparian buffers have on stream nitrogen for farmers?",
+    "perspectives": {
+      "stakeholder": "farmers",
+      "methodological": "measurement of stream nitrogen and comparator design",
+      "scope": "headwater and lowland catchments"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in stream nitrogen and the comparison group.",
+      "Record direct evidence for farmers and the study period.",
+      "Distinguish findings across headwater and lowland catchments when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-35",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do urban tree planting have on shade coverage for pedestrians?",
+    "perspectives": {
+      "stakeholder": "pedestrians",
+      "methodological": "measurement of shade coverage and comparator design",
+      "scope": "high and low canopy districts"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in shade coverage and the comparison group.",
+      "Record direct evidence for pedestrians and the study period.",
+      "Distinguish findings across high and low canopy districts when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-36",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do wetland restoration have on flood storage for downstream communities?",
+    "perspectives": {
+      "stakeholder": "downstream communities",
+      "methodological": "measurement of flood storage and comparator design",
+      "scope": "ordinary and extreme rainfall"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in flood storage and the comparison group.",
+      "Record direct evidence for downstream communities and the study period.",
+      "Distinguish findings across ordinary and extreme rainfall when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-37",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do acoustic wildlife monitors have on species detection for field ecologists?",
+    "perspectives": {
+      "stakeholder": "field ecologists",
+      "methodological": "measurement of species detection and comparator design",
+      "scope": "noisy and quiet habitats"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in species detection and the comparison group.",
+      "Record direct evidence for field ecologists and the study period.",
+      "Distinguish findings across noisy and quiet habitats when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-38",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do pollinator strips have on insect diversity for growers?",
+    "perspectives": {
+      "stakeholder": "growers",
+      "methodological": "measurement of insect diversity and comparator design",
+      "scope": "field margins and interiors"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in insect diversity and the comparison group.",
+      "Record direct evidence for growers and the study period.",
+      "Distinguish findings across field margins and interiors when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-39",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do water leak sensors have on distribution losses for utility customers?",
+    "perspectives": {
+      "stakeholder": "utility customers",
+      "methodological": "measurement of distribution losses and comparator design",
+      "scope": "old and new pipes"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in distribution losses and the comparison group.",
+      "Record direct evidence for utility customers and the study period.",
+      "Distinguish findings across old and new pipes when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-40",
+    "type": "research",
+    "split": "test",
+    "sector": "environment",
+    "question": "What effects do reusable food packaging have on material waste for food vendors?",
+    "perspectives": {
+      "stakeholder": "food vendors",
+      "methodological": "measurement of material waste and comparator design",
+      "scope": "short and long delivery routes"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in material waste and the comparison group.",
+      "Record direct evidence for food vendors and the study period.",
+      "Distinguish findings across short and long delivery routes when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-41",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do online permit portals have on processing time for small business applicants?",
+    "perspectives": {
+      "stakeholder": "small business applicants",
+      "methodological": "measurement of processing time and comparator design",
+      "scope": "online and assisted submissions"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in processing time and the comparison group.",
+      "Record direct evidence for small business applicants and the study period.",
+      "Distinguish findings across online and assisted submissions when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-42",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do multilingual service desks have on application completion for recent arrivals?",
+    "perspectives": {
+      "stakeholder": "recent arrivals",
+      "methodological": "measurement of application completion and comparator design",
+      "scope": "central and satellite offices"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in application completion and the comparison group.",
+      "Record direct evidence for recent arrivals and the study period.",
+      "Distinguish findings across central and satellite offices when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-43",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do appointment reminders have on missed appointments for service users?",
+    "perspectives": {
+      "stakeholder": "service users",
+      "methodological": "measurement of missed appointments and comparator design",
+      "scope": "text and voice delivery"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in missed appointments and the comparison group.",
+      "Record direct evidence for service users and the study period.",
+      "Distinguish findings across text and voice delivery when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-44",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do community kiosks have on service access for offline residents?",
+    "perspectives": {
+      "stakeholder": "offline residents",
+      "methodological": "measurement of service access and comparator design",
+      "scope": "remote and central neighborhoods"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in service access and the comparison group.",
+      "Record direct evidence for offline residents and the study period.",
+      "Distinguish findings across remote and central neighborhoods when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-45",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do participatory budgeting have on participant representation for residents?",
+    "perspectives": {
+      "stakeholder": "residents",
+      "methodological": "measurement of participant representation and comparator design",
+      "scope": "small and large wards"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in participant representation and the comparison group.",
+      "Record direct evidence for residents and the study period.",
+      "Distinguish findings across small and large wards when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-46",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do open contracting portals have on supplier participation for small suppliers?",
+    "perspectives": {
+      "stakeholder": "small suppliers",
+      "methodological": "measurement of supplier participation and comparator design",
+      "scope": "goods and service tenders"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in supplier participation and the comparison group.",
+      "Record direct evidence for small suppliers and the study period.",
+      "Distinguish findings across goods and service tenders when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-47",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do automatic renewal notices have on benefit continuity for eligible households?",
+    "perspectives": {
+      "stakeholder": "eligible households",
+      "methodological": "measurement of benefit continuity and comparator design",
+      "scope": "postal and digital delivery"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in benefit continuity and the comparison group.",
+      "Record direct evidence for eligible households and the study period.",
+      "Distinguish findings across postal and digital delivery when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-48",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do weekend civic counters have on queue duration for shift workers?",
+    "perspectives": {
+      "stakeholder": "shift workers",
+      "methodological": "measurement of queue duration and comparator design",
+      "scope": "weekday and weekend visits"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in queue duration and the comparison group.",
+      "Record direct evidence for shift workers and the study period.",
+      "Distinguish findings across weekday and weekend visits when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-49",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do public Wi-Fi zones have on connection availability for library visitors?",
+    "perspectives": {
+      "stakeholder": "library visitors",
+      "methodological": "measurement of connection availability and comparator design",
+      "scope": "indoor and outdoor sites"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in connection availability and the comparison group.",
+      "Record direct evidence for library visitors and the study period.",
+      "Distinguish findings across indoor and outdoor sites when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-50",
+    "type": "research",
+    "split": "test",
+    "sector": "public services",
+    "question": "What effects do plain-language forms have on submission errors for first-time applicants?",
+    "perspectives": {
+      "stakeholder": "first-time applicants",
+      "methodological": "measurement of submission errors and comparator design",
+      "scope": "short and long forms"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in submission errors and the comparison group.",
+      "Record direct evidence for first-time applicants and the study period.",
+      "Distinguish findings across short and long forms when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-51",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do flexible schedules have on staff retention for caregivers?",
+    "perspectives": {
+      "stakeholder": "caregivers",
+      "methodological": "measurement of staff retention and comparator design",
+      "scope": "office and frontline roles"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in staff retention and the comparison group.",
+      "Record direct evidence for caregivers and the study period.",
+      "Distinguish findings across office and frontline roles when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-52",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do skills vouchers have on course completion for job seekers?",
+    "perspectives": {
+      "stakeholder": "job seekers",
+      "methodological": "measurement of course completion and comparator design",
+      "scope": "short and extended courses"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in course completion and the comparison group.",
+      "Record direct evidence for job seekers and the study period.",
+      "Distinguish findings across short and extended courses when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-53",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do apprenticeship mentoring have on program retention for apprentices?",
+    "perspectives": {
+      "stakeholder": "apprentices",
+      "methodological": "measurement of program retention and comparator design",
+      "scope": "small and large employers"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in program retention and the comparison group.",
+      "Record direct evidence for apprentices and the study period.",
+      "Distinguish findings across small and large employers when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-54",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do farmers market vouchers have on produce purchases for low-income shoppers?",
+    "perspectives": {
+      "stakeholder": "low-income shoppers",
+      "methodological": "measurement of produce purchases and comparator design",
+      "scope": "seasonal and year-round markets"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in produce purchases and the comparison group.",
+      "Record direct evidence for low-income shoppers and the study period.",
+      "Distinguish findings across seasonal and year-round markets when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-55",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do tool lending libraries have on household equipment spending for borrowers?",
+    "perspectives": {
+      "stakeholder": "borrowers",
+      "methodological": "measurement of household equipment spending and comparator design",
+      "scope": "frequent and occasional users"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in household equipment spending and the comparison group.",
+      "Record direct evidence for borrowers and the study period.",
+      "Distinguish findings across frequent and occasional users when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-56",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do shared cold storage have on postharvest losses for small growers?",
+    "perspectives": {
+      "stakeholder": "small growers",
+      "methodological": "measurement of postharvest losses and comparator design",
+      "scope": "short and long supply chains"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in postharvest losses and the comparison group.",
+      "Record direct evidence for small growers and the study period.",
+      "Distinguish findings across short and long supply chains when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-57",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do digital price boards have on price dispersion for market traders?",
+    "perspectives": {
+      "stakeholder": "market traders",
+      "methodological": "measurement of price dispersion and comparator design",
+      "scope": "wholesale and retail markets"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in price dispersion and the comparison group.",
+      "Record direct evidence for market traders and the study period.",
+      "Distinguish findings across wholesale and retail markets when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-58",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do worker transport passes have on commuting costs for hourly workers?",
+    "perspectives": {
+      "stakeholder": "hourly workers",
+      "methodological": "measurement of commuting costs and comparator design",
+      "scope": "short and long commutes"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in commuting costs and the comparison group.",
+      "Record direct evidence for hourly workers and the study period.",
+      "Distinguish findings across short and long commutes when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-59",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do cooperative delivery hubs have on delivery mileage for local retailers?",
+    "perspectives": {
+      "stakeholder": "local retailers",
+      "methodological": "measurement of delivery mileage and comparator design",
+      "scope": "dense and dispersed routes"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in delivery mileage and the comparison group.",
+      "Record direct evidence for local retailers and the study period.",
+      "Distinguish findings across dense and dispersed routes when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  },
+  {
+    "id": "pilot-60",
+    "type": "research",
+    "split": "test",
+    "sector": "work and markets",
+    "question": "What effects do remote work centers have on travel distance for regional employees?",
+    "perspectives": {
+      "stakeholder": "regional employees",
+      "methodological": "measurement of travel distance and comparator design",
+      "scope": "full and partial remote schedules"
+    },
+    "claim_criteria": [
+      "Identify the direction or uncertainty of change in travel distance and the comparison group.",
+      "Record direct evidence for regional employees and the study period.",
+      "Distinguish findings across full and partial remote schedules when available."
+    ],
+    "annotation_status": "awaiting independent human review"
+  }
+]

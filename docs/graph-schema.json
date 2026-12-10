@@ -1,0 +1,27 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"AMP-WM evidence graph v1",
+  "type":"object",
+  "required":["schema","snapshot","nodes","edges","clusters","perspectives","covered","gaps"],
+  "properties":{
+    "schema":{"const":1},
+    "snapshot":{"type":"string"},
+    "nodes":{"type":"array","items":{"type":"object","required":["id","type"],
+      "properties":{"id":{"type":"string"},"type":{"enum":["query","aspect","perspective","claim","passage","document","publisher","observation_time"]}},
+      "allOf":[
+        {"if":{"properties":{"type":{"const":"passage"}}},"then":{"required":["document","text","start","end","captured"]}},
+        {"if":{"properties":{"type":{"const":"claim"}}},"then":{"required":["wording","entities","time_scope","polarity","subclaims"]}},
+        {"if":{"properties":{"type":{"const":"document"}}},"then":{"required":["canonical","archived"]}}
+      ]}},
+    "edges":{"type":"array","items":{"type":"object","required":["type","from","to"],
+      "properties":{"type":{"enum":["addresses","subclaim-of","extracted-from","published-by","observed-at","supports","refutes","qualifies","ambiguous","cites","near-duplicate-of","depends-on"]},"from":{"type":"string"},"to":{"type":"string"}},
+      "allOf":[{"if":{"properties":{"type":{"enum":["supports","refutes","qualifies","ambiguous"]}}},"then":{
+        "required":["passage","document","start","end","timestamp","snapshot","method","confidence","relevance","temporal_fit","provenance_completeness","origin_cluster"],
+        "properties":{"start":{"type":"integer","minimum":0},"end":{"type":"integer","minimum":1},"confidence":{"type":"number","minimum":0,"maximum":1},"temporal_fit":{"enum":["unconstrained","matched","mismatch","unknown"]}}
+      }}]}},
+    "clusters":{"type":"object","additionalProperties":{"type":"string"}},
+    "perspectives":{"type":"object","additionalProperties":{"type":"string"}},
+    "covered":{"type":"array","items":{"type":"string"}},
+    "gaps":{"type":"array","items":{"type":"string"}}
+  }
+}

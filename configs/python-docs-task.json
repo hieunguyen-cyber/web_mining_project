@@ -1,0 +1,10 @@
+{
+  "id": "python-docs-sorting-stability",
+  "split": "demo",
+  "type": "research",
+  "question": "What does Python guarantee about sorting stability?",
+  "perspectives": {
+    "behavior": "what stable sorting guarantees",
+    "implementation": "how key functions and repeated sorting work"
+  }
+}

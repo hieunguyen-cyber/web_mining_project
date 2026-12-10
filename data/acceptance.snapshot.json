@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "version": "snapshot:99282cc1d00134d6a7647db0",
+  "pages": [
+    {
+      "url": "https://aster-overview.acceptance.example/report",
+      "title": "Aster transit program overview rider access outcomes",
+      "text": "The Aster transit program improved wheelchair access for riders.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Aster Transit Office",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://aster-overview.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": true
+    },
+    {
+      "url": "https://aster-republication.acceptance.example/report",
+      "title": "Aster transit program overview rider access outcomes bulletin",
+      "text": "The Aster transit program improved wheelchair access for riders.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Aster Transit Bulletin",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://aster-republication.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [
+        "https://aster-overview.acceptance.example/report"
+      ],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": false
+    },
+    {
+      "url": "https://aster-cost-study.acceptance.example/report",
+      "title": "Aster transit program household travel costs affordability",
+      "text": "Aster transit reduced household travel costs for riders.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Regional Mobility Lab",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://aster-cost-study.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": true
+    },
+    {
+      "url": "https://aster-noise-study.acceptance.example/report",
+      "title": "Aster transit roadside noise near schools environmental impact",
+      "text": "Aster transit lowered roadside noise near schools.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "School Air and Sound Lab",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://aster-noise-study.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": true
+    },
+    {
+      "url": "https://aster-access-followup.acceptance.example/report",
+      "title": "Aster transit program boarding access for wheelchair riders",
+      "text": "The Aster transit program improved wheelchair access for riders.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Community Transit Watch",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://aster-access-followup.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [
+        "https://aster-overview.acceptance.example/report"
+      ],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": false
+    },
+    {
+      "url": "https://meridian-press-release.acceptance.example/report",
+      "title": "Meridian night service peak wait times department report",
+      "text": "The Meridian night service reduced peak wait times.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Meridian Transit Office",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://meridian-press-release.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": true
+    },
+    {
+      "url": "https://meridian-reprint.acceptance.example/report",
+      "title": "Meridian night service peak wait times office bulletin",
+      "text": "The Meridian night service reduced peak wait times.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Meridian Daily Bulletin",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://meridian-reprint.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [
+        "https://meridian-press-release.acceptance.example/report"
+      ],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": false
+    },
+    {
+      "url": "https://meridian-reprint-two.acceptance.example/report",
+      "title": "Meridian night service peak wait times office update",
+      "text": "The Meridian night service reduced peak wait times.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Meridian Transit Bulletin",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://meridian-reprint-two.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [
+        "https://meridian-press-release.acceptance.example/report"
+      ],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": false
+    },
+    {
+      "url": "https://meridian-reprint-three.acceptance.example/report",
+      "title": "Meridian night service peak wait times rider update",
+      "text": "The Meridian night service reduced peak wait times.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Meridian Rider Bulletin",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://meridian-reprint-three.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [
+        "https://meridian-press-release.acceptance.example/report"
+      ],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": false
+    },
+    {
+      "url": "https://meridian-audit.acceptance.example/report",
+      "title": "Meridian night service peak wait times primary study original data method independent audit",
+      "text": "The Meridian night service did not reduce peak wait times.",
+      "captured": "2026-10-01T12:00:00Z",
+      "publisher": "Independent Mobility Auditor",
+      "published": "2026-09-15",
+      "author": "Acceptance fixture team",
+      "canonical": "https://meridian-audit.acceptance.example/report",
+      "redirects": [],
+      "cites": [],
+      "origins": [],
+      "license": "Authored fictional acceptance fixture, CC0",
+      "primary": true
+    }
+  ]
+}

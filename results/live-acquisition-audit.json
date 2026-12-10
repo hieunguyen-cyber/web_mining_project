@@ -1,0 +1,15 @@
+{
+  "provider": "catalog",
+  "request_count": 2,
+  "capture_log": [
+    {
+      "query": "What does Python guarantee about sorting stability?",
+      "results": [
+        "https://docs.python.org/3/howto/sorting.html"
+      ]
+    }
+  ],
+  "manifest_sha256": "79d0cf34b4aace5be8581eacf01e422da87b09752dda881f19ea9826a72a5353",
+  "snapshot_sha256": "a4b4233121bb79f9c491ca811f9676aaff419bd0b7a218459f7c9098204b7561",
+  "snapshot_file": "data/public/python-docs.snapshot.json"
+}

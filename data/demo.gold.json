@@ -1,0 +1,446 @@
+{
+  "transit": {
+    "edges": [
+      {
+        "claim": "Linden night buses reduced rider waiting times",
+        "url": "https://records.example/transit/study",
+        "start": 0,
+        "end": 47,
+        "stance": "supports"
+      },
+      {
+        "claim": "Linden night buses reduced rider waiting times",
+        "url": "https://wire.example/transit/article",
+        "start": 0,
+        "end": 47,
+        "stance": "supports"
+      },
+      {
+        "claim": "Linden night buses reduced rider waiting times",
+        "url": "https://weekly.example/transit/brief",
+        "start": 0,
+        "end": 47,
+        "stance": "supports"
+      },
+      {
+        "claim": "Linden night buses reduced rider waiting times",
+        "url": "https://audit.example/transit/replication",
+        "start": 0,
+        "end": 54,
+        "stance": "refutes"
+      },
+      {
+        "claim": "Linden night buses improved wheelchair access",
+        "url": "https://survey.example/transit/survey",
+        "start": 0,
+        "end": 46,
+        "stance": "supports"
+      },
+      {
+        "claim": "Linden night buses may have reduced rural coverage",
+        "url": "https://field.example/transit/season",
+        "start": 0,
+        "end": 51,
+        "stance": "qualifies"
+      }
+    ],
+    "origins": {
+      "https://records.example/transit/study": "trial",
+      "https://wire.example/transit/article": "trial",
+      "https://weekly.example/transit/brief": "trial",
+      "https://audit.example/transit/replication": "audit",
+      "https://survey.example/transit/survey": "survey",
+      "https://field.example/transit/season": "field"
+    },
+    "perspectives": {
+      "riders": [
+        {
+          "claim": "Linden night buses reduced rider waiting times",
+          "url": "https://records.example/transit/study",
+          "start": 0,
+          "end": 47,
+          "stance": "supports"
+        },
+        {
+          "claim": "Linden night buses reduced rider waiting times",
+          "url": "https://wire.example/transit/article",
+          "start": 0,
+          "end": 47,
+          "stance": "supports"
+        },
+        {
+          "claim": "Linden night buses reduced rider waiting times",
+          "url": "https://weekly.example/transit/brief",
+          "start": 0,
+          "end": 47,
+          "stance": "supports"
+        },
+        {
+          "claim": "Linden night buses reduced rider waiting times",
+          "url": "https://audit.example/transit/replication",
+          "start": 0,
+          "end": 54,
+          "stance": "refutes"
+        }
+      ],
+      "accessibility": [
+        {
+          "claim": "Linden night buses improved wheelchair access",
+          "url": "https://survey.example/transit/survey",
+          "start": 0,
+          "end": 46,
+          "stance": "supports"
+        }
+      ],
+      "geographic": [
+        {
+          "claim": "Linden night buses may have reduced rural coverage",
+          "url": "https://field.example/transit/season",
+          "start": 0,
+          "end": 51,
+          "stance": "qualifies"
+        }
+      ]
+    }
+  },
+  "roofs": {
+    "edges": [
+      {
+        "claim": "Marin cool roofs reduced indoor temperatures",
+        "url": "https://records.example/roofs/study",
+        "start": 0,
+        "end": 45,
+        "stance": "supports"
+      },
+      {
+        "claim": "Marin cool roofs reduced indoor temperatures",
+        "url": "https://wire.example/roofs/article",
+        "start": 0,
+        "end": 45,
+        "stance": "supports"
+      },
+      {
+        "claim": "Marin cool roofs reduced indoor temperatures",
+        "url": "https://weekly.example/roofs/brief",
+        "start": 0,
+        "end": 45,
+        "stance": "supports"
+      },
+      {
+        "claim": "Marin cool roofs reduced indoor temperatures",
+        "url": "https://audit.example/roofs/replication",
+        "start": 0,
+        "end": 52,
+        "stance": "refutes"
+      },
+      {
+        "claim": "Marin cool roofs increased installation costs",
+        "url": "https://survey.example/roofs/survey",
+        "start": 0,
+        "end": 46,
+        "stance": "supports"
+      },
+      {
+        "claim": "Marin cool roofs may have reduced summer cooling demand",
+        "url": "https://field.example/roofs/season",
+        "start": 0,
+        "end": 56,
+        "stance": "qualifies"
+      }
+    ],
+    "origins": {
+      "https://records.example/roofs/study": "trial",
+      "https://wire.example/roofs/article": "trial",
+      "https://weekly.example/roofs/brief": "trial",
+      "https://audit.example/roofs/replication": "audit",
+      "https://survey.example/roofs/survey": "survey",
+      "https://field.example/roofs/season": "field"
+    },
+    "perspectives": {
+      "thermal": [
+        {
+          "claim": "Marin cool roofs reduced indoor temperatures",
+          "url": "https://records.example/roofs/study",
+          "start": 0,
+          "end": 45,
+          "stance": "supports"
+        },
+        {
+          "claim": "Marin cool roofs reduced indoor temperatures",
+          "url": "https://wire.example/roofs/article",
+          "start": 0,
+          "end": 45,
+          "stance": "supports"
+        },
+        {
+          "claim": "Marin cool roofs reduced indoor temperatures",
+          "url": "https://weekly.example/roofs/brief",
+          "start": 0,
+          "end": 45,
+          "stance": "supports"
+        },
+        {
+          "claim": "Marin cool roofs reduced indoor temperatures",
+          "url": "https://audit.example/roofs/replication",
+          "start": 0,
+          "end": 52,
+          "stance": "refutes"
+        }
+      ],
+      "economic": [
+        {
+          "claim": "Marin cool roofs increased installation costs",
+          "url": "https://survey.example/roofs/survey",
+          "start": 0,
+          "end": 46,
+          "stance": "supports"
+        }
+      ],
+      "temporal": [
+        {
+          "claim": "Marin cool roofs may have reduced summer cooling demand",
+          "url": "https://field.example/roofs/season",
+          "start": 0,
+          "end": 56,
+          "stance": "qualifies"
+        }
+      ]
+    }
+  },
+  "refill": {
+    "edges": [
+      {
+        "claim": "Vale refill stations reduced plastic waste",
+        "url": "https://records.example/refill/study",
+        "start": 0,
+        "end": 43,
+        "stance": "supports"
+      },
+      {
+        "claim": "Vale refill stations reduced plastic waste",
+        "url": "https://wire.example/refill/article",
+        "start": 0,
+        "end": 43,
+        "stance": "supports"
+      },
+      {
+        "claim": "Vale refill stations reduced plastic waste",
+        "url": "https://weekly.example/refill/brief",
+        "start": 0,
+        "end": 43,
+        "stance": "supports"
+      },
+      {
+        "claim": "Vale refill stations reduced plastic waste",
+        "url": "https://audit.example/refill/replication",
+        "start": 0,
+        "end": 50,
+        "stance": "refutes"
+      },
+      {
+        "claim": "Vale refill stations did not reduce plastic waste",
+        "url": "https://audit.example/refill/replication",
+        "start": 0,
+        "end": 50,
+        "stance": "supports"
+      },
+      {
+        "claim": "Vale refill stations improved household access",
+        "url": "https://survey.example/refill/survey",
+        "start": 0,
+        "end": 47,
+        "stance": "supports"
+      },
+      {
+        "claim": "Vale refill stations may have increased maintenance costs",
+        "url": "https://field.example/refill/season",
+        "start": 0,
+        "end": 58,
+        "stance": "qualifies"
+      },
+      {
+        "claim": "Vale refill stations did not reduce plastic waste",
+        "url": "https://records.example/refill/study",
+        "start": 0,
+        "end": 43,
+        "stance": "refutes"
+      },
+      {
+        "claim": "Vale refill stations did not reduce plastic waste",
+        "url": "https://wire.example/refill/article",
+        "start": 0,
+        "end": 43,
+        "stance": "refutes"
+      },
+      {
+        "claim": "Vale refill stations did not reduce plastic waste",
+        "url": "https://weekly.example/refill/brief",
+        "start": 0,
+        "end": 43,
+        "stance": "refutes"
+      }
+    ],
+    "origins": {
+      "https://records.example/refill/study": "trial",
+      "https://wire.example/refill/article": "trial",
+      "https://weekly.example/refill/brief": "trial",
+      "https://audit.example/refill/replication": "audit",
+      "https://survey.example/refill/survey": "survey",
+      "https://field.example/refill/season": "field"
+    },
+    "perspectives": {
+      "environmental": [
+        {
+          "claim": "Vale refill stations reduced plastic waste",
+          "url": "https://records.example/refill/study",
+          "start": 0,
+          "end": 43,
+          "stance": "supports"
+        },
+        {
+          "claim": "Vale refill stations reduced plastic waste",
+          "url": "https://wire.example/refill/article",
+          "start": 0,
+          "end": 43,
+          "stance": "supports"
+        },
+        {
+          "claim": "Vale refill stations reduced plastic waste",
+          "url": "https://weekly.example/refill/brief",
+          "start": 0,
+          "end": 43,
+          "stance": "supports"
+        },
+        {
+          "claim": "Vale refill stations reduced plastic waste",
+          "url": "https://audit.example/refill/replication",
+          "start": 0,
+          "end": 50,
+          "stance": "refutes"
+        }
+      ],
+      "stakeholder": [
+        {
+          "claim": "Vale refill stations improved household access",
+          "url": "https://survey.example/refill/survey",
+          "start": 0,
+          "end": 47,
+          "stance": "supports"
+        }
+      ],
+      "economic": [
+        {
+          "claim": "Vale refill stations may have increased maintenance costs",
+          "url": "https://field.example/refill/season",
+          "start": 0,
+          "end": 58,
+          "stance": "qualifies"
+        }
+      ]
+    }
+  },
+  "library": {
+    "edges": [
+      {
+        "claim": "Arden evening libraries increased student attendance",
+        "url": "https://records.example/library/study",
+        "start": 0,
+        "end": 53,
+        "stance": "supports"
+      },
+      {
+        "claim": "Arden evening libraries increased student attendance",
+        "url": "https://wire.example/library/article",
+        "start": 0,
+        "end": 53,
+        "stance": "supports"
+      },
+      {
+        "claim": "Arden evening libraries increased student attendance",
+        "url": "https://weekly.example/library/brief",
+        "start": 0,
+        "end": 53,
+        "stance": "supports"
+      },
+      {
+        "claim": "Arden evening libraries increased student attendance",
+        "url": "https://audit.example/library/replication",
+        "start": 0,
+        "end": 60,
+        "stance": "refutes"
+      },
+      {
+        "claim": "Arden evening libraries improved worker access",
+        "url": "https://survey.example/library/survey",
+        "start": 0,
+        "end": 47,
+        "stance": "supports"
+      },
+      {
+        "claim": "Arden evening libraries may have increased winter energy demand",
+        "url": "https://field.example/library/season",
+        "start": 0,
+        "end": 64,
+        "stance": "qualifies"
+      }
+    ],
+    "origins": {
+      "https://records.example/library/study": "trial",
+      "https://wire.example/library/article": "trial",
+      "https://weekly.example/library/brief": "trial",
+      "https://audit.example/library/replication": "audit",
+      "https://survey.example/library/survey": "survey",
+      "https://field.example/library/season": "field"
+    },
+    "perspectives": {
+      "students": [
+        {
+          "claim": "Arden evening libraries increased student attendance",
+          "url": "https://records.example/library/study",
+          "start": 0,
+          "end": 53,
+          "stance": "supports"
+        },
+        {
+          "claim": "Arden evening libraries increased student attendance",
+          "url": "https://wire.example/library/article",
+          "start": 0,
+          "end": 53,
+          "stance": "supports"
+        },
+        {
+          "claim": "Arden evening libraries increased student attendance",
+          "url": "https://weekly.example/library/brief",
+          "start": 0,
+          "end": 53,
+          "stance": "supports"
+        },
+        {
+          "claim": "Arden evening libraries increased student attendance",
+          "url": "https://audit.example/library/replication",
+          "start": 0,
+          "end": 60,
+          "stance": "refutes"
+        }
+      ],
+      "stakeholder": [
+        {
+          "claim": "Arden evening libraries improved worker access",
+          "url": "https://survey.example/library/survey",
+          "start": 0,
+          "end": 47,
+          "stance": "supports"
+        }
+      ],
+      "temporal": [
+        {
+          "claim": "Arden evening libraries may have increased winter energy demand",
+          "url": "https://field.example/library/season",
+          "start": 0,
+          "end": 64,
+          "stance": "qualifies"
+        }
+      ]
+    }
+  }
+}

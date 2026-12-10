@@ -1,0 +1,25 @@
+[
+  {
+    "id": "acceptance-perspectives",
+    "split": "test",
+    "type": "research",
+    "question": "What effects did the Aster transit program have for riders?",
+    "perspectives": {
+      "access": "wheelchair access and riders",
+      "economic": "household travel costs and affordability",
+      "environmental": "roadside noise and schools"
+    }
+  },
+  {
+    "id": "acceptance-grounding",
+    "split": "test",
+    "type": "verification",
+    "question": "What did the Meridian night service peak wait times office report show?",
+    "claims": [
+      "The Meridian night service reduced peak wait times."
+    ],
+    "perspectives": {
+      "temporal": "peak wait times"
+    }
+  }
+]

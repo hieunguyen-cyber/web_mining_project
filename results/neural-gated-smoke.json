@@ -1,0 +1,712 @@
+{
+  "task": "fever/dev/136213",
+  "question": "Cordilleran Ice Sheet covered a large portion of North America.",
+  "profile": {
+    "question": "Cordilleran Ice Sheet covered a large portion of North America.",
+    "task_type": "verification",
+    "claims": [
+      "Cordilleran Ice Sheet covered a large portion of North America"
+    ],
+    "lenses": {
+      "stakeholder": "residents workers patients households riders access affordability equity survey",
+      "methodological": "method trial study measurement sample audit monitoring bias uncertainty",
+      "geographic": "regional urban rural district location geographic local national",
+      "temporal": "trend seasonal historical long term follow up annual before after"
+    },
+    "entities": [
+      "Cordilleran Ice Sheet",
+      "North America"
+    ],
+    "years": [],
+    "granularity": "atomic claim",
+    "aspects": [
+      "Cordilleran Ice Sheet covered a large portion of North America."
+    ]
+  },
+  "system": "ampwm",
+  "disabled": [],
+  "model": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+  "budget": {
+    "calls": 1,
+    "pages": 1,
+    "batch": 1,
+    "tokens": 10000,
+    "seconds": 75,
+    "cost_limit": 0,
+    "search_price": 0,
+    "page_price": 0,
+    "coverage_weight": 1,
+    "independence_weight": 0.8,
+    "conflict_weight": 1.2,
+    "cost_weight": 0.15,
+    "redundancy_weight": 0.45,
+    "min_gain": 0.12
+  },
+  "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e",
+  "retrieved": [
+    "document:d6aa64db776069997660f1fd"
+  ],
+  "decisions": [
+    {
+      "step": 1,
+      "timestamp": "2026-12-05T18:33:21.804835+00:00",
+      "action": "search",
+      "target": "question",
+      "query": "Cordilleran Ice Sheet covered a large portion of North America.",
+      "score": 0.85,
+      "candidates": [
+        {
+          "action": "search",
+          "target": "question",
+          "query": "Cordilleran Ice Sheet covered a large portion of North America.",
+          "score": 0.85
+        }
+      ],
+      "hits": [
+        "document:d6aa64db776069997660f1fd"
+      ],
+      "scores": [
+        0.44598042932665766
+      ],
+      "added": [
+        "document:d6aa64db776069997660f1fd"
+      ],
+      "gaps_before": [
+        "geographic",
+        "methodological",
+        "stakeholder",
+        "temporal"
+      ]
+    },
+    {
+      "action": "STOP",
+      "reason": "search_budget",
+      "timestamp": "2026-12-05T18:33:25.140906+00:00"
+    }
+  ],
+  "graph": {
+    "schema": 1,
+    "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e",
+    "nodes": [
+      {
+        "id": "query:c1cef69a262f68121b0d7878",
+        "type": "query",
+        "question": "Cordilleran Ice Sheet covered a large portion of North America.",
+        "task_type": "verification",
+        "claims": [
+          "Cordilleran Ice Sheet covered a large portion of North America"
+        ],
+        "lenses": {
+          "stakeholder": "residents workers patients households riders access affordability equity survey",
+          "methodological": "method trial study measurement sample audit monitoring bias uncertainty",
+          "geographic": "regional urban rural district location geographic local national",
+          "temporal": "trend seasonal historical long term follow up annual before after"
+        },
+        "entities": [
+          "Cordilleran Ice Sheet",
+          "North America"
+        ],
+        "years": [],
+        "granularity": "atomic claim",
+        "aspects": [
+          "Cordilleran Ice Sheet covered a large portion of North America."
+        ]
+      },
+      {
+        "id": "aspect:c1cef69a262f68121b0d7878",
+        "type": "aspect",
+        "subquestion": "Cordilleran Ice Sheet covered a large portion of North America."
+      },
+      {
+        "id": "aspect:404ef4df647d2a1df6e1a01c",
+        "type": "aspect",
+        "subquestion": "Cordilleran Ice Sheet covered a large portion of North America. (residents workers patients households riders access affordability equity survey)"
+      },
+      {
+        "id": "perspective:404ef4df647d2a1df6e1a01c",
+        "type": "perspective",
+        "name": "stakeholder",
+        "definition": "residents workers patients households riders access affordability equity survey"
+      },
+      {
+        "id": "aspect:13a07387ea52d5c47128ced7",
+        "type": "aspect",
+        "subquestion": "Cordilleran Ice Sheet covered a large portion of North America. (method trial study measurement sample audit monitoring bias uncertainty)"
+      },
+      {
+        "id": "perspective:13a07387ea52d5c47128ced7",
+        "type": "perspective",
+        "name": "methodological",
+        "definition": "method trial study measurement sample audit monitoring bias uncertainty"
+      },
+      {
+        "id": "aspect:955414a929a6e6522716ed0e",
+        "type": "aspect",
+        "subquestion": "Cordilleran Ice Sheet covered a large portion of North America. (regional urban rural district location geographic local national)"
+      },
+      {
+        "id": "perspective:955414a929a6e6522716ed0e",
+        "type": "perspective",
+        "name": "geographic",
+        "definition": "regional urban rural district location geographic local national"
+      },
+      {
+        "id": "aspect:7bebd2932364b3d7ac578ef6",
+        "type": "aspect",
+        "subquestion": "Cordilleran Ice Sheet covered a large portion of North America. (trend seasonal historical long term follow up annual before after)"
+      },
+      {
+        "id": "perspective:7bebd2932364b3d7ac578ef6",
+        "type": "perspective",
+        "name": "temporal",
+        "definition": "trend seasonal historical long term follow up annual before after"
+      },
+      {
+        "id": "claim:58006a332d6a278a6c0a7377",
+        "type": "claim",
+        "wording": "Cordilleran Ice Sheet covered a large portion of North America",
+        "subclaims": [],
+        "entities": [
+          "Cordilleran",
+          "Ice",
+          "Sheet",
+          "North",
+          "America"
+        ],
+        "time_scope": [],
+        "polarity": "positive"
+      },
+      {
+        "id": "document:d6aa64db776069997660f1fd",
+        "type": "document",
+        "url": "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+        "title": "Cordilleran Ice Sheet",
+        "captured": "2026-12-05T18:06:54.312462+00:00",
+        "publisher": "Wikipedia",
+        "published": "",
+        "author": "",
+        "canonical": "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+        "redirects": [],
+        "cites": [],
+        "origins": [],
+        "license": "Wikipedia attribution and applicable dump license",
+        "primary": false,
+        "domain": "en.wikipedia.org",
+        "archived": true
+      },
+      {
+        "id": "publisher:baeb45db9fda632e0afb852c",
+        "type": "publisher",
+        "name": "Wikipedia"
+      },
+      {
+        "id": "observation_time:f3f408730d3b9218c945e37e",
+        "type": "observation_time",
+        "value": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:3b2035a3b189898121895b5a",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 0,
+        "end": 161,
+        "text": "The Cordilleran ice sheet was a major ice sheet that periodically covered large parts of North America during glacial periods over the last ~ 2.6 million years .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:5ede79d79193e1b2fb3454af",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 162,
+        "end": 197,
+        "text": "This included the following areas :",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:e1e45ec38e4fcdb957d9784a",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 198,
+        "end": 213,
+        "text": "Western Montana",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:7e91ecb0ad245894fc4cb5b4",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 214,
+        "end": 233,
+        "text": "The Idaho Panhandle",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:dc41f85850a151aee2c29ce7",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 234,
+        "end": 293,
+        "text": "Northern Washington state down to about Olympia and Spokane",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:70190b60ced49073fe2f3a60",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 294,
+        "end": 317,
+        "text": "All of British Columbia",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:933165e6b930adff4ead2246",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 318,
+        "end": 365,
+        "text": "The southwestern third or so of Yukon Territory",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:678b6a5d37de50e25fc5149b",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 366,
+        "end": 393,
+        "text": "All of the Alaska Panhandle",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:2153bf798757feafb504a636",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 394,
+        "end": 414,
+        "text": "South Central Alaska",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:32d367e78ec5f81ec8099a3d",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 415,
+        "end": 435,
+        "text": "The Alaska Peninsula",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:11cd83264e8bb05ac841bc82",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 436,
+        "end": 507,
+        "text": "Almost all of the continental shelf north of the Strait of Juan de Fuca",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:2e24da135fa6355ec5aa48ac",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 508,
+        "end": 755,
+        "text": "The ice sheet covered up to 2.5 million square kilometres at the Last Glacial Maximum and probably more than that in some previous periods , when it may have extended into the northeast extremity of Oregon and the Salmon River Mountains in Idaho .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:23dc1a091466e19e1f56a168",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 756,
+        "end": 906,
+        "text": "It is probable , though , that its northern margin also migrated south due to the influence of starvation caused by very low levels of precipitation .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:9ed1978914f7e67dd6fdf545",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 907,
+        "end": 1129,
+        "text": "At its eastern end the Cordilleran ice sheet merged with the Laurentide ice sheet at the Continental Divide , forming an area of ice that contained one and a half times as much water as the Antarctic ice sheet does today .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:9f17f665fae625593383bb68",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 1130,
+        "end": 1365,
+        "text": "At its western end it is believed nowadays that several small glacial refugia existed during the last glacial maximum below present sea level in the now-submerged Hecate Strait and on the Brooks Peninsula in northern Vancouver Island .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:e4c30085fbfa73e5aef5b376",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 1366,
+        "end": 1535,
+        "text": "However , evidence of ice-free refugia above present sea level north of the Olympic Peninsula has been refuted by genetic and geological studies since the middle 1990s .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:f8a74e8693ddc4f3d24ed3be",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 1536,
+        "end": 1632,
+        "text": "The ice sheet faded north of the Alaska Range because the climate was too dry to form glaciers .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:bffb2745cc58162fc5d3c143",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 1633,
+        "end": 1901,
+        "text": "Unlike the Laurentide ice sheet , which is believed to have taken as much as eleven thousand years to fully melt , it is believed the Cordilleran ice sheet , except for areas that remain glaciated today , melted very quickly , probably in four thousand years or less .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      },
+      {
+        "id": "passage:911a343d91671d5df5cde648",
+        "type": "passage",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 1902,
+        "end": 2061,
+        "text": "This rapid melting caused such floods as the overflow of Lake Missoula and shaped the topography of the extremely fertile Inland Empire of Eastern Washington .",
+        "captured": "2026-12-05T18:06:54.312462+00:00"
+      }
+    ],
+    "edges": [
+      {
+        "type": "addresses",
+        "from": "aspect:c1cef69a262f68121b0d7878",
+        "to": "query:c1cef69a262f68121b0d7878"
+      },
+      {
+        "type": "addresses",
+        "from": "perspective:404ef4df647d2a1df6e1a01c",
+        "to": "aspect:404ef4df647d2a1df6e1a01c"
+      },
+      {
+        "type": "addresses",
+        "from": "aspect:404ef4df647d2a1df6e1a01c",
+        "to": "query:c1cef69a262f68121b0d7878"
+      },
+      {
+        "type": "addresses",
+        "from": "perspective:13a07387ea52d5c47128ced7",
+        "to": "aspect:13a07387ea52d5c47128ced7"
+      },
+      {
+        "type": "addresses",
+        "from": "aspect:13a07387ea52d5c47128ced7",
+        "to": "query:c1cef69a262f68121b0d7878"
+      },
+      {
+        "type": "addresses",
+        "from": "perspective:955414a929a6e6522716ed0e",
+        "to": "aspect:955414a929a6e6522716ed0e"
+      },
+      {
+        "type": "addresses",
+        "from": "aspect:955414a929a6e6522716ed0e",
+        "to": "query:c1cef69a262f68121b0d7878"
+      },
+      {
+        "type": "addresses",
+        "from": "perspective:7bebd2932364b3d7ac578ef6",
+        "to": "aspect:7bebd2932364b3d7ac578ef6"
+      },
+      {
+        "type": "addresses",
+        "from": "aspect:7bebd2932364b3d7ac578ef6",
+        "to": "query:c1cef69a262f68121b0d7878"
+      },
+      {
+        "type": "addresses",
+        "from": "claim:58006a332d6a278a6c0a7377",
+        "to": "query:c1cef69a262f68121b0d7878"
+      },
+      {
+        "type": "published-by",
+        "from": "document:d6aa64db776069997660f1fd",
+        "to": "publisher:baeb45db9fda632e0afb852c"
+      },
+      {
+        "type": "observed-at",
+        "from": "document:d6aa64db776069997660f1fd",
+        "to": "observation_time:f3f408730d3b9218c945e37e"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:3b2035a3b189898121895b5a",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "supports",
+        "from": "passage:3b2035a3b189898121895b5a",
+        "to": "claim:58006a332d6a278a6c0a7377",
+        "passage": "passage:3b2035a3b189898121895b5a",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 0,
+        "end": 161,
+        "method": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+        "confidence": 0.9930811524391174,
+        "relevance": 0.3888888888888889,
+        "temporal_fit": "unconstrained",
+        "provenance_completeness": 0.6,
+        "origin_cluster": "document:d6aa64db776069997660f1fd",
+        "timestamp": "2026-12-05T18:06:54.312462+00:00",
+        "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:5ede79d79193e1b2fb3454af",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:e1e45ec38e4fcdb957d9784a",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:7e91ecb0ad245894fc4cb5b4",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:dc41f85850a151aee2c29ce7",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:70190b60ced49073fe2f3a60",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:933165e6b930adff4ead2246",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:678b6a5d37de50e25fc5149b",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:2153bf798757feafb504a636",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:32d367e78ec5f81ec8099a3d",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:11cd83264e8bb05ac841bc82",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "ambiguous",
+        "from": "passage:11cd83264e8bb05ac841bc82",
+        "to": "claim:58006a332d6a278a6c0a7377",
+        "passage": "passage:11cd83264e8bb05ac841bc82",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 436,
+        "end": 507,
+        "method": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+        "confidence": 0.6343188881874084,
+        "relevance": 0.0625,
+        "temporal_fit": "unconstrained",
+        "provenance_completeness": 0.6,
+        "origin_cluster": "document:d6aa64db776069997660f1fd",
+        "timestamp": "2026-12-05T18:06:54.312462+00:00",
+        "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:2e24da135fa6355ec5aa48ac",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "ambiguous",
+        "from": "passage:2e24da135fa6355ec5aa48ac",
+        "to": "claim:58006a332d6a278a6c0a7377",
+        "passage": "passage:2e24da135fa6355ec5aa48ac",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 508,
+        "end": 755,
+        "method": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+        "confidence": 0.8745510578155518,
+        "relevance": 0.09090909090909091,
+        "temporal_fit": "unconstrained",
+        "provenance_completeness": 0.6,
+        "origin_cluster": "document:d6aa64db776069997660f1fd",
+        "timestamp": "2026-12-05T18:06:54.312462+00:00",
+        "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:23dc1a091466e19e1f56a168",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:9ed1978914f7e67dd6fdf545",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "ambiguous",
+        "from": "passage:9ed1978914f7e67dd6fdf545",
+        "to": "claim:58006a332d6a278a6c0a7377",
+        "passage": "passage:9ed1978914f7e67dd6fdf545",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 907,
+        "end": 1129,
+        "method": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+        "confidence": 0.9953097701072693,
+        "relevance": 0.125,
+        "temporal_fit": "unconstrained",
+        "provenance_completeness": 0.6,
+        "origin_cluster": "document:d6aa64db776069997660f1fd",
+        "timestamp": "2026-12-05T18:06:54.312462+00:00",
+        "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:9f17f665fae625593383bb68",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:e4c30085fbfa73e5aef5b376",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "ambiguous",
+        "from": "passage:e4c30085fbfa73e5aef5b376",
+        "to": "claim:58006a332d6a278a6c0a7377",
+        "passage": "passage:e4c30085fbfa73e5aef5b376",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 1366,
+        "end": 1535,
+        "method": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+        "confidence": 0.8310711979866028,
+        "relevance": 0.08,
+        "temporal_fit": "unconstrained",
+        "provenance_completeness": 0.6,
+        "origin_cluster": "document:d6aa64db776069997660f1fd",
+        "timestamp": "2026-12-05T18:06:54.312462+00:00",
+        "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:f8a74e8693ddc4f3d24ed3be",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "ambiguous",
+        "from": "passage:f8a74e8693ddc4f3d24ed3be",
+        "to": "claim:58006a332d6a278a6c0a7377",
+        "passage": "passage:f8a74e8693ddc4f3d24ed3be",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 1536,
+        "end": 1632,
+        "method": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+        "confidence": 0.897799551486969,
+        "relevance": 0.17647058823529413,
+        "temporal_fit": "unconstrained",
+        "provenance_completeness": 0.6,
+        "origin_cluster": "document:d6aa64db776069997660f1fd",
+        "timestamp": "2026-12-05T18:06:54.312462+00:00",
+        "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:bffb2745cc58162fc5d3c143",
+        "to": "document:d6aa64db776069997660f1fd"
+      },
+      {
+        "type": "ambiguous",
+        "from": "passage:bffb2745cc58162fc5d3c143",
+        "to": "claim:58006a332d6a278a6c0a7377",
+        "passage": "passage:bffb2745cc58162fc5d3c143",
+        "document": "document:d6aa64db776069997660f1fd",
+        "start": 1633,
+        "end": 1901,
+        "method": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+        "confidence": 0.9962060451507568,
+        "relevance": 0.10344827586206896,
+        "temporal_fit": "unconstrained",
+        "provenance_completeness": 0.6,
+        "origin_cluster": "document:d6aa64db776069997660f1fd",
+        "timestamp": "2026-12-05T18:06:54.312462+00:00",
+        "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e"
+      },
+      {
+        "type": "extracted-from",
+        "from": "passage:911a343d91671d5df5cde648",
+        "to": "document:d6aa64db776069997660f1fd"
+      }
+    ],
+    "clusters": {
+      "document:d6aa64db776069997660f1fd": "document:d6aa64db776069997660f1fd"
+    },
+    "perspectives": {
+      "stakeholder": "residents workers patients households riders access affordability equity survey",
+      "methodological": "method trial study measurement sample audit monitoring bias uncertainty",
+      "geographic": "regional urban rural district location geographic local national",
+      "temporal": "trend seasonal historical long term follow up annual before after"
+    },
+    "covered": [],
+    "gaps": [
+      "geographic",
+      "methodological",
+      "stakeholder",
+      "temporal"
+    ]
+  },
+  "statements": [
+    {
+      "id": "claim:58006a332d6a278a6c0a7377",
+      "claim": "Cordilleran Ice Sheet covered a large portion of North America",
+      "status": "supported",
+      "independent_origins": {
+        "supports": 1
+      },
+      "citations": [
+        {
+          "passage": "passage:3b2035a3b189898121895b5a",
+          "document": "document:d6aa64db776069997660f1fd",
+          "start": 0,
+          "end": 161,
+          "method": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
+          "confidence": 0.9930811524391174,
+          "relevance": 0.3888888888888889,
+          "temporal_fit": "unconstrained",
+          "provenance_completeness": 0.6,
+          "origin_cluster": "document:d6aa64db776069997660f1fd",
+          "timestamp": "2026-12-05T18:06:54.312462+00:00",
+          "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e",
+          "stance": "supports",
+          "perspectives": [],
+          "url": "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+          "canonical": "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+          "publisher": "Wikipedia",
+          "quote": "The Cordilleran ice sheet was a major ice sheet that periodically covered large parts of North America during glacial periods over the last ~ 2.6 million years ."
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "search_calls": 1,
+    "pages_fetched": 1,
+    "pages_admitted": 1,
+    "retrieval_tokens": 359,
+    "latency_seconds": 3.3490237499354407,
+    "estimated_cost": 0.0
+  }
+}

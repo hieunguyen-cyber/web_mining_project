@@ -1,0 +1,13 @@
+{
+  "provider": "catalog",
+  "catalog_timestamp": "2026-12-05T00:00:00Z",
+  "allowed_hosts": ["www.w3.org"],
+  "delay_seconds": 1,
+  "max_requests": 10,
+  "max_bytes": 2200000,
+  "pages": [
+    {"url": "https://www.w3.org/TR/prov-overview/", "title": "PROV Overview", "description": "Overview of provenance, W3C PROV documents, entities, activities, agents and data interchange.", "permitted": true, "license": "W3C Document License; preserve source attribution", "publisher":"W3C", "primary":true},
+    {"url": "https://www.w3.org/TR/prov-primer/", "title": "PROV Primer", "description": "Examples for provenance, attribution, derivation, newspapers and publication history.", "permitted": true, "license": "W3C Document License; preserve source attribution", "publisher":"W3C", "primary":true},
+    {"url": "https://www.w3.org/TR/prov-o/", "title": "PROV-O ontology", "description": "Ontology classes, RDF properties and formal semantics for provenance.", "permitted": true, "license": "W3C Document License; preserve source attribution", "publisher":"W3C", "primary":true}
+  ]
+}

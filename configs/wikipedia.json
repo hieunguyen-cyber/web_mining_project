@@ -1,0 +1,11 @@
+{
+  "endpoint": "https://en.wikipedia.org/w/api.php",
+  "allowed_hosts": ["en.wikipedia.org"],
+  "publisher": "Wikipedia",
+  "permitted": true,
+  "license": "Wikipedia article text, CC BY-SA; retain attribution and source URL",
+  "delay_seconds": 1,
+  "timeout_seconds": 8,
+  "max_requests": 24,
+  "max_bytes": 3000000
+}

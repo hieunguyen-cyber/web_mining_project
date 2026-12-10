@@ -1,0 +1,17 @@
+# Core and test environment used for the reproducibility runs on CPython 3.12.
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.4.2
+threadpoolctl==3.5.0
+joblib==1.4.2
+beautifulsoup4==4.12.3
+soupsieve==2.5
+Protego==0.1.16
+six==1.16.0
+pytest==8.3.5
+ruff==0.11.8
+iniconfig==2.0.0
+packaging==24.2
+pluggy==1.5.0
+setuptools==80.9.0
+wheel==0.45.1

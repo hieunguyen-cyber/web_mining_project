@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ampwm"
+version = "0.1.0"
+description = "Adaptive multi-perspective web mining with source-aware evidence graphs"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "scikit-learn>=1.3,<2", "beautifulsoup4>=4.12,<5", "Protego>=0.1.16,<1"]
+
+[project.optional-dependencies]
+nli = ["torch>=2.1,<3", "transformers>=4.40,<5"]
+test = ["pytest>=7,<10", "ruff>=0.11,<0.12"]
+
+[project.scripts]
+ampwm = "ampwm.cli:main"
+
+[tool.setuptools]
+packages = ["ampwm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"

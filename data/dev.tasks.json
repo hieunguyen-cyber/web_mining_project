@@ -1,0 +1,18 @@
+[
+  {
+    "id": "roofs",
+    "split": "dev",
+    "question": "What effects were reported for Marin cool roofs?",
+    "type": "verification",
+    "claims": [
+      "Marin cool roofs reduced indoor temperatures",
+      "Marin cool roofs increased installation costs",
+      "Marin cool roofs may have reduced summer cooling demand"
+    ],
+    "perspectives": {
+      "thermal": "indoor temperatures",
+      "economic": "installation costs",
+      "temporal": "summer cooling demand"
+    }
+  }
+]

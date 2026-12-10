@@ -1,0 +1,5017 @@
+{
+  "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e",
+  "model": "lexical-nli-en/1",
+  "generator": "extractive-v1",
+  "retriever": "tfidf-lsa-v1",
+  "budget": {
+    "calls": 5,
+    "pages": 10,
+    "batch": 2,
+    "tokens": 12000,
+    "seconds": 90,
+    "cost_limit": 0,
+    "search_price": 0,
+    "page_price": 0,
+    "coverage_weight": 1,
+    "independence_weight": 0.8,
+    "conflict_weight": 1.2,
+    "cost_weight": 0.15,
+    "redundancy_weight": 0.45,
+    "min_gain": 0.12
+  },
+  "k": 10,
+  "repeats": 3,
+  "summary": {
+    "ampwm": {
+      "verdict_accuracy": 0.5714285714285714,
+      "cited_publishers": 0.7142857142857143,
+      "cited_origin_groups": 0.7142857142857143,
+      "recall_at_k": 1.0,
+      "evidence_per_search": 0.2285714285714286,
+      "citation_precision": 0.8,
+      "stance_f1": 0.5238095238095238,
+      "unsupported_claim_rate": 0.2,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 10,
+      "pages_admitted": 10,
+      "retrieval_tokens": 2007.2857142857142,
+      "latency_seconds": 0.15981997022893102,
+      "estimated_cost": 0.0
+    },
+    "hybrid": {
+      "verdict_accuracy": 0.5714285714285714,
+      "cited_publishers": 0.7142857142857143,
+      "cited_origin_groups": 0.7142857142857143,
+      "recall_at_k": 1.0,
+      "evidence_per_search": 0.2285714285714286,
+      "citation_precision": 0.8,
+      "stance_f1": 0.5238095238095238,
+      "unsupported_claim_rate": 0.2,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 10,
+      "pages_admitted": 10,
+      "retrieval_tokens": 1938.5714285714287,
+      "latency_seconds": 0.129547726130113,
+      "estimated_cost": 0.0
+    },
+    "multiquery": {
+      "verdict_accuracy": 0.5714285714285714,
+      "cited_publishers": 0.7142857142857143,
+      "cited_origin_groups": 0.7142857142857143,
+      "recall_at_k": 1.0,
+      "evidence_per_search": 0.2285714285714286,
+      "citation_precision": 0.8,
+      "stance_f1": 0.5238095238095238,
+      "unsupported_claim_rate": 0.2,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 4.142857142857143,
+      "pages_admitted": 4.142857142857143,
+      "retrieval_tokens": 908.8571428571429,
+      "latency_seconds": 0.10168227566672224,
+      "estimated_cost": 0.0
+    },
+    "storm": {
+      "verdict_accuracy": 0.5714285714285714,
+      "cited_publishers": 0.7142857142857143,
+      "cited_origin_groups": 0.7142857142857143,
+      "recall_at_k": 1.0,
+      "evidence_per_search": 0.2285714285714286,
+      "citation_precision": 0.8,
+      "stance_f1": 0.5238095238095238,
+      "unsupported_claim_rate": 0.2,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 3.142857142857143,
+      "pages_admitted": 3.142857142857143,
+      "retrieval_tokens": 679.7142857142857,
+      "latency_seconds": 0.08996725408914721,
+      "estimated_cost": 0.0
+    },
+    "graphrag": {
+      "verdict_accuracy": 0.5714285714285714,
+      "cited_publishers": 0.7142857142857143,
+      "cited_origin_groups": 0.7142857142857143,
+      "recall_at_k": 1.0,
+      "evidence_per_search": 0.2285714285714286,
+      "citation_precision": 0.8,
+      "stance_f1": 0.5238095238095238,
+      "unsupported_claim_rate": 0.2,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 8,
+      "pages_admitted": 8,
+      "retrieval_tokens": 1562.142857142857,
+      "latency_seconds": 0.11112168452902031,
+      "estimated_cost": 0.0
+    },
+    "confidence": {
+      "verdict_accuracy": 0.5714285714285714,
+      "cited_publishers": 0.7142857142857143,
+      "cited_origin_groups": 0.7142857142857143,
+      "recall_at_k": 1.0,
+      "evidence_per_search": 0.5714285714285714,
+      "citation_precision": 0.8,
+      "stance_f1": 0.5238095238095238,
+      "unsupported_claim_rate": 0.2,
+      "audit_completeness": 1.0,
+      "search_calls": 3.857142857142857,
+      "pages_fetched": 6.285714285714286,
+      "pages_admitted": 6.285714285714286,
+      "retrieval_tokens": 1310.4285714285713,
+      "latency_seconds": 0.10134398800853107,
+      "estimated_cost": 0.0
+    }
+  },
+  "paired_bootstrap": {
+    "hybrid": {
+      "verdict_accuracy": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_publishers": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall_at_k": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "evidence_per_search": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "citation_precision": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "stance_f1": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "unsupported_claim_rate": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 7,
+        "difference": 68.71428571428571,
+        "ci95": [
+          -85.14285714285714,
+          208.575
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 7,
+        "difference": 0.03027224409881802,
+        "ci95": [
+          0.0052076171127347585,
+          0.060559127969983285
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "multiquery": {
+      "verdict_accuracy": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_publishers": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall_at_k": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "evidence_per_search": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "citation_precision": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "stance_f1": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "unsupported_claim_rate": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 7,
+        "difference": 5.857142857142857,
+        "ci95": [
+          5.571428571428571,
+          6.0
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 7,
+        "difference": 5.857142857142857,
+        "ci95": [
+          5.571428571428571,
+          6.0
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 7,
+        "difference": 1098.4285714285713,
+        "ci95": [
+          859.3321428571429,
+          1349.035714285714
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 7,
+        "difference": 0.05813769456220879,
+        "ci95": [
+          0.025888702621506086,
+          0.09885494050658529
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "storm": {
+      "verdict_accuracy": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_publishers": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall_at_k": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "evidence_per_search": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "citation_precision": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "stance_f1": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "unsupported_claim_rate": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 7,
+        "difference": 6.857142857142857,
+        "ci95": [
+          6.142857142857143,
+          7.571428571428571
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 7,
+        "difference": 6.857142857142857,
+        "ci95": [
+          6.142857142857143,
+          7.571428571428571
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 7,
+        "difference": 1327.5714285714287,
+        "ci95": [
+          1014.1428571428571,
+          1633.2857142857142
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 7,
+        "difference": 0.06985271613978382,
+        "ci95": [
+          0.02103756813504289,
+          0.12950894626278783
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "graphrag": {
+      "verdict_accuracy": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_publishers": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall_at_k": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "evidence_per_search": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "citation_precision": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "stance_f1": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "unsupported_claim_rate": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 7,
+        "difference": 2,
+        "ci95": [
+          2.0,
+          2.0
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 7,
+        "difference": 2,
+        "ci95": [
+          2.0,
+          2.0
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 7,
+        "difference": 445.14285714285717,
+        "ci95": [
+          294.8178571428571,
+          573.8714285714285
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 7,
+        "difference": 0.04869828569991071,
+        "ci95": [
+          0.0012326680161225169,
+          0.10407030650350775
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "confidence": {
+      "verdict_accuracy": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_publishers": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "cited_origin_groups": {
+        "n_tasks": 7,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall_at_k": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "evidence_per_search": {
+        "n_tasks": 7,
+        "difference": -0.34285714285714286,
+        "ci95": [
+          -0.8,
+          0.0
+        ]
+      },
+      "citation_precision": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "stance_f1": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "unsupported_claim_rate": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "audit_completeness": {
+        "n_tasks": 5,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "search_calls": {
+        "n_tasks": 7,
+        "difference": 1.1428571428571428,
+        "ci95": [
+          0.0,
+          2.857142857142857
+        ]
+      },
+      "pages_fetched": {
+        "n_tasks": 7,
+        "difference": 3.7142857142857144,
+        "ci95": [
+          2.0,
+          6.285714285714286
+        ]
+      },
+      "pages_admitted": {
+        "n_tasks": 7,
+        "difference": 3.7142857142857144,
+        "ci95": [
+          2.0,
+          6.285714285714286
+        ]
+      },
+      "retrieval_tokens": {
+        "n_tasks": 7,
+        "difference": 696.8571428571429,
+        "ci95": [
+          425.13928571428573,
+          1045.839285714285
+        ]
+      },
+      "latency_seconds": {
+        "n_tasks": 7,
+        "difference": 0.058475982220399944,
+        "ci95": [
+          -0.025300570528045116,
+          0.15583547036762216
+        ]
+      },
+      "estimated_cost": {
+        "n_tasks": 7,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "targets": {
+    "unsupported_claim_rate": {
+      "baseline": "hybrid",
+      "paired_tasks": 5,
+      "gain": 0.0,
+      "threshold": 0.15,
+      "met": false
+    }
+  },
+  "rows": [
+    {
+      "task": "fever/dev/136213",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1539,
+        "latency_seconds": 0.5809642499079928,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "hybrid",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1738,
+        "latency_seconds": 0.3129912499571219,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "multiquery",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 624,
+        "latency_seconds": 0.2095514580141753,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "storm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.10038670804351568,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "graphrag",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1466,
+        "latency_seconds": 0.1176102499011904,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "confidence",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 2.0,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.01494274998549372,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "hybrid",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1738,
+        "latency_seconds": 0.12183729209937155,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "multiquery",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 624,
+        "latency_seconds": 0.08356679102871567,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "storm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.07367054105270654,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "graphrag",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1466,
+        "latency_seconds": 0.09914949990343302,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "confidence",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 2.0,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.016536124981939793,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "ampwm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1539,
+        "latency_seconds": 0.13276712503284216,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "multiquery",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 624,
+        "latency_seconds": 0.1180505839874968,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "storm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.07394658401608467,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "graphrag",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1466,
+        "latency_seconds": 0.14470658299978822,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "confidence",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 2.0,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.028345416067168117,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "ampwm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1539,
+        "latency_seconds": 0.17340500000864267,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/136213",
+      "variant": "hybrid",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1738,
+        "latency_seconds": 0.16023895796388388,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1923,
+        "latency_seconds": 0.3361234579933807,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "hybrid",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1738,
+        "latency_seconds": 0.19024704198818654,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "multiquery",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 554,
+        "latency_seconds": 0.06551824999041855,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "storm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.06274579197634012,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "graphrag",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1419,
+        "latency_seconds": 0.08575349999591708,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "confidence",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 1.0,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.020103582995943725,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "hybrid",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1738,
+        "latency_seconds": 0.09944095893297344,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "multiquery",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 554,
+        "latency_seconds": 0.08239475009031594,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "storm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.07863454089965671,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "graphrag",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1419,
+        "latency_seconds": 0.09076954098418355,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "confidence",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 1.0,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.008316707913763821,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "ampwm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1923,
+        "latency_seconds": 0.1444745829794556,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "multiquery",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 554,
+        "latency_seconds": 0.18390487495344132,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "storm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.09096487506758422,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "graphrag",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1419,
+        "latency_seconds": 0.09609070897568017,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "confidence",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 1.0,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 1,
+        "pages_fetched": 2,
+        "pages_admitted": 2,
+        "retrieval_tokens": 391,
+        "latency_seconds": 0.015073042013682425,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "ampwm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1923,
+        "latency_seconds": 0.16832708404399455,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "hybrid",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1738,
+        "latency_seconds": 0.1339602500665933,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1447,
+        "latency_seconds": 0.11060041701421142,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "hybrid",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1152,
+        "latency_seconds": 0.09707941696979105,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "multiquery",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 908,
+        "latency_seconds": 0.12502054090145975,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "storm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 5,
+        "pages_admitted": 5,
+        "retrieval_tokens": 938,
+        "latency_seconds": 0.09075504099018872,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "graphrag",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1019,
+        "latency_seconds": 0.15499337506480515,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "confidence",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1019,
+        "latency_seconds": 0.09852695802692324,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "hybrid",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1152,
+        "latency_seconds": 0.15896437503397465,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "multiquery",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 908,
+        "latency_seconds": 0.10844450001604855,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "storm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 5,
+        "pages_admitted": 5,
+        "retrieval_tokens": 938,
+        "latency_seconds": 0.14519362500868738,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "graphrag",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1019,
+        "latency_seconds": 0.13409162499010563,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "confidence",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1019,
+        "latency_seconds": 0.3942124170716852,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "ampwm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1447,
+        "latency_seconds": 0.12949525006115437,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "multiquery",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 908,
+        "latency_seconds": 0.08820683299563825,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "storm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 5,
+        "pages_admitted": 5,
+        "retrieval_tokens": 938,
+        "latency_seconds": 0.1969109169440344,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "graphrag",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1019,
+        "latency_seconds": 0.11583133309613913,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "confidence",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1019,
+        "latency_seconds": 0.2247536249924451,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "ampwm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1447,
+        "latency_seconds": 0.11543391703162342,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "hybrid",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1152,
+        "latency_seconds": 0.09562329098116606,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2230,
+        "latency_seconds": 0.14291037491057068,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "hybrid",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2129,
+        "latency_seconds": 0.16248008294496685,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "multiquery",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 1214,
+        "latency_seconds": 0.10489341604989022,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "storm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 778,
+        "latency_seconds": 0.15219745901413262,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "graphrag",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1777,
+        "latency_seconds": 0.18835987499915063,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "confidence",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1777,
+        "latency_seconds": 0.18391983304172754,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "hybrid",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2129,
+        "latency_seconds": 0.1126047499710694,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "multiquery",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 1214,
+        "latency_seconds": 0.1504380409605801,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "storm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 778,
+        "latency_seconds": 0.10733116697520018,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "graphrag",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1777,
+        "latency_seconds": 0.13646000006701797,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "confidence",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1777,
+        "latency_seconds": 0.12883295805659145,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "ampwm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2230,
+        "latency_seconds": 0.12588291603606194,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "multiquery",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 1214,
+        "latency_seconds": 0.06878791598137468,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "storm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 778,
+        "latency_seconds": 0.09062945900950581,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "graphrag",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1777,
+        "latency_seconds": 0.1554372499231249,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "confidence",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1777,
+        "latency_seconds": 0.12878233403898776,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "ampwm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2230,
+        "latency_seconds": 0.14478016691282392,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "hybrid",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2129,
+        "latency_seconds": 0.17174541694112122,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet has a short history of a few years",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2647,
+        "latency_seconds": 0.13020774989854544,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "hybrid",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2799,
+        "latency_seconds": 0.11063704104162753,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "multiquery",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 1179,
+        "latency_seconds": 0.10070795798674226,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "storm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 735,
+        "latency_seconds": 0.07342112495098263,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "graphrag",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 2305,
+        "latency_seconds": 0.0876275000628084,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "confidence",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 2305,
+        "latency_seconds": 0.08897683396935463,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "hybrid",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2799,
+        "latency_seconds": 0.09924695803783834,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "multiquery",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 1179,
+        "latency_seconds": 0.08827629196457565,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "storm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 735,
+        "latency_seconds": 0.0728919169632718,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "graphrag",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 2305,
+        "latency_seconds": 0.09699504193849862,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "confidence",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 2305,
+        "latency_seconds": 0.0899234579410404,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "ampwm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2647,
+        "latency_seconds": 0.09473387501202524,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "multiquery",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 1179,
+        "latency_seconds": 0.07847445807419717,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "storm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 735,
+        "latency_seconds": 0.08134662499651313,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "graphrag",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 2305,
+        "latency_seconds": 0.07397879206109792,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "confidence",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 2305,
+        "latency_seconds": 0.07513354090042412,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "ampwm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2647,
+        "latency_seconds": 0.1055322919273749,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "hybrid",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 0,
+        "cited_origin_groups": 0,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": null,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": null,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": null,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2799,
+        "latency_seconds": 0.09287662501446903,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "2.6 million years is how far cordilleran ice sheet dates back to",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2370,
+        "latency_seconds": 0.1346257079858333,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "hybrid",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2433,
+        "latency_seconds": 0.09352595801465213,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "multiquery",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 893,
+        "latency_seconds": 0.08148337493184954,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "storm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 735,
+        "latency_seconds": 0.06143345800228417,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "graphrag",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1762,
+        "latency_seconds": 0.1398770840605721,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "confidence",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1865,
+        "latency_seconds": 0.10544487508013844,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "hybrid",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2433,
+        "latency_seconds": 0.12377658300101757,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "multiquery",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 893,
+        "latency_seconds": 0.06610079202800989,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "storm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 735,
+        "latency_seconds": 0.061508208978921175,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "graphrag",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1762,
+        "latency_seconds": 0.08103450003545731,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "confidence",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1865,
+        "latency_seconds": 0.1398999170633033,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "ampwm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2370,
+        "latency_seconds": 0.15099441702477634,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "multiquery",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 893,
+        "latency_seconds": 0.09380183299072087,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "storm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 3,
+        "pages_admitted": 3,
+        "retrieval_tokens": 735,
+        "latency_seconds": 0.06335279205814004,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "graphrag",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1762,
+        "latency_seconds": 0.08291216602083296,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "confidence",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1865,
+        "latency_seconds": 0.09079337504226714,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "ampwm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2370,
+        "latency_seconds": 0.08599729102570564,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "hybrid",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 1.0,
+        "stance_f1": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2433,
+        "latency_seconds": 0.08245462493505329,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1895,
+        "latency_seconds": 0.07660425000358373,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "hybrid",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1581,
+        "latency_seconds": 0.10097604093607515,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "multiquery",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 5,
+        "pages_admitted": 5,
+        "retrieval_tokens": 990,
+        "latency_seconds": 0.0690717090619728,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "storm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 790,
+        "latency_seconds": 0.05145908403210342,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "graphrag",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1187,
+        "latency_seconds": 0.08078587497584522,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "confidence",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1425,
+        "latency_seconds": 0.10729458299465477,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "hybrid",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1581,
+        "latency_seconds": 0.07794754195492715,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "multiquery",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 5,
+        "pages_admitted": 5,
+        "retrieval_tokens": 990,
+        "latency_seconds": 0.08201574999839067,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "storm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 790,
+        "latency_seconds": 0.07088199991267174,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "graphrag",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1187,
+        "latency_seconds": 0.09544487507082522,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "confidence",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1425,
+        "latency_seconds": 0.07837837503757328,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "ampwm",
+      "repeat": 1,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1895,
+        "latency_seconds": 0.12496174999978393,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "multiquery",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 5,
+        "pages_admitted": 5,
+        "retrieval_tokens": 990,
+        "latency_seconds": 0.08661766699515283,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "storm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 4,
+        "pages_admitted": 4,
+        "retrieval_tokens": 790,
+        "latency_seconds": 0.08965041697956622,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "graphrag",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1187,
+        "latency_seconds": 0.07564599998295307,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "confidence",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 8,
+        "pages_admitted": 8,
+        "retrieval_tokens": 1425,
+        "latency_seconds": 0.09003304096404463,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "ampwm",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1895,
+        "latency_seconds": 0.14739749999716878,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "hybrid",
+      "repeat": 2,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.0,
+        "stance_f1": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1581,
+        "latency_seconds": 0.12184779194649309,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was a minor ice sheet"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet was a minor ice sheet",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            0,
+            161,
+            "refutes"
+          ]
+        }
+      ]
+    }
+  ]
+}

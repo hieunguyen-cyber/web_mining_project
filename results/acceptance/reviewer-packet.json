@@ -1,0 +1,208 @@
+[
+  {
+    "id": "e2ec9db12337428dfff8",
+    "dimension": "claim_grounding",
+    "question": "What did the Meridian night service peak wait times office report show?",
+    "claim": "The Meridian night service reduced peak wait times",
+    "assessment": "disputed",
+    "citations": [
+      {
+        "url": "https://meridian-reprint-two.acceptance.example/report",
+        "start": 0,
+        "end": 51,
+        "quote": "The Meridian night service reduced peak wait times.",
+        "stance": "supports"
+      },
+      {
+        "url": "https://meridian-audit.acceptance.example/report",
+        "start": 0,
+        "end": 58,
+        "quote": "The Meridian night service did not reduce peak wait times.",
+        "stance": "refutes"
+      },
+      {
+        "url": "https://meridian-reprint.acceptance.example/report",
+        "start": 0,
+        "end": 51,
+        "quote": "The Meridian night service reduced peak wait times.",
+        "stance": "supports"
+      }
+    ],
+    "label": null
+  },
+  {
+    "id": "d989b0fa856b790cbbbf",
+    "dimension": "perspective_coverage",
+    "question": "What effects did the Aster transit program have for riders?",
+    "claim": "Does the report substantively address environmental (roadside noise and schools)?",
+    "assessment": "review coverage",
+    "citations": [
+      {
+        "url": "https://aster-access-followup.acceptance.example/report",
+        "start": 0,
+        "end": 64,
+        "quote": "The Aster transit program improved wheelchair access for riders.",
+        "stance": "supports"
+      },
+      {
+        "url": "https://aster-cost-study.acceptance.example/report",
+        "start": 0,
+        "end": 56,
+        "quote": "Aster transit reduced household travel costs for riders.",
+        "stance": "supports"
+      },
+      {
+        "url": "https://aster-noise-study.acceptance.example/report",
+        "start": 0,
+        "end": 50,
+        "quote": "Aster transit lowered roadside noise near schools.",
+        "stance": "supports"
+      }
+    ],
+    "label": null
+  },
+  {
+    "id": "cc4e5d76711db7224cf4",
+    "dimension": "claim_grounding",
+    "question": "What effects did the Aster transit program have for riders?",
+    "claim": "Aster transit reduced household travel costs for riders",
+    "assessment": "supported",
+    "citations": [
+      {
+        "url": "https://aster-cost-study.acceptance.example/report",
+        "start": 0,
+        "end": 56,
+        "quote": "Aster transit reduced household travel costs for riders.",
+        "stance": "supports"
+      }
+    ],
+    "label": null
+  },
+  {
+    "id": "47fcaad2353b208fe6cb",
+    "dimension": "claim_grounding",
+    "question": "What effects did the Aster transit program have for riders?",
+    "claim": "The Aster transit program improved wheelchair access for riders",
+    "assessment": "supported",
+    "citations": [
+      {
+        "url": "https://aster-access-followup.acceptance.example/report",
+        "start": 0,
+        "end": 64,
+        "quote": "The Aster transit program improved wheelchair access for riders.",
+        "stance": "supports"
+      }
+    ],
+    "label": null
+  },
+  {
+    "id": "dd5e5c5121945334a39f",
+    "dimension": "claim_grounding",
+    "question": "What effects did the Aster transit program have for riders?",
+    "claim": "Aster transit lowered roadside noise near schools",
+    "assessment": "supported",
+    "citations": [
+      {
+        "url": "https://aster-noise-study.acceptance.example/report",
+        "start": 0,
+        "end": 50,
+        "quote": "Aster transit lowered roadside noise near schools.",
+        "stance": "supports"
+      }
+    ],
+    "label": null
+  },
+  {
+    "id": "5f6530408d1b050656b6",
+    "dimension": "perspective_coverage",
+    "question": "What effects did the Aster transit program have for riders?",
+    "claim": "Does the report substantively address access (wheelchair access and riders)?",
+    "assessment": "review coverage",
+    "citations": [
+      {
+        "url": "https://aster-access-followup.acceptance.example/report",
+        "start": 0,
+        "end": 64,
+        "quote": "The Aster transit program improved wheelchair access for riders.",
+        "stance": "supports"
+      },
+      {
+        "url": "https://aster-cost-study.acceptance.example/report",
+        "start": 0,
+        "end": 56,
+        "quote": "Aster transit reduced household travel costs for riders.",
+        "stance": "supports"
+      },
+      {
+        "url": "https://aster-noise-study.acceptance.example/report",
+        "start": 0,
+        "end": 50,
+        "quote": "Aster transit lowered roadside noise near schools.",
+        "stance": "supports"
+      }
+    ],
+    "label": null
+  },
+  {
+    "id": "3f3bf891ea4797148f37",
+    "dimension": "perspective_coverage",
+    "question": "What effects did the Aster transit program have for riders?",
+    "claim": "Does the report substantively address economic (household travel costs and affordability)?",
+    "assessment": "review coverage",
+    "citations": [
+      {
+        "url": "https://aster-access-followup.acceptance.example/report",
+        "start": 0,
+        "end": 64,
+        "quote": "The Aster transit program improved wheelchair access for riders.",
+        "stance": "supports"
+      },
+      {
+        "url": "https://aster-cost-study.acceptance.example/report",
+        "start": 0,
+        "end": 56,
+        "quote": "Aster transit reduced household travel costs for riders.",
+        "stance": "supports"
+      },
+      {
+        "url": "https://aster-noise-study.acceptance.example/report",
+        "start": 0,
+        "end": 50,
+        "quote": "Aster transit lowered roadside noise near schools.",
+        "stance": "supports"
+      }
+    ],
+    "label": null
+  },
+  {
+    "id": "ba0693a7374aa4ff4036",
+    "dimension": "perspective_coverage",
+    "question": "What did the Meridian night service peak wait times office report show?",
+    "claim": "Does the report substantively address temporal (peak wait times)?",
+    "assessment": "review coverage",
+    "citations": [
+      {
+        "url": "https://meridian-reprint-two.acceptance.example/report",
+        "start": 0,
+        "end": 51,
+        "quote": "The Meridian night service reduced peak wait times.",
+        "stance": "supports"
+      },
+      {
+        "url": "https://meridian-audit.acceptance.example/report",
+        "start": 0,
+        "end": 58,
+        "quote": "The Meridian night service did not reduce peak wait times.",
+        "stance": "refutes"
+      },
+      {
+        "url": "https://meridian-reprint.acceptance.example/report",
+        "start": 0,
+        "end": 51,
+        "quote": "The Meridian night service reduced peak wait times.",
+        "stance": "supports"
+      }
+    ],
+    "label": null
+  }
+]

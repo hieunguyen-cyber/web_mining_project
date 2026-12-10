@@ -1,0 +1,50 @@
+[
+  {
+    "id": "transit",
+    "split": "test",
+    "question": "What effects were reported for Linden night buses?",
+    "type": "verification",
+    "claims": [
+      "Linden night buses reduced rider waiting times",
+      "Linden night buses improved wheelchair access",
+      "Linden night buses may have reduced rural coverage"
+    ],
+    "perspectives": {
+      "riders": "rider waiting times",
+      "accessibility": "wheelchair access",
+      "geographic": "rural coverage"
+    }
+  },
+  {
+    "id": "refill",
+    "split": "test",
+    "question": "What effects were reported for Vale refill stations?",
+    "type": "research",
+    "claims": [
+      "Vale refill stations reduced plastic waste",
+      "Vale refill stations improved household access",
+      "Vale refill stations may have increased maintenance costs"
+    ],
+    "perspectives": {
+      "environmental": "plastic waste",
+      "stakeholder": "household access",
+      "economic": "maintenance costs"
+    }
+  },
+  {
+    "id": "library",
+    "split": "test",
+    "question": "What effects were reported for Arden evening libraries?",
+    "type": "verification",
+    "claims": [
+      "Arden evening libraries increased student attendance",
+      "Arden evening libraries improved worker access",
+      "Arden evening libraries may have increased winter energy demand"
+    ],
+    "perspectives": {
+      "students": "student attendance",
+      "stakeholder": "worker access",
+      "temporal": "winter energy demand"
+    }
+  }
+]

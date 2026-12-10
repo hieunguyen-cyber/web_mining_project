@@ -1,0 +1,30 @@
+{
+  "allowed_hosts": [
+    "kubernetes.io"
+  ],
+  "delay_seconds": 1,
+  "max_requests": 8,
+  "pages": [
+    {
+      "url": "https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/",
+      "publisher": "Kubernetes",
+      "permitted": true,
+      "primary": true,
+      "license": "Kubernetes documentation, CC BY 4.0"
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+      "publisher": "Kubernetes",
+      "permitted": true,
+      "primary": true,
+      "license": "Kubernetes documentation, CC BY 4.0"
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/",
+      "publisher": "Kubernetes",
+      "permitted": true,
+      "primary": true,
+      "license": "Kubernetes documentation, CC BY 4.0"
+    }
+  ]
+}

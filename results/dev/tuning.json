@@ -1,0 +1,37 @@
+{
+  "trials": [
+    {
+      "parameters": {
+        "coverage_weight": 1,
+        "independence_weight": 0.8,
+        "conflict_weight": 1.2,
+        "min_gain": 0.12
+      },
+      "objective": 1.0
+    },
+    {
+      "parameters": {
+        "coverage_weight": 1.4,
+        "independence_weight": 0.8,
+        "conflict_weight": 0.9,
+        "min_gain": 0.18
+      },
+      "objective": 1.0
+    },
+    {
+      "parameters": {
+        "coverage_weight": 0.8,
+        "independence_weight": 1.2,
+        "conflict_weight": 0.8,
+        "min_gain": 0.2
+      },
+      "objective": 1.0
+    }
+  ],
+  "selected": {
+    "coverage_weight": 1,
+    "independence_weight": 0.8,
+    "conflict_weight": 1.2,
+    "min_gain": 0.12
+  }
+}

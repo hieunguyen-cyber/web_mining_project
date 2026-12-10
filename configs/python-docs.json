@@ -1,0 +1,11 @@
+{
+  "provider":"catalog",
+  "catalog_timestamp":"2026-12-05T00:00:00Z",
+  "allowed_hosts":["docs.python.org"],
+  "delay_seconds":1,
+  "max_requests":10,
+  "pages":[
+    {"url":"https://docs.python.org/3/howto/sorting.html","title":"Python sorting techniques","description":"Stable sorting of records, key functions, comparison and sort order.","permitted":true,"license":"Python Software Foundation License, Python documentation","publisher":"Python Software Foundation","primary":true},
+    {"url":"https://docs.python.org/3/library/bisect.html","title":"Python bisection algorithms","description":"Insertion into sorted sequences, bisection performance and searching sorted lists.","permitted":true,"license":"Python Software Foundation License, Python documentation","publisher":"Python Software Foundation","primary":true}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "n": 8,
+  "observed_agreement": 0.625,
+  "cohen_kappa": 0.25,
+  "disagreements": [
+    "e2ec9db12337428dfff8",
+    "47fcaad2353b208fe6cb",
+    "3f3bf891ea4797148f37"
+  ],
+  "final": {
+    "e2ec9db12337428dfff8": "uncertain",
+    "d989b0fa856b790cbbbf": "inadequate",
+    "cc4e5d76711db7224cf4": "adequate",
+    "47fcaad2353b208fe6cb": "uncertain",
+    "dd5e5c5121945334a39f": "adequate",
+    "5f6530408d1b050656b6": "inadequate",
+    "3f3bf891ea4797148f37": "uncertain",
+    "ba0693a7374aa4ff4036": "inadequate"
+  },
+  "label_source": "simulated acceptance labels; not human annotation"
+}

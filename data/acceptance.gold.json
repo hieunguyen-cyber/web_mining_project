@@ -1,0 +1,148 @@
+{
+  "acceptance-perspectives": {
+    "edges": [
+      {
+        "claim": "The Aster transit program improved wheelchair access for riders.",
+        "url": "https://aster-overview.acceptance.example/report",
+        "start": 0,
+        "end": 64,
+        "stance": "supports"
+      },
+      {
+        "claim": "The Aster transit program improved wheelchair access for riders.",
+        "url": "https://aster-republication.acceptance.example/report",
+        "start": 0,
+        "end": 64,
+        "stance": "supports"
+      },
+      {
+        "claim": "Aster transit reduced household travel costs for riders.",
+        "url": "https://aster-cost-study.acceptance.example/report",
+        "start": 0,
+        "end": 56,
+        "stance": "supports"
+      },
+      {
+        "claim": "Aster transit lowered roadside noise near schools.",
+        "url": "https://aster-noise-study.acceptance.example/report",
+        "start": 0,
+        "end": 50,
+        "stance": "supports"
+      },
+      {
+        "claim": "The Aster transit program improved wheelchair access for riders.",
+        "url": "https://aster-access-followup.acceptance.example/report",
+        "start": 0,
+        "end": 64,
+        "stance": "supports"
+      }
+    ],
+    "origins": {
+      "https://aster-overview.acceptance.example/report": "study-aster",
+      "https://aster-republication.acceptance.example/report": "study-aster",
+      "https://aster-cost-study.acceptance.example/report": "cost-study",
+      "https://aster-noise-study.acceptance.example/report": "noise-study",
+      "https://aster-access-followup.acceptance.example/report": "study-aster"
+    },
+    "perspectives": {
+      "access": [
+        {
+          "claim": "The Aster transit program improved wheelchair access for riders.",
+          "url": "https://aster-overview.acceptance.example/report",
+          "start": 0,
+          "end": 64,
+          "stance": "supports"
+        },
+        {
+          "claim": "The Aster transit program improved wheelchair access for riders.",
+          "url": "https://aster-access-followup.acceptance.example/report",
+          "start": 0,
+          "end": 64,
+          "stance": "supports"
+        }
+      ],
+      "economic": [
+        {
+          "claim": "Aster transit reduced household travel costs for riders.",
+          "url": "https://aster-cost-study.acceptance.example/report",
+          "start": 0,
+          "end": 56,
+          "stance": "supports"
+        }
+      ],
+      "environmental": [
+        {
+          "claim": "Aster transit lowered roadside noise near schools.",
+          "url": "https://aster-noise-study.acceptance.example/report",
+          "start": 0,
+          "end": 50,
+          "stance": "supports"
+        }
+      ]
+    }
+  },
+  "acceptance-grounding": {
+    "edges": [
+      {
+        "claim": "The Meridian night service reduced peak wait times.",
+        "url": "https://meridian-press-release.acceptance.example/report",
+        "start": 0,
+        "end": 51,
+        "stance": "supports"
+      },
+      {
+        "claim": "The Meridian night service reduced peak wait times.",
+        "url": "https://meridian-reprint.acceptance.example/report",
+        "start": 0,
+        "end": 51,
+        "stance": "supports"
+      },
+      {
+        "claim": "The Meridian night service reduced peak wait times.",
+        "url": "https://meridian-reprint-two.acceptance.example/report",
+        "start": 0,
+        "end": 51,
+        "stance": "supports"
+      },
+      {
+        "claim": "The Meridian night service reduced peak wait times.",
+        "url": "https://meridian-reprint-three.acceptance.example/report",
+        "start": 0,
+        "end": 51,
+        "stance": "supports"
+      },
+      {
+        "claim": "The Meridian night service reduced peak wait times.",
+        "url": "https://meridian-audit.acceptance.example/report",
+        "start": 0,
+        "end": 58,
+        "stance": "refutes"
+      }
+    ],
+    "origins": {
+      "https://meridian-press-release.acceptance.example/report": "office-release",
+      "https://meridian-reprint.acceptance.example/report": "office-release",
+      "https://meridian-reprint-two.acceptance.example/report": "office-release",
+      "https://meridian-reprint-three.acceptance.example/report": "office-release",
+      "https://meridian-audit.acceptance.example/report": "independent-audit"
+    },
+    "perspectives": {
+      "temporal": [
+        {
+          "claim": "The Meridian night service reduced peak wait times.",
+          "url": "https://meridian-press-release.acceptance.example/report",
+          "start": 0,
+          "end": 51,
+          "stance": "supports"
+        },
+        {
+          "claim": "The Meridian night service reduced peak wait times.",
+          "url": "https://meridian-reprint-two.acceptance.example/report",
+          "start": 0,
+          "end": 51,
+          "stance": "supports"
+        }
+      ]
+    }
+  }
+}

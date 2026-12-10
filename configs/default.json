@@ -1,0 +1,6 @@
+{
+  "calls": 5, "pages": 10, "batch": 2, "tokens": 12000, "seconds": 90,
+  "cost_limit": 0, "search_price": 0, "page_price": 0,
+  "coverage_weight": 1.0, "independence_weight": 0.8, "conflict_weight": 1.2,
+  "cost_weight": 0.15, "redundancy_weight": 0.45, "min_gain": 0.12
+}

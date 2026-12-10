@@ -1,0 +1,83 @@
+{
+  "source_inputs": [
+    {
+      "id": "fever-dev",
+      "url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+      "bytes": 4349935,
+      "sha256": "e89865bfe1b4dd054e03dd57d7241a6fde24862905f31117cf0cd719f7c78df7"
+    },
+    {
+      "id": "fever-wiki-range-364606027-366703178",
+      "url": "https://fever.ai/download/fever/wiki-pages.zip",
+      "bytes": 2097152,
+      "sha256": "8a7697ab67872e6e6d54a912afa808f9d41796bf90835a03a4d430bfa6a754d8"
+    },
+    {
+      "id": "averitec-dev",
+      "url": "https://raw.githubusercontent.com/MichSchli/AVeriTeC/main/data/dev.json",
+      "bytes": 1785475,
+      "sha256": "499793726b4a5406780928a3d9dedc48d6dd53de778f22437d129cacdb08e300"
+    },
+    {
+      "id": "averitec-store-range-0-1048575",
+      "url": "https://huggingface.co/chenxwh/AVeriTeC/resolve/main/data_store/knowledge_store/dev_knowledge_store.zip",
+      "bytes": 1048576,
+      "sha256": "ebfefd1495b56343225fbf296ce8fb33206ee588e83972a2bf91709720daef39"
+    },
+    {
+      "id": "deepresearch-prompts",
+      "url": "https://raw.githubusercontent.com/Ayanami0730/deep_research_bench/main/data/prompt_data/query.jsonl",
+      "bytes": 38080,
+      "sha256": "62b197a264a027fd4e2e795ff322a82dd6d566f5e350596ccc7572539ec987d1"
+    }
+  ],
+  "tracks": {
+    "fever": {
+      "expected_tasks_and_gold_rows": 19998,
+      "artifacts": {
+        "tasks.json": {
+          "rows_or_pages": 19998,
+          "sha256": "8ecb2d2928fbc24aaff3282c93c266b33c5b86b9fa66af1ae75625a86e1fb123"
+        },
+        "gold.json": {
+          "rows_or_pages": 19998,
+          "sha256": "fb34eb960bbe002ee4943485d1d3ad38985cbea07f881bd8c2119a7682102314"
+        },
+        "snapshot.json": {
+          "rows_or_pages": 401,
+          "sha256": "581d33a91fd89c0cbfd5844dccef31d405fe13bd84f9ba0b98a411456a54fc11"
+        }
+      }
+    },
+    "averitec": {
+      "expected_tasks_and_gold_rows": 500,
+      "artifacts": {
+        "tasks.json": {
+          "rows_or_pages": 500,
+          "sha256": "63ac94b5b0fa2fde9717d45ec1a80ef3a7bceeca32b9ad8f87bd8f2043d750b7"
+        },
+        "gold.json": {
+          "rows_or_pages": 500,
+          "sha256": "e6fa7c48b4edce170ac52b22b66604e7529493d2ff5217b40b09e157ef163c4e"
+        },
+        "snapshot.json": {
+          "rows_or_pages": 34,
+          "sha256": "69b2197e12d618c144ae7ea0b31de13d1905c1b220aafee3457fe547b542b62e"
+        }
+      }
+    },
+    "deepresearch": {
+      "expected_tasks_and_gold_rows": 100,
+      "artifacts": {
+        "tasks.json": {
+          "rows_or_pages": 100,
+          "sha256": "7d993c033efcfd27c1ebcb1ce7ec80f1b85eb800c7362b343538a19f0a851dfa"
+        },
+        "gold.json": {
+          "rows_or_pages": 100,
+          "sha256": "fbea3bd8d3d13e69029d65921ca89e2f8c56b9c1302a57acfc8187ed946de995"
+        }
+      }
+    }
+  }
+}

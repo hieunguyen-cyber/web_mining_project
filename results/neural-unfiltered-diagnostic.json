@@ -1,0 +1,271 @@
+{
+  "snapshot": "snapshot:2a7bd5f149735a1bbba4c74e",
+  "model": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40",
+  "generator": "extractive-v1",
+  "retriever": "tfidf-lsa-v1",
+  "budget": {
+    "calls": 5,
+    "pages": 10,
+    "batch": 2,
+    "tokens": 12000,
+    "seconds": 90,
+    "cost_limit": 0,
+    "search_price": 0,
+    "page_price": 0,
+    "coverage_weight": 1,
+    "independence_weight": 0.8,
+    "conflict_weight": 1.2,
+    "cost_weight": 0.15,
+    "redundancy_weight": 0.45,
+    "min_gain": 0.12
+  },
+  "k": 10,
+  "repeats": 1,
+  "summary": {
+    "ampwm": {
+      "verdict_accuracy": 0.2857142857142857,
+      "cited_publishers": 1,
+      "cited_origin_groups": 1,
+      "recall_at_k": 1.0,
+      "evidence_per_search": 0.2285714285714286,
+      "citation_precision": 0.050688881011461656,
+      "stance_f1": 0.0928305832127432,
+      "unsupported_claim_rate": 0.7142857142857143,
+      "audit_completeness": 1.0,
+      "search_calls": 5,
+      "pages_fetched": 10,
+      "pages_admitted": 10,
+      "retrieval_tokens": 2015.5714285714287,
+      "latency_seconds": 18.981772107022284,
+      "estimated_cost": 0.0
+    }
+  },
+  "paired_bootstrap": {},
+  "targets": {},
+  "rows": [
+    {
+      "task": "fever/dev/136213",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.4,
+        "aspect_coverage": null,
+        "citation_precision": 0.02,
+        "stance_f1": 0.038461538461538464,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1817,
+        "latency_seconds": 16.67837825010065,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet covered a large portion of North America"
+        },
+        {
+          "category": "missing evidence edge",
+          "edge": [
+            "cordilleran ice sheet covered a large portion of north america",
+            "https://en.wikipedia.org/wiki/Cordilleran_Ice_Sheet",
+            508,
+            755,
+            "supports"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/121545",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.1,
+        "stance_f1": 0.18181818181818182,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1572,
+        "latency_seconds": 12.759000665973872,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Large parts of North America was periodically covered by Cordilleran Ice Sheet"
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/156831",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.023809523809523808,
+        "stance_f1": 0.046511627906976744,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1263,
+        "latency_seconds": 11.624454625067301,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "Cordilleran Ice Sheet was located in North America"
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/149038",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.019230769230769232,
+        "stance_f1": 0.03773584905660377,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2627,
+        "latency_seconds": 24.885932000004686,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    },
+    {
+      "task": "fever/dev/103833",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.14285714285714285,
+        "stance_f1": 0.25,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2872,
+        "latency_seconds": 26.064749917015433,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "2.6 million years is how far Cordilleran Ice Sheet dates back to"
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/97534",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 0.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.016666666666666666,
+        "stance_f1": 0.03278688524590164,
+        "unsupported_claim_rate": 1.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 2407,
+        "latency_seconds": 23.063972207950428,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": [
+        {
+          "category": "unsupported assessment",
+          "claim": "There was a major ice sheet called Cordilleran Ice Sheet"
+        }
+      ]
+    },
+    {
+      "task": "fever/dev/101985",
+      "variant": "ampwm",
+      "repeat": 0,
+      "metrics": {
+        "verdict_accuracy": 1.0,
+        "cited_publishers": 1,
+        "cited_origin_groups": 1,
+        "recall_at_k": 1.0,
+        "independent_evidence_recall": null,
+        "evidence_per_search": 0.2,
+        "aspect_coverage": null,
+        "citation_precision": 0.03225806451612903,
+        "stance_f1": 0.0625,
+        "unsupported_claim_rate": 0.0,
+        "cluster_pair_accuracy": null,
+        "audit_completeness": 1.0,
+        "search_calls": 5,
+        "pages_fetched": 10,
+        "pages_admitted": 10,
+        "retrieval_tokens": 1551,
+        "latency_seconds": 17.795917083043605,
+        "estimated_cost": 0.0
+      },
+      "per_perspective": {},
+      "errors": []
+    }
+  ]
+}
