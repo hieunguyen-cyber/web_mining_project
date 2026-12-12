@@ -1,0 +1,1 @@
+Travel by low-income households appears to have risen, on a small sample. [E1] Weekly Digest says an increase is possible [E2], and Applied Policy Lab says it may have increased, on preliminary evidence. [E3] Car journeys into the centre dropped 24.5 percent, per Community Newsletter. [E4]

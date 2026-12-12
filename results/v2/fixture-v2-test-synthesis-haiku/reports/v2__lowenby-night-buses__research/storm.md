@@ -1,0 +1,3 @@
+Late-night travel costs fell by 8 percent after the Lowenby night buses, in two items. [E1][E2] An audit found no reduction in late-night travel costs attributable to the buses, so the sources conflict on this point and the claim that costs fell is disputed. [E3] The audit statement itself is what the audit reportedly found, so that wording is supported as a report of the finding, although the refuted label conflicts with that reading. [E3] Wheelchair access at night stops appears to have improved, but the sample was small, so that claim is qualified. [E4] On-time departures improved, so that statement is supported. [E5]
+
+Gap: the stakeholder perspective has no evidence in the list.

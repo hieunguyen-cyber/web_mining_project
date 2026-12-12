@@ -1,0 +1,1 @@
+Users reported better care access for uninsured residents under the Elverby community clinics, according to the Metro Bulletin. [E1] Clinic running costs rose by 10 percent following the clinics, according to the Evaluation Collective. [E2] Each finding rests on a single source, and no listed evidence contradicts either.

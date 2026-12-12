@@ -1,0 +1,2 @@
+Night-time road collisions fell by 31 percent after the Corravale street lighting upgrade. [E1] Bat activity fell by 17% after the upgrade. [E2] Light pollution rose by roughly 13.5%, which contradicts the claim that it was reduced. [E3] The Applied Policy Lab says it is possible the upgrade increased evening footfall, a qualified finding. [E4] The evidence does not establish any effect on council electricity costs.
+Gap: no evidence on the economic, geographic, methodological, stakeholder or temporal perspectives.

@@ -1,0 +1,2 @@
+The Haldane Cross night buses may have reduced commute times for shift workers, but the item notes that the evidence is preliminary. [E1] Reported assaults at bus stops were cut by roughly 28%. [E2] Two items report that on-time departures improved, which contradicts the claim that they worsened. [E3][E4] The evidence does not establish any effect on wheelchair access or late-night travel costs.
+Gap: no evidence on the economic, equity, geographic, methodological or temporal perspectives.

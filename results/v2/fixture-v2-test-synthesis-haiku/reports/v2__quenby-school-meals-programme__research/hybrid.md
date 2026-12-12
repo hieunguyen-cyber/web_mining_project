@@ -1,0 +1,1 @@
+Pupil attendance rose after the Quenby school meals programme began: the Applied Policy Lab reports 23.5 percent [E1] and the Field Research Unit reports 15 percent. [E2] Family food spending fell by 35.5 percent according to the Statistics Bureau [E3] and the Community Newsletter. [E4]

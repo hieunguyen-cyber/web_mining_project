@@ -1,0 +1,1 @@
+According to the Public Evidence Centre, there was a 38.5 percent decrease in weekly travel spending following the Ostwell fare cap. [E2] However, It is possible that the Ostwell fare cap reduced fare revenue. [E3]

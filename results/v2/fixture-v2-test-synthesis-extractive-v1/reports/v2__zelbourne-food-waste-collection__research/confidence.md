@@ -1,0 +1,5 @@
+Household recycling participation appears to have risen after the Zelbourne food waste collection began, but the sample was small. [E1]
+Methane emissions from waste fell by 29% after the Zelbourne food waste collection was introduced. [E3] However, Landfill waste did not fall after the Zelbourne food waste collection was introduced. [E4]
+Methane emissions from waste fell after the Zelbourne food waste collection was introduced. [E3]
+Landfill waste fell by 22.5% after the Zelbourne food waste collection was introduced. [E5] However, Landfill waste did not fall after the Zelbourne food waste collection was introduced. [E4]
+Landfill waste did not fall after the Zelbourne food waste collection was introduced. [E4] However, Landfill waste fell by 22.5% after the Zelbourne food waste collection was introduced. [E5]

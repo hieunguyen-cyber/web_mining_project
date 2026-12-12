@@ -1,0 +1,472 @@
+[
+  {
+    "id": "v2/haldane-cross-night-buses/research",
+    "split": "test",
+    "type": "research",
+    "question": "What changed after Haldane Cross introduced the night buses?"
+  },
+  {
+    "id": "v2/haldane-cross-night-buses/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Haldane Cross night buses supported by the evidence?",
+    "claims": [
+      "Haldane Cross night buses reduced commute times for shift workers",
+      "Haldane Cross night buses improved wheelchair access at night stops",
+      "Haldane Cross night buses reduced reported assaults at bus stops",
+      "Haldane Cross night buses worsened on-time departures",
+      "Haldane Cross night buses reduced late-night travel costs"
+    ]
+  },
+  {
+    "id": "v2/juniper-vale-cool-roofs/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Juniper Vale cool roofs?"
+  },
+  {
+    "id": "v2/juniper-vale-cool-roofs/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Juniper Vale cool roofs supported by the evidence?",
+    "claims": [
+      "Juniper Vale cool roofs reduced heat-related hospital admissions",
+      "Juniper Vale cool roofs worsened comfort in low-income housing",
+      "Juniper Vale cool roofs increased roof repair requests",
+      "Juniper Vale cool roofs reduced household energy bills",
+      "Juniper Vale cool roofs reduced indoor summer temperatures"
+    ]
+  },
+  {
+    "id": "v2/garrowmere-fare-cap/research",
+    "split": "test",
+    "type": "research",
+    "question": "What changed after Garrowmere introduced the fare cap?"
+  },
+  {
+    "id": "v2/garrowmere-fare-cap/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Garrowmere fare cap supported by the evidence?",
+    "claims": [
+      "Garrowmere fare cap increased fare revenue",
+      "Garrowmere fare cap reduced car journeys into the centre",
+      "Garrowmere fare cap increased bus ridership",
+      "Garrowmere fare cap reduced weekly travel spending",
+      "Garrowmere fare cap increased travel by low-income households"
+    ]
+  },
+  {
+    "id": "v2/marrowfield-school-meals-programme/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Marrowfield school meals programme?"
+  },
+  {
+    "id": "v2/marrowfield-school-meals-programme/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Marrowfield school meals programme supported by the evidence?",
+    "claims": [
+      "Marrowfield school meals programme reduced participation by low-income pupils",
+      "Marrowfield school meals programme increased food waste in schools",
+      "Marrowfield school meals programme reduced child hunger",
+      "Marrowfield school meals programme increased pupil attendance",
+      "Marrowfield school meals programme reduced family food spending",
+      "Marrowfield school meals programme increased tourist visits"
+    ]
+  },
+  {
+    "id": "v2/greystow-street-lighting-upgrade/research",
+    "split": "test",
+    "type": "research",
+    "question": "What changed after Greystow introduced the street lighting upgrade?"
+  },
+  {
+    "id": "v2/greystow-street-lighting-upgrade/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Greystow street lighting upgrade supported by the evidence?",
+    "claims": [
+      "Greystow street lighting upgrade reduced council electricity costs",
+      "Greystow street lighting upgrade increased tourist visits",
+      "Greystow street lighting upgrade increased night-time road collisions",
+      "Greystow street lighting upgrade increased evening footfall",
+      "Greystow street lighting upgrade increased light pollution",
+      "Greystow street lighting upgrade reduced bat activity"
+    ]
+  },
+  {
+    "id": "v2/dovemere-community-clinics/research",
+    "split": "test",
+    "type": "research",
+    "question": "How did the Dovemere community clinics affect people in Dovemere?"
+  },
+  {
+    "id": "v2/dovemere-community-clinics/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Dovemere community clinics supported by the evidence?",
+    "claims": [
+      "Dovemere community clinics increased emergency department visits",
+      "Dovemere community clinics increased tourist visits",
+      "Dovemere community clinics increased winter flu vaccinations",
+      "Dovemere community clinics reduced patient waiting times",
+      "Dovemere community clinics improved care access for uninsured residents",
+      "Dovemere community clinics increased clinic running costs"
+    ]
+  },
+  {
+    "id": "v2/ravensholt-food-waste-collection/research",
+    "split": "test",
+    "type": "research",
+    "question": "What changed after Ravensholt introduced the food waste collection?"
+  },
+  {
+    "id": "v2/ravensholt-food-waste-collection/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Ravensholt food waste collection supported by the evidence?",
+    "claims": [
+      "Ravensholt food waste collection reduced council disposal costs",
+      "Ravensholt food waste collection reduced household recycling participation",
+      "Ravensholt food waste collection increased rat sightings",
+      "Ravensholt food waste collection reduced methane emissions from waste",
+      "Ravensholt food waste collection increased tourist visits",
+      "Ravensholt food waste collection reduced landfill waste"
+    ]
+  },
+  {
+    "id": "v2/norbridge-low-traffic-neighbourhoods/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Norbridge low-traffic neighbourhoods?"
+  },
+  {
+    "id": "v2/norbridge-low-traffic-neighbourhoods/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Norbridge low-traffic neighbourhoods supported by the evidence?",
+    "claims": [
+      "Norbridge low-traffic neighbourhoods increased emergency response times",
+      "Norbridge low-traffic neighbourhoods increased traffic on boundary roads",
+      "Norbridge low-traffic neighbourhoods increased road injuries",
+      "Norbridge low-traffic neighbourhoods increased trade at local shops",
+      "Norbridge low-traffic neighbourhoods reduced nitrogen dioxide levels"
+    ]
+  },
+  {
+    "id": "v2/saltmarsh-end-night-buses/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Saltmarsh End night buses?"
+  },
+  {
+    "id": "v2/saltmarsh-end-night-buses/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Saltmarsh End night buses supported by the evidence?",
+    "claims": [
+      "Saltmarsh End night buses reduced late-night travel costs",
+      "Saltmarsh End night buses improved on-time departures",
+      "Saltmarsh End night buses improved wheelchair access at night stops",
+      "Saltmarsh End night buses increased reported assaults at bus stops",
+      "Saltmarsh End night buses increased tourist visits",
+      "Saltmarsh End night buses reduced commute times for shift workers"
+    ]
+  },
+  {
+    "id": "v2/pellingham-cool-roofs/research",
+    "split": "test",
+    "type": "research",
+    "question": "How did the Pellingham cool roofs affect people in Pellingham?"
+  },
+  {
+    "id": "v2/pellingham-cool-roofs/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Pellingham cool roofs supported by the evidence?",
+    "claims": [
+      "Pellingham cool roofs increased indoor summer temperatures",
+      "Pellingham cool roofs increased roof repair requests",
+      "Pellingham cool roofs improved comfort in low-income housing",
+      "Pellingham cool roofs reduced household energy bills",
+      "Pellingham cool roofs reduced heat-related hospital admissions",
+      "Pellingham cool roofs increased tourist visits"
+    ]
+  },
+  {
+    "id": "v2/ostwell-fare-cap/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Ostwell fare cap?"
+  },
+  {
+    "id": "v2/ostwell-fare-cap/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Ostwell fare cap supported by the evidence?",
+    "claims": [
+      "Ostwell fare cap increased tourist visits",
+      "Ostwell fare cap reduced car journeys into the centre",
+      "Ostwell fare cap increased bus ridership",
+      "Ostwell fare cap reduced travel by low-income households",
+      "Ostwell fare cap reduced weekly travel spending",
+      "Ostwell fare cap reduced fare revenue"
+    ]
+  },
+  {
+    "id": "v2/ashcombe-school-meals-programme/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Ashcombe school meals programme?"
+  },
+  {
+    "id": "v2/ashcombe-school-meals-programme/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Ashcombe school meals programme supported by the evidence?",
+    "claims": [
+      "Ashcombe school meals programme increased tourist visits",
+      "Ashcombe school meals programme reduced participation by low-income pupils",
+      "Ashcombe school meals programme reduced child hunger",
+      "Ashcombe school meals programme increased food waste in schools",
+      "Ashcombe school meals programme reduced family food spending",
+      "Ashcombe school meals programme increased pupil attendance"
+    ]
+  },
+  {
+    "id": "v2/corravale-street-lighting-upgrade/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Corravale street lighting upgrade?"
+  },
+  {
+    "id": "v2/corravale-street-lighting-upgrade/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Corravale street lighting upgrade supported by the evidence?",
+    "claims": [
+      "Corravale street lighting upgrade reduced night-time road collisions",
+      "Corravale street lighting upgrade reduced bat activity",
+      "Corravale street lighting upgrade reduced council electricity costs",
+      "Corravale street lighting upgrade reduced light pollution",
+      "Corravale street lighting upgrade increased evening footfall"
+    ]
+  },
+  {
+    "id": "v2/elverby-community-clinics/research",
+    "split": "test",
+    "type": "research",
+    "question": "How did the Elverby community clinics affect people in Elverby?"
+  },
+  {
+    "id": "v2/elverby-community-clinics/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Elverby community clinics supported by the evidence?",
+    "claims": [
+      "Elverby community clinics reduced emergency department visits",
+      "Elverby community clinics reduced patient waiting times",
+      "Elverby community clinics increased clinic running costs",
+      "Elverby community clinics increased winter flu vaccinations",
+      "Elverby community clinics worsened care access for uninsured residents"
+    ]
+  },
+  {
+    "id": "v2/zelbourne-food-waste-collection/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Zelbourne food waste collection?"
+  },
+  {
+    "id": "v2/zelbourne-food-waste-collection/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Zelbourne food waste collection supported by the evidence?",
+    "claims": [
+      "Zelbourne food waste collection reduced methane emissions from waste",
+      "Zelbourne food waste collection reduced council disposal costs",
+      "Zelbourne food waste collection reduced landfill waste",
+      "Zelbourne food waste collection reduced rat sightings",
+      "Zelbourne food waste collection increased tourist visits",
+      "Zelbourne food waste collection increased household recycling participation"
+    ]
+  },
+  {
+    "id": "v2/brindlewick-low-traffic-neighbourhoods/research",
+    "split": "test",
+    "type": "research",
+    "question": "How did the Brindlewick low-traffic neighbourhoods affect people in Brindlewick?"
+  },
+  {
+    "id": "v2/brindlewick-low-traffic-neighbourhoods/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Brindlewick low-traffic neighbourhoods supported by the evidence?",
+    "claims": [
+      "Brindlewick low-traffic neighbourhoods reduced road injuries",
+      "Brindlewick low-traffic neighbourhoods increased emergency response times",
+      "Brindlewick low-traffic neighbourhoods increased traffic on boundary roads",
+      "Brindlewick low-traffic neighbourhoods increased trade at local shops",
+      "Brindlewick low-traffic neighbourhoods increased nitrogen dioxide levels"
+    ]
+  },
+  {
+    "id": "v2/lowenby-night-buses/research",
+    "split": "test",
+    "type": "research",
+    "question": "What changed after Lowenby introduced the night buses?"
+  },
+  {
+    "id": "v2/lowenby-night-buses/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Lowenby night buses supported by the evidence?",
+    "claims": [
+      "Lowenby night buses reduced commute times for shift workers",
+      "Lowenby night buses reduced late-night travel costs",
+      "Lowenby night buses reduced reported assaults at bus stops",
+      "Lowenby night buses improved wheelchair access at night stops",
+      "Lowenby night buses worsened on-time departures"
+    ]
+  },
+  {
+    "id": "v2/larkholm-cool-roofs/research",
+    "split": "test",
+    "type": "research",
+    "question": "What were the effects of the Larkholm cool roofs?"
+  },
+  {
+    "id": "v2/larkholm-cool-roofs/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Larkholm cool roofs supported by the evidence?",
+    "claims": [
+      "Larkholm cool roofs reduced indoor summer temperatures",
+      "Larkholm cool roofs improved comfort in low-income housing",
+      "Larkholm cool roofs increased household energy bills",
+      "Larkholm cool roofs reduced heat-related hospital admissions",
+      "Larkholm cool roofs increased roof repair requests",
+      "Larkholm cool roofs increased tourist visits"
+    ]
+  },
+  {
+    "id": "v2/varrington-fare-cap/research",
+    "split": "test",
+    "type": "research",
+    "question": "How did the Varrington fare cap affect people in Varrington?"
+  },
+  {
+    "id": "v2/varrington-fare-cap/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Varrington fare cap supported by the evidence?",
+    "claims": [
+      "Varrington fare cap reduced weekly travel spending",
+      "Varrington fare cap reduced travel by low-income households",
+      "Varrington fare cap reduced car journeys into the centre",
+      "Varrington fare cap increased bus ridership",
+      "Varrington fare cap reduced fare revenue"
+    ]
+  },
+  {
+    "id": "v2/quenby-school-meals-programme/research",
+    "split": "test",
+    "type": "research",
+    "question": "How did the Quenby school meals programme affect people in Quenby?"
+  },
+  {
+    "id": "v2/quenby-school-meals-programme/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Quenby school meals programme supported by the evidence?",
+    "claims": [
+      "Quenby school meals programme reduced food waste in schools",
+      "Quenby school meals programme increased pupil attendance",
+      "Quenby school meals programme reduced child hunger",
+      "Quenby school meals programme reduced family food spending",
+      "Quenby school meals programme increased participation by low-income pupils"
+    ]
+  },
+  {
+    "id": "v2/ilsmoor-street-lighting-upgrade/research",
+    "split": "test",
+    "type": "research",
+    "question": "What changed after Ilsmoor introduced the street lighting upgrade?"
+  },
+  {
+    "id": "v2/ilsmoor-street-lighting-upgrade/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Ilsmoor street lighting upgrade supported by the evidence?",
+    "claims": [
+      "Ilsmoor street lighting upgrade increased council electricity costs",
+      "Ilsmoor street lighting upgrade reduced bat activity",
+      "Ilsmoor street lighting upgrade reduced night-time road collisions",
+      "Ilsmoor street lighting upgrade increased evening footfall",
+      "Ilsmoor street lighting upgrade increased tourist visits",
+      "Ilsmoor street lighting upgrade increased light pollution"
+    ]
+  },
+  {
+    "id": "v2/merriton-community-clinics/research",
+    "split": "test",
+    "type": "research",
+    "question": "How did the Merriton community clinics affect people in Merriton?"
+  },
+  {
+    "id": "v2/merriton-community-clinics/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Merriton community clinics supported by the evidence?",
+    "claims": [
+      "Merriton community clinics increased tourist visits",
+      "Merriton community clinics reduced clinic running costs",
+      "Merriton community clinics improved care access for uninsured residents",
+      "Merriton community clinics reduced patient waiting times",
+      "Merriton community clinics increased winter flu vaccinations",
+      "Merriton community clinics reduced emergency department visits"
+    ]
+  },
+  {
+    "id": "v2/kestrelby-food-waste-collection/research",
+    "split": "test",
+    "type": "research",
+    "question": "What changed after Kestrelby introduced the food waste collection?"
+  },
+  {
+    "id": "v2/kestrelby-food-waste-collection/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Kestrelby food waste collection supported by the evidence?",
+    "claims": [
+      "Kestrelby food waste collection reduced methane emissions from waste",
+      "Kestrelby food waste collection reduced council disposal costs",
+      "Kestrelby food waste collection reduced rat sightings",
+      "Kestrelby food waste collection reduced landfill waste",
+      "Kestrelby food waste collection increased household recycling participation",
+      "Kestrelby food waste collection increased tourist visits"
+    ]
+  },
+  {
+    "id": "v2/iverholt-low-traffic-neighbourhoods/research",
+    "split": "test",
+    "type": "research",
+    "question": "How did the Iverholt low-traffic neighbourhoods affect people in Iverholt?"
+  },
+  {
+    "id": "v2/iverholt-low-traffic-neighbourhoods/verify",
+    "split": "test",
+    "type": "verification",
+    "question": "Are these statements about the Iverholt low-traffic neighbourhoods supported by the evidence?",
+    "claims": [
+      "Iverholt low-traffic neighbourhoods reduced nitrogen dioxide levels",
+      "Iverholt low-traffic neighbourhoods increased tourist visits",
+      "Iverholt low-traffic neighbourhoods increased emergency response times",
+      "Iverholt low-traffic neighbourhoods reduced road injuries",
+      "Iverholt low-traffic neighbourhoods increased trade at local shops",
+      "Iverholt low-traffic neighbourhoods reduced traffic on boundary roads"
+    ]
+  }
+]

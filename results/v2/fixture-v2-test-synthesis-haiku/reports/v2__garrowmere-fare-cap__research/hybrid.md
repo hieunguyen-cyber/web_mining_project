@@ -1,0 +1,1 @@
+Fare revenue fell 11 percent following the Garrowmere fare cap, according to the Field Research Unit. [E1] Car journeys into the centre dropped 24.5 percent after the cap began, according to the Community Newsletter. [E2] The listed evidence does not address travel by low-income households.

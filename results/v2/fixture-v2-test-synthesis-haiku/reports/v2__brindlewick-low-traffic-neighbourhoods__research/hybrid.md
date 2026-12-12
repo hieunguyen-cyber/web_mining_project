@@ -1,0 +1,1 @@
+The Survey Cooperative reports that the Brindlewick low-traffic neighbourhoods raised emergency response times by roughly 33 percent [E1]. The Public Evidence Centre reports that trade at local shops grew 32 percent after the neighbourhoods began [E2]. No evidence in this set addresses boundary-road traffic, nitrogen dioxide or road injuries.

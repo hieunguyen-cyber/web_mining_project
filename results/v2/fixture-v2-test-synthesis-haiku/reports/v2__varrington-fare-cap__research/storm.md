@@ -1,0 +1,1 @@
+Fare revenue fell by 28% after the Varrington fare cap was introduced, although a second item gives 25.5%. [E1][E2] Weekly travel spending appears to have fallen, though the sample was small. [E3] It is possible the fare cap reduced weekly travel spending, a qualified finding. [E4]

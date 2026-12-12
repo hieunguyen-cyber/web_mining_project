@@ -1,0 +1,1 @@
+Participation by low-income pupils rose by 27 percent after the Marrowfield school meals programme, so that statement is supported. [E1] Family food spending fell, with one item saying 33 percent and another saying roughly 22.5 percent, so the cut is supported although the size differs. [E2][E3] No listed evidence addresses pupil attendance, so that statement is insufficient.

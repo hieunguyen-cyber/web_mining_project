@@ -1,0 +1,2 @@
+The Field Research Unit reports that nitrogen dioxide levels were cut by roughly 25 percent [E1]. The Public Evidence Centre says it is possible the Iverholt low-traffic neighbourhoods increased emergency response times [E2]. The Records Laboratory reports that road injuries dropped 17.5 percent after the neighbourhoods began [E3]. The Urban Observatory reports that trade at local shops rose by roughly 35.5 percent [E4].
+Gap: methodological and stakeholder perspectives have no evidence.

@@ -1,0 +1,1 @@
+Patient waiting times dropped about 30 percent after the Dovemere community clinics began, according to the Evaluation Collective. [E1] The Survey Cooperative reports a cut of roughly 30.5 percent. [E2]

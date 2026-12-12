@@ -1,0 +1,2 @@
+The Records Laboratory reports that patient waiting times at the Elverby community clinics fell by 33.5 percent [E2]. The Evaluation Collective reports that clinic running costs rose by 10 percent [E3]. The Community Research Trust says the clinics may have reduced emergency department visits, although the evidence is preliminary [E1]. Metro Bulletin and Field Research Unit both report that care access for uninsured residents improved, which contradicts a worsening [E4][E5].
+Gap: geographic, methodological, safety and temporal perspectives have no evidence.

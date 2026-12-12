@@ -1,0 +1,21 @@
+{
+  "_comment": "Pinned checkpoints for the v0.2 neural backends. Download with scripts/fetch_models.py into a local directory (no symlinks needed on Windows) and pass that directory to --nli-model / --embedder.",
+  "nli": {
+    "repo": "cross-encoder/nli-deberta-v3-base",
+    "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+    "training_data": "SNLI + MultiNLI (no FEVER), so FEVER evaluation is not contaminated by NLI training data",
+    "bytes": 748850517
+  },
+  "embedder": {
+    "repo": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "pooling": "cls",
+    "bytes": 134411157
+  },
+  "nli_fever": {
+    "repo": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+    "training_data": "MultiNLI + FEVER-NLI (built from the FEVER train split) + ANLI; v0.3 exploratory stance model, evaluated on FEVER dev only",
+    "bytes": 380001591
+  }
+}

@@ -1,0 +1,5 @@
+Council disposal costs fell after the Ravensholt food waste collection was introduced. [E1]
+Rat sightings rose after the Ravensholt food waste collection was introduced. [E2]
+There was a decrease in methane emissions from waste following the Ravensholt food waste collection. [E3]
+The Ravensholt food waste collection reduced council disposal costs. [E1][E4]
+After the Ravensholt food waste collection began, household recycling participation grew. [E5]

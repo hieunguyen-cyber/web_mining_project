@@ -1,0 +1,3 @@
+Heat-related hospital admissions fell by roughly 38 percent after the Juniper Vale cool roofs, so that statement is supported. [E1] Comfort in low-income housing improved, which contradicts the claim that it worsened, so that claim is refuted. [E2][E3] Household energy bills fell by roughly 33.5 percent, so that statement is supported. [E4] Indoor summer temperatures may have fallen, though the evidence is qualified and based on a small sample, so that claim is qualified. [E5][E6] No listed evidence addresses roof repair requests.
+
+Gap: the announced-event and geographic perspectives have no evidence in the list.

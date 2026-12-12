@@ -1,0 +1,234 @@
+[
+  {
+    "id": "v2/ullswick-refill-stations/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What were the effects of the Ullswick refill stations?"
+  },
+  {
+    "id": "v2/ullswick-refill-stations/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Ullswick refill stations supported by the evidence?",
+    "claims": [
+      "Ullswick refill stations reduced household spending on bottled water",
+      "Ullswick refill stations reduced heat-related illness on hot days",
+      "Ullswick refill stations worsened drinking water access for homeless residents",
+      "Ullswick refill stations increased footfall at nearby shops",
+      "Ullswick refill stations reduced plastic bottle litter",
+      "Ullswick refill stations increased tourist visits"
+    ]
+  },
+  {
+    "id": "v2/kingsmere-evening-libraries/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What changed after Kingsmere introduced the evening libraries?"
+  },
+  {
+    "id": "v2/kingsmere-evening-libraries/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Kingsmere evening libraries supported by the evidence?",
+    "claims": [
+      "Kingsmere evening libraries increased winter energy use",
+      "Kingsmere evening libraries increased student attendance",
+      "Kingsmere evening libraries worsened access for shift workers",
+      "Kingsmere evening libraries increased library staffing costs",
+      "Kingsmere evening libraries reduced antisocial behaviour near libraries"
+    ]
+  },
+  {
+    "id": "v2/eastholt-bike-share/research",
+    "split": "dev",
+    "type": "research",
+    "question": "How did the Eastholt bike share affect people in Eastholt?"
+  },
+  {
+    "id": "v2/eastholt-bike-share/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Eastholt bike share supported by the evidence?",
+    "claims": [
+      "Eastholt bike share reduced commuting costs",
+      "Eastholt bike share reduced trips to the station",
+      "Eastholt bike share increased use by older residents",
+      "Eastholt bike share reduced short car trips",
+      "Eastholt bike share increased cycling injuries"
+    ]
+  },
+  {
+    "id": "v2/tolverton-flood-barriers/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What were the effects of the Tolverton flood barriers?"
+  },
+  {
+    "id": "v2/tolverton-flood-barriers/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Tolverton flood barriers supported by the evidence?",
+    "claims": [
+      "Tolverton flood barriers reduced river habitat quality",
+      "Tolverton flood barriers reduced flood damage to homes",
+      "Tolverton flood barriers reduced riverside business closures",
+      "Tolverton flood barriers reduced flooding downstream",
+      "Tolverton flood barriers reduced home insurance premiums"
+    ]
+  },
+  {
+    "id": "v2/amberleigh-refill-stations/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What changed after Amberleigh introduced the refill stations?"
+  },
+  {
+    "id": "v2/amberleigh-refill-stations/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Amberleigh refill stations supported by the evidence?",
+    "claims": [
+      "Amberleigh refill stations reduced plastic bottle litter",
+      "Amberleigh refill stations reduced heat-related illness on hot days",
+      "Amberleigh refill stations increased footfall at nearby shops",
+      "Amberleigh refill stations improved drinking water access for homeless residents",
+      "Amberleigh refill stations increased household spending on bottled water"
+    ]
+  },
+  {
+    "id": "v2/yarlow-evening-libraries/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What changed after Yarlow introduced the evening libraries?"
+  },
+  {
+    "id": "v2/yarlow-evening-libraries/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Yarlow evening libraries supported by the evidence?",
+    "claims": [
+      "Yarlow evening libraries increased library staffing costs",
+      "Yarlow evening libraries increased tourist visits",
+      "Yarlow evening libraries reduced antisocial behaviour near libraries",
+      "Yarlow evening libraries increased winter energy use",
+      "Yarlow evening libraries worsened access for shift workers",
+      "Yarlow evening libraries increased student attendance"
+    ]
+  },
+  {
+    "id": "v2/fallowmere-bike-share/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What were the effects of the Fallowmere bike share?"
+  },
+  {
+    "id": "v2/fallowmere-bike-share/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Fallowmere bike share supported by the evidence?",
+    "claims": [
+      "Fallowmere bike share reduced commuting costs",
+      "Fallowmere bike share reduced short car trips",
+      "Fallowmere bike share increased cycling injuries",
+      "Fallowmere bike share reduced trips to the station",
+      "Fallowmere bike share increased use by older residents"
+    ]
+  },
+  {
+    "id": "v2/dunholt-flood-barriers/research",
+    "split": "dev",
+    "type": "research",
+    "question": "How did the Dunholt flood barriers affect people in Dunholt?"
+  },
+  {
+    "id": "v2/dunholt-flood-barriers/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Dunholt flood barriers supported by the evidence?",
+    "claims": [
+      "Dunholt flood barriers reduced river habitat quality",
+      "Dunholt flood barriers increased tourist visits",
+      "Dunholt flood barriers increased riverside business closures",
+      "Dunholt flood barriers reduced flood damage to homes",
+      "Dunholt flood barriers reduced home insurance premiums",
+      "Dunholt flood barriers increased flooding downstream"
+    ]
+  },
+  {
+    "id": "v2/wexmoor-refill-stations/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What were the effects of the Wexmoor refill stations?"
+  },
+  {
+    "id": "v2/wexmoor-refill-stations/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Wexmoor refill stations supported by the evidence?",
+    "claims": [
+      "Wexmoor refill stations increased tourist visits",
+      "Wexmoor refill stations improved drinking water access for homeless residents",
+      "Wexmoor refill stations increased footfall at nearby shops",
+      "Wexmoor refill stations increased plastic bottle litter",
+      "Wexmoor refill stations reduced household spending on bottled water",
+      "Wexmoor refill stations reduced heat-related illness on hot days"
+    ]
+  },
+  {
+    "id": "v2/fennick-evening-libraries/research",
+    "split": "dev",
+    "type": "research",
+    "question": "How did the Fennick evening libraries affect people in Fennick?"
+  },
+  {
+    "id": "v2/fennick-evening-libraries/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Fennick evening libraries supported by the evidence?",
+    "claims": [
+      "Fennick evening libraries increased student attendance",
+      "Fennick evening libraries reduced winter energy use",
+      "Fennick evening libraries increased library staffing costs",
+      "Fennick evening libraries improved access for shift workers",
+      "Fennick evening libraries reduced antisocial behaviour near libraries"
+    ]
+  },
+  {
+    "id": "v2/jessop-hythe-bike-share/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What were the effects of the Jessop Hythe bike share?"
+  },
+  {
+    "id": "v2/jessop-hythe-bike-share/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Jessop Hythe bike share supported by the evidence?",
+    "claims": [
+      "Jessop Hythe bike share increased use by older residents",
+      "Jessop Hythe bike share increased cycling injuries",
+      "Jessop Hythe bike share increased commuting costs",
+      "Jessop Hythe bike share reduced short car trips",
+      "Jessop Hythe bike share increased trips to the station"
+    ]
+  },
+  {
+    "id": "v2/calderwick-flood-barriers/research",
+    "split": "dev",
+    "type": "research",
+    "question": "What were the effects of the Calderwick flood barriers?"
+  },
+  {
+    "id": "v2/calderwick-flood-barriers/verify",
+    "split": "dev",
+    "type": "verification",
+    "question": "Are these statements about the Calderwick flood barriers supported by the evidence?",
+    "claims": [
+      "Calderwick flood barriers reduced home insurance premiums",
+      "Calderwick flood barriers reduced river habitat quality",
+      "Calderwick flood barriers increased flooding downstream",
+      "Calderwick flood barriers reduced flood damage to homes",
+      "Calderwick flood barriers increased riverside business closures"
+    ]
+  }
+]

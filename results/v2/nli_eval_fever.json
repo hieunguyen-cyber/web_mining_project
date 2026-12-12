@@ -1,0 +1,96 @@
+{
+  "pairs": {
+    "dev": 294,
+    "test": 611
+  },
+  "labels": {
+    "qualifies": 45,
+    "supports": 178,
+    "ambiguous": 330,
+    "refutes": 58
+  },
+  "lexical": {
+    "test": {
+      "n": 611,
+      "accuracy": 0.9885433715220949,
+      "macro_f1": 0.9835419498840485,
+      "per_label_f1": {
+        "ambiguous": 0.9892802450229708,
+        "qualifies": 0.989010989010989,
+        "refutes": 0.9586776859504132,
+        "supports": 0.9971988795518207
+      },
+      "ece": 0.2723996570805081,
+      "confident_errors": 0,
+      "confusion": {
+        "ambiguous->ambiguous": 323,
+        "ambiguous->qualifies": 1,
+        "ambiguous->refutes": 5,
+        "ambiguous->supports": 1,
+        "qualifies->qualifies": 45,
+        "refutes->refutes": 58,
+        "supports->supports": 178
+      }
+    }
+  },
+  "transformer": {
+    "version": "transformer/ad0fa4c28624616f/t1/p0.5",
+    "temperature_fit_dev": {
+      "nll": {
+        "0.5": 0.22413570460246027,
+        "0.75": 0.1616740100549677,
+        "1.0": 0.1383375453145656,
+        "1.5": 0.14284052545322226,
+        "2.0": 0.18269724630079698,
+        "3.0": 0.2962525961575539
+      },
+      "selected": 1.0
+    },
+    "test_t1": {
+      "n": 611,
+      "accuracy": 0.9754500818330606,
+      "macro_f1": 0.964390820240984,
+      "per_label_f1": {
+        "ambiguous": 0.9770290964777948,
+        "qualifies": 0.9655172413793104,
+        "refutes": 0.9206349206349206,
+        "supports": 0.9943820224719101
+      },
+      "ece": 0.01329947732474328,
+      "confident_errors": 7,
+      "confusion": {
+        "ambiguous->ambiguous": 319,
+        "ambiguous->refutes": 10,
+        "ambiguous->supports": 1,
+        "qualifies->ambiguous": 3,
+        "qualifies->qualifies": 42,
+        "refutes->refutes": 58,
+        "supports->ambiguous": 1,
+        "supports->supports": 177
+      }
+    },
+    "test_calibrated": {
+      "n": 611,
+      "accuracy": 0.9754500818330606,
+      "macro_f1": 0.964390820240984,
+      "per_label_f1": {
+        "ambiguous": 0.9770290964777948,
+        "qualifies": 0.9655172413793104,
+        "refutes": 0.9206349206349206,
+        "supports": 0.9943820224719101
+      },
+      "ece": 0.01329947732474328,
+      "confident_errors": 7,
+      "confusion": {
+        "ambiguous->ambiguous": 319,
+        "ambiguous->refutes": 10,
+        "ambiguous->supports": 1,
+        "qualifies->ambiguous": 3,
+        "qualifies->qualifies": 42,
+        "refutes->refutes": 58,
+        "supports->ambiguous": 1,
+        "supports->supports": 177
+      }
+    }
+  }
+}

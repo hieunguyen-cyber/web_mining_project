@@ -1,0 +1,236 @@
+{
+  "v2/haldane-cross-night-buses/research": {
+    "workers": "journeys of people on late shifts",
+    "accessibility": "use by riders with mobility impairments",
+    "security": "personal security while waiting",
+    "reliability": "keeping to the published timetable"
+  },
+  "v2/ullswick-refill-stations/research": {
+    "affordability": "household outlay on drinks",
+    "environment": "single-use packaging discarded",
+    "equity": "provision for people without stable housing",
+    "health": "illness during heatwaves",
+    "high street": "custom for neighbouring retailers"
+  },
+  "v2/juniper-vale-cool-roofs/research": {
+    "comfort": "how hot dwellings get",
+    "bills": "what tenants pay for power",
+    "health": "hospital use in heatwaves",
+    "equity": "benefits for poorer tenants"
+  },
+  "v2/kingsmere-evening-libraries/research": {
+    "learners": "study habits of pupils",
+    "access": "opening for people who work days",
+    "budget": "outlay for the extra hours",
+    "energy": "power consumption in cold months"
+  },
+  "v2/garrowmere-fare-cap/research": {
+    "affordability": "money riders hand over each week",
+    "equity": "mobility of poorer households",
+    "congestion": "private vehicles entering the core",
+    "operator finances": "money collected by the operator"
+  },
+  "v2/eastholt-bike-share/research": {
+    "injuries": "people hurt while riding",
+    "costs": "outlay for getting to work",
+    "rail links": "connections to trains",
+    "older people": "uptake among seniors"
+  },
+  "v2/marrowfield-school-meals-programme/research": {
+    "attendance": "pupils turning up",
+    "family budgets": "grocery outlay of parents",
+    "nutrition": "children going without",
+    "inclusion": "uptake by poorer pupils",
+    "waste": "uneaten food discarded"
+  },
+  "v2/greystow-street-lighting-upgrade/research": {
+    "road safety": "crashes after dark",
+    "council budget": "power bills paid by the authority",
+    "sky glow": "artificial brightness overhead",
+    "nightlife": "people out in the evening",
+    "wildlife": "nocturnal animals"
+  },
+  "v2/tolverton-flood-barriers/research": {
+    "property": "harm to dwellings when rivers rise",
+    "insurance": "cover prices for homeowners",
+    "downstream": "communities further along the waterway",
+    "business": "firms on the riverbank"
+  },
+  "v2/dovemere-community-clinics/research": {
+    "hospital demand": "pressure on emergency care",
+    "equity": "care for people lacking cover",
+    "costs": "outlay for running sites",
+    "waits": "delay before seeing staff",
+    "prevention": "jabs in the cold season"
+  },
+  "v2/ravensholt-food-waste-collection/research": {
+    "landfill": "material sent for burial",
+    "council costs": "disposal outlay",
+    "participation": "households taking part",
+    "pests": "vermin complaints",
+    "emissions": "climate gases from rubbish"
+  },
+  "v2/norbridge-low-traffic-neighbourhoods/research": {
+    "safety": "people hurt on streets",
+    "air": "pollutants people breathe",
+    "trade": "takings of small retailers",
+    "emergency services": "ambulance and fire timings"
+  },
+  "v2/saltmarsh-end-night-buses/research": {
+    "affordability": "what riders pay for trips after dark",
+    "workers": "journeys of people on late shifts",
+    "accessibility": "use by riders with mobility impairments",
+    "security": "personal security while waiting",
+    "reliability": "keeping to the published timetable"
+  },
+  "v2/amberleigh-refill-stations/research": {
+    "affordability": "household outlay on drinks",
+    "environment": "single-use packaging discarded",
+    "equity": "provision for people without stable housing",
+    "high street": "custom for neighbouring retailers"
+  },
+  "v2/pellingham-cool-roofs/research": {
+    "comfort": "how hot dwellings get",
+    "bills": "what tenants pay for power",
+    "health": "hospital use in heatwaves",
+    "equity": "benefits for poorer tenants",
+    "upkeep": "maintenance of building fabric"
+  },
+  "v2/yarlow-evening-libraries/research": {
+    "learners": "study habits of pupils",
+    "access": "opening for people who work days",
+    "budget": "outlay for the extra hours",
+    "order": "disorder in the vicinity",
+    "energy": "power consumption in cold months"
+  },
+  "v2/ostwell-fare-cap/research": {
+    "affordability": "money riders hand over each week",
+    "patronage": "how many people ride",
+    "equity": "mobility of poorer households",
+    "congestion": "private vehicles entering the core",
+    "operator finances": "money collected by the operator"
+  },
+  "v2/fallowmere-bike-share/research": {
+    "injuries": "people hurt while riding",
+    "costs": "outlay for getting to work",
+    "rail links": "connections to trains",
+    "older people": "uptake among seniors"
+  },
+  "v2/ashcombe-school-meals-programme/research": {
+    "attendance": "pupils turning up",
+    "family budgets": "grocery outlay of parents",
+    "nutrition": "children going without",
+    "inclusion": "uptake by poorer pupils",
+    "waste": "uneaten food discarded"
+  },
+  "v2/corravale-street-lighting-upgrade/research": {
+    "road safety": "crashes after dark",
+    "sky glow": "artificial brightness overhead",
+    "nightlife": "people out in the evening",
+    "wildlife": "nocturnal animals"
+  },
+  "v2/dunholt-flood-barriers/research": {
+    "property": "harm to dwellings when rivers rise",
+    "insurance": "cover prices for homeowners",
+    "habitat": "ecology of the waterway",
+    "downstream": "communities further along the waterway",
+    "business": "firms on the riverbank"
+  },
+  "v2/elverby-community-clinics/research": {
+    "hospital demand": "pressure on emergency care",
+    "equity": "care for people lacking cover",
+    "costs": "outlay for running sites",
+    "waits": "delay before seeing staff"
+  },
+  "v2/zelbourne-food-waste-collection/research": {
+    "landfill": "material sent for burial",
+    "council costs": "disposal outlay",
+    "participation": "households taking part",
+    "pests": "vermin complaints",
+    "emissions": "climate gases from rubbish"
+  },
+  "v2/brindlewick-low-traffic-neighbourhoods/research": {
+    "safety": "people hurt on streets",
+    "air": "pollutants people breathe",
+    "trade": "takings of small retailers",
+    "emergency services": "ambulance and fire timings"
+  },
+  "v2/lowenby-night-buses/research": {
+    "affordability": "what riders pay for trips after dark",
+    "workers": "journeys of people on late shifts",
+    "accessibility": "use by riders with mobility impairments",
+    "reliability": "keeping to the published timetable"
+  },
+  "v2/wexmoor-refill-stations/research": {
+    "affordability": "household outlay on drinks",
+    "environment": "single-use packaging discarded",
+    "equity": "provision for people without stable housing",
+    "health": "illness during heatwaves",
+    "high street": "custom for neighbouring retailers"
+  },
+  "v2/larkholm-cool-roofs/research": {
+    "comfort": "how hot dwellings get",
+    "bills": "what tenants pay for power",
+    "health": "hospital use in heatwaves",
+    "equity": "benefits for poorer tenants",
+    "upkeep": "maintenance of building fabric"
+  },
+  "v2/fennick-evening-libraries/research": {
+    "learners": "study habits of pupils",
+    "budget": "outlay for the extra hours",
+    "order": "disorder in the vicinity",
+    "energy": "power consumption in cold months"
+  },
+  "v2/varrington-fare-cap/research": {
+    "affordability": "money riders hand over each week",
+    "patronage": "how many people ride",
+    "equity": "mobility of poorer households",
+    "operator finances": "money collected by the operator"
+  },
+  "v2/jessop-hythe-bike-share/research": {
+    "emissions": "replacing brief motor journeys",
+    "injuries": "people hurt while riding",
+    "costs": "outlay for getting to work",
+    "rail links": "connections to trains"
+  },
+  "v2/quenby-school-meals-programme/research": {
+    "attendance": "pupils turning up",
+    "family budgets": "grocery outlay of parents",
+    "nutrition": "children going without",
+    "waste": "uneaten food discarded"
+  },
+  "v2/ilsmoor-street-lighting-upgrade/research": {
+    "road safety": "crashes after dark",
+    "council budget": "power bills paid by the authority",
+    "sky glow": "artificial brightness overhead",
+    "nightlife": "people out in the evening",
+    "wildlife": "nocturnal animals"
+  },
+  "v2/calderwick-flood-barriers/research": {
+    "property": "harm to dwellings when rivers rise",
+    "habitat": "ecology of the waterway",
+    "downstream": "communities further along the waterway",
+    "business": "firms on the riverbank"
+  },
+  "v2/merriton-community-clinics/research": {
+    "hospital demand": "pressure on emergency care",
+    "equity": "care for people lacking cover",
+    "costs": "outlay for running sites",
+    "waits": "delay before seeing staff",
+    "prevention": "jabs in the cold season"
+  },
+  "v2/kestrelby-food-waste-collection/research": {
+    "landfill": "material sent for burial",
+    "council costs": "disposal outlay",
+    "participation": "households taking part",
+    "pests": "vermin complaints",
+    "emissions": "climate gases from rubbish"
+  },
+  "v2/iverholt-low-traffic-neighbourhoods/research": {
+    "safety": "people hurt on streets",
+    "air": "pollutants people breathe",
+    "displacement": "vehicles on perimeter routes",
+    "trade": "takings of small retailers",
+    "emergency services": "ambulance and fire timings"
+  }
+}

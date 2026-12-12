@@ -1,0 +1,5 @@
+There was a 6 percent decrease in child hunger following the Ashcombe school meals programme. [E1]
+Ashcombe school meals programme reduced child hunger. [E1][E2]
+It is possible that the Ashcombe school meals programme increased food waste in schools. [E3]
+Ashcombe school meals programme reduced family food spending. [E5][E4]
+Ashcombe school meals programme increased pupil attendance. [E6]

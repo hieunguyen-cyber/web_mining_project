@@ -32,8 +32,14 @@ def test_gold_is_independent_and_precision_is_exact(index, task):
             e["start"] += 1
     wrong = score(bad, g)["metrics"]
     assert wrong["citation_precision"] == 0 and wrong["audit_completeness"] == 0
-    assert wrong["unsupported_claim_rate"] == 1
+    # A one-character segmentation shift is not a stance error under soft matching.
+    assert wrong["citation_precision_soft"] == good["citation_precision_soft"]
     assert good["citation_precision"] > wrong["citation_precision"]
+    moved = deepcopy(result)
+    for st in moved["statements"]:
+        for e in st["citations"]:
+            e["canonical"] = e["url"] = "https://elsewhere.example/other"
+    assert score(moved, g)["metrics"]["unsupported_claim_rate"] == 1
     empty = score(result, {})
     assert (
         empty["metrics"]["aspect_coverage"] is None
@@ -89,7 +95,7 @@ def test_true_budget_matching_and_paired_unit(index, task):
         repeats=2,
         save_run=lambda t, v, r, out: seen.append(out),
     )
-    assert len(ev["rows"]) == 2 * 2 * 13
+    assert len(ev["rows"]) == 2 * 2 * len(VARIANTS) == 2 * 2 * 15
     assert all(
         s["budget"] == asdict(b)
         and s["snapshot"] == index.snapshot.version
@@ -97,6 +103,8 @@ def test_true_budget_matching_and_paired_unit(index, task):
         for s in seen
     )
     assert ev["paired_bootstrap"]["hybrid"]["search_calls"]["n_tasks"] == 2
+    assert "p_holm" in ev["paired_bootstrap"]["hybrid"]["search_calls"]
+    assert {s["oracle_perspectives"] for s in seen} == {False, True}
     assert paired_ci([0, 0])["ci95"] == [0, 0]
     with pytest.raises(ValueError, match="unique"):
         evaluate([task, task], {}, index, b)
@@ -248,10 +256,9 @@ def test_cli_run_and_replay_files(tmp_path):
     )
     result = read(out / "run.json")
     assert result["statements"] and result["resources"]["pages_fetched"] > 0
-    assert (
-        result["statements"][0]["citations"][0]["url"]
-        in (out / "report.md").read_text()
-    )
+    assert result["statements"][0]["citations"][0]["url"] in (
+        out / "report.md"
+    ).read_text(encoding="utf-8")
     with pytest.raises(SystemExit) as exc:
         main(
             [

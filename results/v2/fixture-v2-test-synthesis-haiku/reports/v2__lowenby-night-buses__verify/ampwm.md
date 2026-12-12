@@ -1,0 +1,3 @@
+Commute times for shift workers fell by 21 percent after the Lowenby night buses, so that statement is supported. [E1] An audit found no reduction in late-night travel costs attributable to the buses, which contradicts the claim that costs fell, so that claim is refuted. [E2] On-time departures improved, which contradicts the claim that they worsened, so that claim is refuted. [E5] Wheelchair access at night stops may have improved, though the evidence is preliminary and the sample was small, so that claim is qualified. [E3][E4] No listed evidence addresses reported assaults at bus stops.
+
+Gap: announced-installed, geographic, questions-sent and safety perspectives have no evidence in the list.

@@ -1,0 +1,1 @@
+Travel by low-income households appears to have risen, but the sample was small. [E1] Weekly Digest says an increase is possible [E2], and Applied Policy Lab says it may have increased, on preliminary evidence. [E3] Weekly travel spending was cut by roughly 23.5 percent, per Survey Cooperative. [E4]

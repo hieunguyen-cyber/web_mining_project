@@ -1,0 +1,1 @@
+Bat activity fell by 11 percent after the Ilsmoor street lighting upgrade was introduced, according to the Evening Courier, where the same figure appears twice. [E1][E2] Council electricity costs were cut by roughly 27.5 percent, according to the Field Research Unit. [E3] The listed evidence does not address light pollution.

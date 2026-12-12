@@ -1,0 +1,1 @@
+Bat activity fell by 11% after the Ilsmoor street lighting upgrade was introduced. [E1][E2] Council electricity costs were cut by roughly 27.5%. [E3] Items E1 and E2 report the same bat activity figure.

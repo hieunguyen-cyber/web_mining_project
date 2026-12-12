@@ -1,0 +1,1 @@
+Evening footfall grew by 38.5% after the Greystow street lighting upgrade began. [E1] Light pollution rose by 21.5% [E2], or by roughly 25% [E3], so the figures differ. Council electricity costs were cut by roughly 20%. [E4][E5]

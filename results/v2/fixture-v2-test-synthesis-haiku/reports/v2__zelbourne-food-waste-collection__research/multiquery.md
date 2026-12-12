@@ -1,0 +1,1 @@
+Household recycling participation may have risen: Community Newsletter says an increase is possible [E1], and City Herald says it appears to have risen, on a small sample. [E2] Methane emissions from waste fell, and Community Research Trust gives figures of 23.5 percent [E3] and 29 percent [E4] that differ in size but both show a fall.

@@ -1,0 +1,2 @@
+Fare revenue fell by 11 percent after the Garrowmere fare cap, according to the Field Research Unit. [E1] The Survey Cooperative reports that weekly travel spending was cut by roughly 23.5 percent. [E2] The Community Newsletter reports that car journeys into the centre dropped by 24.5 percent after the cap began. [E3] The listed evidence does not address travel by low-income households.
+Gap: equity, stakeholder perspectives have no listed evidence.

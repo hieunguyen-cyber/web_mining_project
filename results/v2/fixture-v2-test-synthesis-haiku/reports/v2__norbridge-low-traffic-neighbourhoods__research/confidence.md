@@ -1,0 +1,1 @@
+No evidence was provided on the effects of the Norbridge low-traffic neighbourhoods, so no effect can be reported. The only assessment, that they may have increased emergency response times, is rated insufficient and has no supporting item.

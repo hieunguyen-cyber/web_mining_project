@@ -1,0 +1,2 @@
+The Valley Post states that it is possible the Varrington fare cap reduced weekly travel spending [E1]. The Statistics Bureau reports that the cap increased travel by low-income households by 11.5 percent [E2], which contradicts any reduction. The Applied Policy Lab reports that bus ridership grew 7 percent after the cap began [E3], and the Regional Wire reports the same 7 percent increase, citing the Applied Policy Lab [E4].
+Gap: centre-journeys, details-installed, geographic, methodological and temporal perspectives have no evidence.

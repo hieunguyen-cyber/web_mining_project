@@ -4,12 +4,12 @@ This is a controlled synthetic acceptance fixture. Its metric gains are evidence
 
 - Snapshot: `snapshot:99282cc1d00134d6a7647db0`
 - Budget: 3 search calls, 3 unique pages, batch 1, 1000 estimated tokens
-- Runs: 78 (2 tasks × 13 variants × 3 repeats)
-- Saved traces: 78; exact citation spans checked: 186
+- Runs: 90 (2 tasks × 15 variants × 3 repeats)
+- Saved traces: 90; exact citation spans checked: 243
 
 | Policy | Perspective coverage | Unsupported claim rate | Calls | Citation audit |
 |---|---:|---:|---:|---:|
-| ampwm | 1.000 | 0.000 | 3.000 | 1.000 |
+| ampwm | 0.833 | 0.000 | 3.000 | 1.000 |
 | hybrid | 0.667 | 0.500 | 3.000 | 1.000 |
 | multiquery | 0.667 | 0.500 | 3.000 | 1.000 |
 | storm | 0.833 | 0.500 | 3.000 | 1.000 |
@@ -17,15 +17,17 @@ This is a controlled synthetic acceptance fixture. Its metric gains are evidence
 | confidence | 0.667 | 0.500 | 1.000 | 1.000 |
 | without_planner | 0.667 | 0.000 | 3.000 | 1.000 |
 | without_feedback | 0.833 | 0.500 | 2.500 | 1.000 |
-| without_dependencies | 1.000 | 0.000 | 3.000 | 1.000 |
-| without_contradiction | 1.000 | 0.000 | 2.500 | 1.000 |
-| without_stopping | 1.000 | 0.000 | 3.000 | 1.000 |
-| without_planner_feedback | 0.667 | 0.500 | 3.000 | 1.000 |
-| without_dependencies_contradiction | 1.000 | 0.000 | 2.500 | 1.000 |
+| without_dependencies | 0.833 | 0.000 | 3.000 | 1.000 |
+| without_contradiction | 0.833 | 0.000 | 2.500 | 1.000 |
+| without_stopping | 0.833 | 0.000 | 3.000 | 1.000 |
+| without_planner_feedback | 0.667 | 0.500 | 2.000 | 1.000 |
+| without_dependencies_contradiction | 0.833 | 0.000 | 2.500 | 1.000 |
+| ampwm_oracle | 0.833 | 0.000 | 3.000 | 1.000 |
+| storm_oracle | 0.833 | 0.500 | 3.000 | 1.000 |
 
 ## Numeric acceptance criteria
 
-- Perspective coverage vs `storm`: +0.167 vs threshold +0.10; met=True on 2 paired tasks.
+- Perspective coverage vs `storm`: +0.000 vs threshold +0.10; met=False on 2 paired tasks.
 - Unsupported claim reduction vs `hybrid`: 100.0% vs threshold 15%; met=True on 2 paired tasks.
 
 ## What the fixture exercises

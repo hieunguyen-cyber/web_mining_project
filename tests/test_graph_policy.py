@@ -43,7 +43,11 @@ def test_invalid_url(url):
 
 
 def test_origins_are_transitive_but_ordinary_references_are_not(page):
-    a = page("a")
+    a = page(
+        "a",
+        "Transit fares reduced travel costs. The city audit compared household "
+        "travel spending before and after the fare change.",
+    )
     b = page("b", "A syndicate reproduced the cost analysis.", origins=(a.url,))
     c = page("c", "A local paper quotes the syndicate.", origins=(b.url,))
     d = page("d", "Independent survey measured ticket prices.", cites=(a.url,))
@@ -56,8 +60,20 @@ def test_origins_are_transitive_but_ordinary_references_are_not(page):
         LexicalNLI(),
     )
     groups = g.export()["clusters"]
-    assert groups[a.id] == groups[b.id] == groups[c.id] == groups[e.id] == groups[f.id]
-    assert groups[d.id] != groups[a.id]
+    assert groups[a.id] == groups[b.id] == groups[c.id] == groups[e.id]
+    # Identical short boilerplate is not enough evidence of copying.
+    short = [
+        page("s1", "Transit fares reduced costs."),
+        page("s2", "Transit fares reduced costs."),
+    ]
+    clusters = Graph(g.profile, short, "s", LexicalNLI()).export()["clusters"]
+    assert clusters[short[0].id] != clusters[short[1].id]
+    # A shared publisher is recorded but is not, by itself, evidence of a shared origin.
+    assert groups[d.id] != groups[a.id] and groups[f.id] != groups[a.id]
+    assert any(
+        x["type"] == "same-publisher" and {x["from"], x["to"]} == {a.id, f.id}
+        for x in g.edges
+    )
     assert {
         "near-duplicate-of",
         "cites",
@@ -140,8 +156,10 @@ def test_open_research_and_emergent_lenses(page):
     g = Graph(
         profile({"question": "How did transit fares change?"}), [p], "s", LexicalNLI()
     )
-    assert len(g.statements()) == 2 and {"economic", "accessibility"} <= g.covered
-    assert "temporal" in g.gaps
+    assert len(g.statements()) == 2 and {"economic", "equity"} <= g.covered
+    origins = g.export()["perspective_origins"]
+    assert origins and set(origins.values()) == {"seed"}
+    assert set(g.gaps) == set(g.lenses) - g.covered
 
 
 @pytest.mark.parametrize(
@@ -197,10 +215,11 @@ def test_feedback_stopping_and_replay(index, task):
     assert run(task, index, b, disabled=["stopping"])["resources"]["search_calls"] == 4
     x = run(task, index)
     assert x["graph"] == run(task, index)["graph"]
-    assert x["model"] == "lexical-nli-en/1"
+    assert x["model"] == "lexical-nli-en/2"
     assert "Missing perspectives" in report(x)
     assert any(
-        e["action"] in {"aspect", "cross-check", "primary"} for e in x["decisions"]
+        e["action"] in {"aspect", "cross-check", "challenge", "primary"}
+        for e in x["decisions"]
     )
     assert all(e.get("timestamp", "").endswith("+00:00") for e in x["decisions"])
     assert run(task, index, disabled=["planner"])["graph"]["perspectives"] == {}

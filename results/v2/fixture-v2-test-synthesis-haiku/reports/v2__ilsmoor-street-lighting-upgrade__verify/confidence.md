@@ -1,0 +1,1 @@
+The Ilsmoor street lighting upgrade cut council electricity costs by roughly 27.5%, which contradicts the claim that it increased them. [E1] Bat activity fell by 11 percent. [E2][E3] Night-time road collisions were cut by roughly 31%. [E4] The evidence does not establish any effect on evening footfall, tourist visits or light pollution.

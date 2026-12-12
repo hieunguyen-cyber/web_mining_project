@@ -1,0 +1,3 @@
+Council disposal costs fell by 12 percent after the Ravensholt food waste collection, so that statement is supported. [E1] Methane emissions from waste were cut by roughly 35.5 percent in one item, but an audit found no reduction attributable to the collection, so the sources conflict and the claim is disputed. [E4][E5] Landfill waste may have been reduced, but two items describing a possible reduction are tagged as refuting that claim, so the qualified label is the closest fit. [E2][E3] No listed evidence addresses household recycling participation, rat sightings or tourist visits.
+
+Gap: geographic and stakeholder perspectives have no evidence in the list.

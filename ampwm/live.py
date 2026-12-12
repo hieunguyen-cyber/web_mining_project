@@ -6,7 +6,7 @@ from urllib.parse import urlencode, urlsplit
 from .acquisition import Collector
 from .common import url_key
 from .data import Page, Snapshot
-from .retrieval import Index
+from .retrieval import Hit, Index
 
 
 class WikiSearch:
@@ -33,13 +33,22 @@ class WikiSearch:
         self.log = []
 
     def search(
-        self, query, k, *, offset=0, diversify=False, prefer_primary=False, boosts=None
+        self,
+        query,
+        k,
+        *,
+        offset=0,
+        exclude=(),
+        min_score=0.0,
+        diversify=False,
+        prefer_primary=False,
+        boosts=None,
     ):
         params = {
             "action": "query",
             "generator": "search",
             "gsrsearch": query,
-            "gsrlimit": min(50, k),
+            "gsrlimit": min(50, k + len(exclude)),
             "gsroffset": offset,
             "gsrnamespace": 0,
             "prop": "info",
@@ -62,14 +71,19 @@ class WikiSearch:
         entries = sorted(
             response.get("query", {}).get("pages", []), key=lambda r: r["index"]
         )
-        for row in entries[:k]:
+        for row in entries:
+            if len(hits) >= k:
+                break
             source = row["fullurl"]
             try:
                 page = self.cache.get(source)
                 if page is None:
                     page = self.collector.fetch(dict(self.permission, url=source))
                     self.cache[source] = page
-                hits.append((page, 1 / max(1, row["index"])))
+                if page.id in exclude:
+                    continue
+                snippet = " ".join(page.text.split()[:40])
+                hits.append(Hit(page, 1 / max(1, row["index"]), (), snippet))
             except (ValueError, OSError) as exc:
                 self.log.append({"query": query, "url": source, "error": str(exc)})
         self.snapshot = Snapshot({p.id: p for p in self.cache.values()}.values())
@@ -102,16 +116,18 @@ class CatalogSearch:
         self.cache, self.log = {}, []
         self.snapshot = Snapshot([])
 
-    def search(self, query, k, **kwargs):
-        hits = self.index.search(query, k, **kwargs)
+    def search(self, query, k, *, exclude=(), **kwargs):
+        hidden = {m for m, page in self.cache.items() if page.id in exclude}
+        hits = self.index.search(query, k, exclude=hidden | set(exclude), **kwargs)
         results = []
-        for meta, score in hits:
+        for hit in hits:
+            meta = hit.page
             try:
                 page = self.cache.get(meta.id)
                 if page is None:
                     page = self.collector.fetch(self.entries[meta.id])
                     self.cache[meta.id] = page
-                results.append((page, score))
+                results.append(Hit(page, hit.score, (), hit.snippet))
             except (ValueError, OSError) as exc:
                 self.log.append({"query": query, "url": meta.url, "error": str(exc)})
         self.snapshot = Snapshot({p.id: p for p in self.cache.values()}.values())

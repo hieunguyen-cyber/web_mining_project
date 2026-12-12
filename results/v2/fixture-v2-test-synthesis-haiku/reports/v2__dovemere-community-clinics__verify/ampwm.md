@@ -1,0 +1,2 @@
+Emergency department visits fell after the Dovemere community clinics began, by 34% [E1] and by 13% [E2], so the items differ on size but both contradict the claim that visits increased. Winter flu vaccinations grew by 25%. [E3] Clinic running costs rose by 6%. [E5] A preliminary item says care access for uninsured residents may have improved. [E4] The evidence does not establish any effect on tourist visits or patient waiting times.
+Gap: no evidence on the geographic, methodological or safety perspectives.

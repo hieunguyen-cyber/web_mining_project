@@ -1,0 +1,1 @@
+The Community Research Trust reports that council disposal costs fell by 32.5 percent after the food waste collection was introduced. [E1] The Public Evidence Centre reports that rat sightings rose by 34.5 percent after the collection was introduced. [E2]

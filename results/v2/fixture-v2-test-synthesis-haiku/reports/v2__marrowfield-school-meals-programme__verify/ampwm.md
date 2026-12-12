@@ -1,0 +1,2 @@
+Participation by low-income pupils rose 27 percent after the Marrowfield school meals programme, which refutes the claim that it was reduced. [E1] Food waste in schools may have increased, on preliminary evidence. [E2] Child hunger was cut by roughly 10 percent, per Civic Data Office. [E3] No listed evidence addresses pupil attendance, family food spending or tourist visits.
+Gap: announced-operating, geographic, methodological, questions-installed and stakeholder perspectives have no listed evidence.

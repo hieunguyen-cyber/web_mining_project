@@ -1,0 +1,11 @@
+# Optional neural backends (NLI, embeddings, reranking, local generator).
+# Versions used for the v0.2 experiments (CPython 3.12, CUDA 12.4, RTX 4060 Laptop 8 GB).
+# Install core first (requirements-tested.txt), then:
+#   python -m pip install -r requirements-ml.txt
+torch==2.6.0
+transformers==4.57.6
+tokenizers==0.22.2
+safetensors==0.6.2
+huggingface_hub==0.36.2
+accelerate==1.7.0
+bitsandbytes==0.50.0

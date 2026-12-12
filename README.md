@@ -4,26 +4,42 @@ AMP-WM trả lời câu hỏi bằng cách tìm tài liệu, gắn từng nhận
 
 Trong ví dụ xe buýt đêm Linden, ba bài đăng cùng dẫn một nghiên cứu về thời gian chờ. Hệ thống tính một nhóm nguồn ủng hộ và một nhóm phản bác từ cuộc khảo sát độc lập, rồi đánh dấu nhận định là *disputed*. Linden và toàn bộ nội dung trong snapshot demo là dữ liệu hư cấu do dự án biên soạn.
 
+**Phiên bản 0.2.** Kết quả đã tiền đăng ký nằm trong [báo cáo nghiên cứu](docs/REPORT.md) và [kế hoạch phân tích](docs/PREREGISTRATION.md). Kết quả của bản 0.1 được giữ nguyên trong `results/v1/` để đối chiếu; chúng không còn là kết quả chính.
+
 ## Chạy từ bản clone
 
-Các lệnh dưới đây chạy tại thư mục gốc. Môi trường tham chiếu dùng CPython 3.12, CPU và không cần API key cho demo hoặc benchmark offline.
+Các lệnh chạy tại thư mục gốc. Bộ test và demo dùng CPU, không cần mạng hay API key.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-tested.txt
-python -m pip install --no-build-isolation --no-deps -e .
-make test PYTHON=python
-make demo PYTHON=python
-make evaluate PYTHON=python
-make acceptance PYTHON=python
+### Windows (PowerShell)
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements-tested.txt
+.\.venv\Scripts\python -m pip install --no-build-isolation --no-deps -e .
+.\.venv\Scripts\python scripts\tasks.py check
 ```
 
-Mở [báo cáo demo](results/demo-report.md), [bảng so sánh đã chạy](results/demo-comparison.md) hoặc [báo cáo nghiên cứu](docs/REPORT.md). Khi chạy lại, kết quả mới nằm tại `runs/demo/{report.md,run.json}` và `runs/experiment/{comparison.md,evaluation.json,runs/}`. Bộ test mặc định chạy offline.
+`scripts/tasks.py` thay cho `make` và có các lệnh `test`, `demo`, `evaluate`, `tune`, `acceptance`, `fixture`, `check`. Script tự bật `PYTHONUTF8=1` để tiếng Việt trong dữ liệu không lỗi mã hóa trên console Windows.
 
-`make check PYTHON=python` chạy kiểm tra phụ thuộc, biên dịch bytecode, pytest, lint, format và acceptance demo. Lần chạy hiện tại đạt 53 test.
+### Linux, macOS
 
-`make acceptance PYTHON=python` dựng fixture tổng hợp và chạy đủ sáu hệ thống (AMP-WM cùng năm baseline) và bảy ablation, ba lần trên mỗi task. Kết quả có trace, kiểm tra offset trích dẫn, báo cáo tuning/review, replay snapshot live offline, NLI smoke và audit split benchmark trong [gói acceptance](results/acceptance/README.md). Mức tăng coverage và giảm claim thiếu căn cứ trong fixture này là kiểm thử hành vi có chủ đích; chúng không thay cho kết quả benchmark thật hoặc chấm người độc lập.
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements-tested.txt
+python -m pip install --no-build-isolation --no-deps -e .
+python scripts/tasks.py check        # hoặc: make check PYTHON=python
+```
+
+`check` chạy `pip check`, biên dịch bytecode, pytest (101 test, 1 bỏ qua khi không có checkpoint NLI, 3 xfail là giới hạn đã biết của bộ luật lexical), ruff và kịch bản acceptance.
+
+### Mô hình thần kinh (tùy chọn, dùng cho kết quả chính)
+
+```bash
+python -m pip install -r requirements-ml.txt
+python scripts/fetch_models.py --out ../models
+```
+
+Hai checkpoint được ghim theo commit trong [configs/models.json](configs/models.json): `cross-encoder/nli-deberta-v3-base` (NLI, huấn luyện trên SNLI và MultiNLI, không có FEVER) và `BAAI/bge-small-en-v1.5` (embedding). Vòng thăm dò v0.4 dùng thêm `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (huấn luyện thêm trên FEVER-NLI và ANLI; tải bằng `python scripts/fetch_models.py --out <thư mục> --roles nli_fever`, chạy với `--nli-temperature 1.0`). Mô hình nạp từ thư mục cục bộ, chỉ đọc `safetensors`, không chạy code từ xa. Trên Windows, thư mục cục bộ tránh được quyền symlink mà cache Hugging Face cần. Máy tham chiếu: RTX 4060 Laptop 8 GB; CPU cũng chạy được nhưng chậm hơn.
 
 ## Đặt câu hỏi
 
@@ -32,45 +48,48 @@ python -m ampwm run --snapshot data/demo.snapshot.json \
   --question 'What effects were reported for Linden night buses?' --out runs/question
 
 python -m ampwm run --task data/demo.tasks.json --id transit \
-  --snapshot data/demo.snapshot.json --system ampwm --out runs/transit
+  --snapshot data/demo.snapshot.json --system ampwm --out runs/transit \
+  --nli-model ../models/cross-encoder__nli-deberta-v3-base --nli-temperature 2.0 \
+  --embedder ../models/BAAI__bge-small-en-v1.5
 
 python -m ampwm run --live configs/python-docs.json \
   --question 'What does Python guarantee about sorting stability?' --out runs/live
-
-python -m ampwm capture --manifest configs/python-docs.json --out runs/python-snapshot
 ```
 
-Với `--live`, danh mục có URL, mô tả, quyền truy cập và giấy phép. Mỗi hành động xếp hạng các mục rồi tải trang được chọn. Adapter MediaWiki hỗ trợ khám phá URL mới tại endpoint cho phép truy cập. Nếu robots hoặc HTTP từ chối, xem nhật ký thu thập. `capture` lưu toàn bộ danh mục một lần để nhiều hệ thống cùng tra cứu trên phiên bản cố định. `--refresh` tạo bản chụp mới. Thư mục `snapshots/` giữ các phiên bản theo dấu vân tay.
+Task JSON nhận `question`, `type` (`research` hoặc `verification`), `claims`, `perspectives` (tên → mô tả) và `granularity`. Chính sách **không** đọc `perspectives` trừ khi bật `--oracle-perspectives`; mặc định bộ lập kế hoạch tự chọn góc nhìn từ các lens chung và cụm câu trong tài liệu đã đọc. Với câu hỏi mở không có `claims`, chương trình tự trích mệnh đề từ câu báo cáo kết quả.
 
-Task JSON nhận `question`, `type` (`research` hoặc `verification`), `claims`, `perspectives` (tên → mô tả), `aspects` và `granularity`. Với câu hỏi mở, chương trình xếp hạng câu liên quan và tách mệnh đề. Với bài kiểm chứng, nó kiểm tra các mệnh đề đích, kể cả khi không tìm thấy bằng chứng.
-
-## Đổi bộ suy luận
-
-Mặc định là `lexical-nli-en/1`, bộ luật tiếng Anh xử lý phủ định, chiều thay đổi, số liệu, điều kiện và mức độ chắc chắn. Bộ luật có thể bỏ sót diễn đạt lại hoặc liên hệ sai hai câu có nhiều từ giống nhau. Có thể chạy mô hình NLI Transformer thực trên CPU từ checkpoint địa phương có ba nhãn entailment, contradiction và neutral.
-
-```bash
-python -m pip install '.[nli]'
-python -m ampwm run --snapshot data/demo.snapshot.json --task data/demo.tasks.json \
-  --id transit --nli-model /path/to/local/mnli-checkpoint --out runs/neural
-```
-
-Checkpoint được nạp cục bộ, ghi hash vào kết quả. Báo cáo dùng cùng một bộ tổng hợp trích xuất cho mọi chính sách. Kết quả chạy thật với BART-large-MNLI nằm trong [báo cáo thực nghiệm](docs/REPORT.md).
-
-Adapter NLI cũng yêu cầu Jaccard token giữa claim và passage đạt tối thiểu 0,08 trước khi tạo cạnh khẳng định hoặc phản bác. Ngưỡng này chặn kết quả sai tự tin trên đoạn ngoài chủ đề trong lần kiểm tra FEVER. Hãy hiệu chỉnh ngưỡng trên dữ liệu phát triển của miền và ngôn ngữ đích.
-
-## Thành phần và dữ liệu đầu ra
+## Thành phần
 
 | Thành phần | Trách nhiệm | Mã nguồn |
 |---|---|---|
-| Hồ sơ tác vụ và góc nhìn | Thực thể, mốc thời gian, mệnh đề, câu hỏi con, góc nhìn ban đầu và góc nhìn phát hiện thêm | [language.py](ampwm/language.py), [graph.py](ampwm/graph.py) |
-| Thu nhận và phiên bản | Quyền theo host, robots, giới hạn tốc độ và dung lượng, redirect, HTML, metadata, trích dẫn nguồn gốc và cache | [acquisition.py](ampwm/acquisition.py), [live.py](ampwm/live.py), [data.py](ampwm/data.py) |
-| Truy xuất | TF-IDF unigram/bigram kết hợp biểu diễn dày LSA, tùy chọn MMR | [retrieval.py](ampwm/retrieval.py) |
-| Đồ thị và tổng hợp | Mệnh đề, đoạn văn, nguồn, thời điểm, cạnh ủng hộ/phản bác/hạn định, nhóm phụ thuộc, kiểm tra offset | [graph.py](ampwm/graph.py), [schema](docs/graph-schema.json) |
-| Bộ điều khiển | Chấm điểm ứng viên, ghi query/hit/điểm, tìm góc thiếu, đối chiếu mâu thuẫn, ưu tiên nguồn gốc và dừng | [engine.py](ampwm/engine.py) |
-| Thí nghiệm | Split chính thức, gold độc lập, baseline, ablation, thống kê ghép cặp, chấm mù và phân xử | [benchmarks.py](ampwm/benchmarks.py), [evaluation.py](ampwm/evaluation.py) |
+| Truy xuất | BM25 theo đoạn (cửa sổ 3 câu) kết hợp embedding dày; đoạn chỉ gồm tiêu đề/menu bị giảm trọng số; cổng chủ đề chung cho mọi chính sách | [retrieval.py](ampwm/retrieval.py), [backends.py](ampwm/backends.py) |
+| Ngôn ngữ và stance | Thực thể câu hỏi, tách mệnh đề, rào đón, câu báo cáo kết quả; NLI Transformer hoặc bộ luật lexical; quy tắc hậu xử lý dùng chung | [language.py](ampwm/language.py) |
+| Lập kế hoạch góc nhìn | Lens chung theo từ khóa, gán bằng embedding, phát hiện cụm mới; chế độ oracle tách riêng | [planner.py](ampwm/planner.py) |
+| Đồ thị và nguồn gốc | Mệnh đề, đoạn, nguồn, cạnh stance; nhóm phụ thuộc từ liên kết gốc, câu "according to", MinHash, văn bản trùng, số liệu chung | [graph.py](ampwm/graph.py), [similarity.py](ampwm/similarity.py) |
+| Bộ điều khiển | Giá trị × xác suất có kết quả (Beta), bỏ mục tiêu đã cạn, hành động gộp cho nhiều mệnh đề, dừng khi lợi ích biên thấp | [engine.py](ampwm/engine.py) |
+| Tổng hợp và kiểm chứng trích dẫn | Báo cáo trích xuất, LLM cục bộ hoặc báo cáo lưu sẵn theo hash prompt (Claude Haiku); kiểm tra kiểu ALCE theo câu và theo mệnh đề | [synthesis.py](ampwm/synthesis.py) |
+| Thí nghiệm | Biến thể, chỉ số mềm theo span, B-cubed, kiểm định hoán vị, Holm, đường cong ngân sách, phiếu chấm mù | [evaluation.py](ampwm/evaluation.py), [scripts/](scripts) |
 
-`run.json` chứa hồ sơ, ngân sách, hash snapshot, phiên bản inference, lịch sử quyết định, danh sách tài liệu theo thứ tự truy xuất, bảng nút/cạnh, các kết luận và chi phí. Offset là chỉ số ký tự Unicode trong `Page.text` của snapshot sau khi tách HTML. Mỗi trích dẫn có thể kiểm tra bằng `page.text[start:end] == quote`. URL được yêu cầu, URL chuẩn hóa và chuỗi chuyển hướng được lưu riêng.
+`run.json` chứa hồ sơ, ngân sách, hash snapshot, phiên bản mô hình, lịch sử quyết định, tài liệu theo thứ tự truy xuất, nút/cạnh, kết luận và chi phí. Offset là chỉ số ký tự Unicode trong `Page.text`; mỗi trích dẫn kiểm tra được bằng `page.text[start:end] == quote`.
 
-## Thiết kế thực nghiệm
+## Thực nghiệm
 
-[Quy trình và lệnh tái lập](docs/EXPERIMENTS.md) mô tả 5 baseline, 7 cấu hình ablation, cách dùng AVeriTeC, FEVER, DeepResearch Bench, định nghĩa chỉ số và lựa chọn dữ liệu mẫu. [Bộ pilot](data/pilot.tasks.json) có 60 chủ đề, mỗi chủ đề có tiêu chí đánh giá và góc nhìn định trước. Phần xác nhận tiêu chí và phân xử nhãn cần người chấm độc lập.
+| Dữ liệu | Lệnh | Kết quả |
+|---|---|---|
+| Fixture v2 (36 chủ đề tổng hợp, 24 dev / 48 test task) | `python scripts/build_fixture_v2.py --out data/fixture_v2 --seed 2026` | `data/fixture_v2/GENERATION.md` |
+| Tuning trên dev | `python scripts/tune_v2.py --embedder … --nli-model …` | [results/v2/tuning.json](results/v2/tuning.json) |
+| So sánh tiền đăng ký trên test | `python -I scripts/run_benchmarks.py --data data/fixture_v2 --name fixture-v2-test --config configs/fixture-v2-tuned.json --split test --embedder … --nli-model … --nli-temperature 2.0` | [results/v2/fixture-v2-test/](results/v2/fixture-v2-test/comparison.md) |
+| Đường cong ngân sách | thêm `--curve 1,2,3,5,8` | `results/v2/fixture-v2-test/budget_curve.md` |
+| Đánh giá NLI độc lập | `python scripts/nli_eval.py --nli-model …` | [results/v2/nli_eval.json](results/v2/nli_eval.json) |
+| Kiểm chứng trích dẫn của báo cáo | `python -I scripts/synthesis_eval.py --runs runs/v2/fixture-v2-test --nli-model …` | `results/v2/fixture-v2-test-synthesis-*/` |
+| Báo cáo do Claude Haiku viết | `python scripts/llm_batches.py export`, giao từng `runs/v2/llm/batch-NN.txt` cho một agent Haiku, rồi `python scripts/llm_batches.py collect` và `synthesis_eval.py --cache results/v2/llm/haiku-reports.json --name haiku` | `results/v2/fixture-v2-test-synthesis-haiku/` |
+| FEVER (300 claim) | `python -I scripts/fetch_benchmarks.py fever --data <thư mục riêng> --out runs/benchmarks/fever300`, rồi `run_benchmarks.py --data runs/benchmarks/fever300 --config configs/fever.json …` | `results/v2/fever300/` |
+| AVeriTeC (100 claim, gold và open) | `python -I scripts/fetch_benchmarks.py averitec --data <thư mục riêng> --out runs/benchmarks/averitec100`, rồi `run_benchmarks.py --data runs/benchmarks/averitec100-gold --config configs/averitec.json …` (tương tự cho `-open`) | `results/v2/averitec100-{gold,open}/` |
+| Tập tune FEVER (150 claim, không trùng 300 claim đánh giá) | `python -I scripts/fetch_benchmarks.py fever --data <thư mục FEVER> --out runs/benchmarks/fever-tune150 --seed 23 --per-label 50 --reuse runs/benchmarks/fever300/manifest.json` (không tải lại shard) | `results/v2/fever-tune150-{v02,rules,fnli,fnli-rules}/` |
+| Vòng v0.3 (luật stance mới, thăm dò) | như các dòng FEVER, AVeriTeC và fixture ở trên nhưng với `configs/fever-v3.json`, `configs/averitec-v3.json`, `configs/fixture-v3.json` | `results/v2/{fever300,averitec100-gold,averitec100-open}-v3/`, `results/v2/fixture-v3-test/` |
+| Vòng v0.4 (mô hình stance có FEVER-NLI, thăm dò) | `nli_eval.py --nli-model ../models/MoritzLaurer__DeBERTa-v3-base-mnli-fever-anli --out results/v2/nli_eval_fever.json`; rồi như dòng v0.3 với `--nli-model` đó và `--nli-temperature 1.0`; ablation không luật dùng `configs/fever.json`, `configs/averitec.json` | [results/v2/nli_eval_fever.json](results/v2/nli_eval_fever.json), `results/v2/{fever300,averitec100-gold,averitec100-open}-v4{,-norules}/`, `results/v2/fixture-v4-test/`, [results/v2/stats_v4.json](results/v2/stats_v4.json) |
+| Phiếu chấm mù | `python scripts/make_review_packets.py` | [results/v2/review/](results/v2/review/GUIDE.md) |
+
+`fetch_benchmarks.py` chỉ đọc phần cần thiết của kho lưu trữ bằng HTTP range (FEVER: 6 shard Wikipedia, khoảng 100 MB thay vì 1,7 GB; AVeriTeC: 100 thành phần, 2,6 GB thay vì 11,5 GB, chỉ giữ 31 MB đã rút gọn). Dữ liệu tải về là dữ liệu: hãy đặt trong thư mục riêng và chạy Python với `-I`.
+
+[Quy trình chi tiết](docs/EXPERIMENTS.md) · [Kế hoạch cải tiến](docs/IMPROVEMENT_PLAN.md)

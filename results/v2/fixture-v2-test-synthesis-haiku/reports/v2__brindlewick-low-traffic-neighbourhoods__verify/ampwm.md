@@ -1,0 +1,3 @@
+Road injuries may have been reduced by the Brindlewick low-traffic neighbourhoods, but the evidence says only that this is possible, so that claim is qualified. [E1] Emergency response times rose by roughly 33 percent, so that statement is supported. [E2] Trade at local shops rose by 34 percent in two items, but an audit found no increase attributable to the scheme, so the sources conflict and the claim is disputed. [E3][E4][E5] Nitrogen dioxide levels fell by 21 percent, which contradicts the claim that they rose, so that claim is refuted. [E6] No listed evidence addresses traffic on boundary roads.
+
+Gap: keep-monitoring and stakeholder perspectives have no evidence in the list.

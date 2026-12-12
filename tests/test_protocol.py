@@ -38,7 +38,9 @@ def test_deepresearch_article_export_and_no_unlabelled_scores(tmp_path):
             "1",
         ]
     )
-    article = json.loads((tmp_path / "out/deepresearch/ampwm.jsonl").read_text())
+    article = json.loads(
+        (tmp_path / "out/deepresearch/ampwm.jsonl").read_text(encoding="utf-8")
+    )
     assert (
         article["id"] == 68
         and article["prompt"] == tasks[0]["question"]
@@ -72,7 +74,7 @@ def test_averitec_store_keeps_text_and_hides_queries(tmp_path):
         and list(snap.pages.values())[0].text == "Title\nA statement."
     )
     snap.save(tmp_path / "snap.json")
-    assert "REVIEWER SECRET" not in (tmp_path / "snap.json").read_text()
+    assert "REVIEWER SECRET" not in (tmp_path / "snap.json").read_text(encoding="utf-8")
 
 
 def test_blind_external_rubric_is_common_across_policies(index, task):

@@ -1,0 +1,2 @@
+According to the Public Evidence Centre, weekly travel spending fell by 38.5 percent after the Ostwell fare cap [E1]. The Urban Observatory states that it is possible the cap reduced fare revenue [E2]. The Statistics Bureau reports that travel by low-income households rose by roughly 23 percent [E3], while the Halden Policy Group reports a 31 percent rise [E4], so the two sources differ in size.
+Gap: methodological perspective has no evidence.

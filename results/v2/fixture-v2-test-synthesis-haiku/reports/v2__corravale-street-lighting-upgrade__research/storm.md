@@ -1,0 +1,2 @@
+The Community Research Trust reports that light pollution rose by roughly 13.5 percent after the Corravale street lighting upgrade. [E1] A second item from the same source reports a 38 percent increase, so the two magnitudes differ while agreeing in direction. [E2] The Public Evidence Centre reports that night-time road collisions fell by 31 percent. [E3]
+Gap: stakeholder perspectives have no listed evidence.

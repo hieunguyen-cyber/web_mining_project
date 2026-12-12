@@ -1,0 +1,1 @@
+Landfill waste fell by 33% after the Kestrelby food waste collection was introduced. [E1][E2] Rat sightings rose by 23.5% following the collection. [E3] The evidence does not establish any effect on methane emissions from waste.

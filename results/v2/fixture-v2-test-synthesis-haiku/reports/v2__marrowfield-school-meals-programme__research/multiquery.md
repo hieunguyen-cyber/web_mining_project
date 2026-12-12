@@ -1,0 +1,1 @@
+Family food spending fell by 33 percent following the Marrowfield school meals programme. [E1] Participation by low-income pupils rose by 27 percent. [E2] The evidence does not establish any change in pupil attendance after the programme began.

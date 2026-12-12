@@ -1,0 +1,1 @@
+Participation by low-income pupils rose by 27%, which contradicts the claim that it was reduced. [E1] Family food spending was cut by roughly 22.5%. [E3] A preliminary item suggests food waste in schools may have increased. [E2] The evidence does not establish any effect on child hunger, pupil attendance or tourist visits.

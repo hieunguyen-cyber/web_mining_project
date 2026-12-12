@@ -1,0 +1,2 @@
+Clinic running costs rose 10 percent after the Elverby community clinics began, per Evaluation Collective [E2] and Community Newsletter. [E3] Emergency department visits may have fallen, but only on preliminary evidence from Community Research Trust. [E1] Two items report better care access for uninsured residents, which refutes the claim that it worsened. [E4][E5] No listed evidence addresses patient waiting times or winter flu vaccinations.
+Gap: geographic, methodological, safety and temporal perspectives have no listed evidence.

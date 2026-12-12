@@ -1,0 +1,1 @@
+Child hunger fell after the Ashcombe school meals programme, but sources differ on the size: Valley Post reports 6 percent [E1] and Survey Cooperative reports 7 percent. [E2] Pupil attendance rose by roughly 8 percent, per Evaluation Collective. [E3] No listed evidence addresses food waste in schools, so that claim is insufficient.

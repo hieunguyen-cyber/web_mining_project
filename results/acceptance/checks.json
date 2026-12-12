@@ -16,20 +16,22 @@
     "without_contradiction",
     "without_stopping",
     "without_planner_feedback",
-    "without_dependencies_contradiction"
+    "without_dependencies_contradiction",
+    "ampwm_oracle",
+    "storm_oracle"
   ],
   "repeats": 3,
-  "trace_count": 78,
-  "exact_citation_spans_checked": 186,
+  "trace_count": 90,
+  "exact_citation_spans_checked": 243,
   "citation_errors": [],
   "tuning_split": [
     "dev"
   ],
   "tuning_trials": 3,
-  "review_packet_rows": 8,
+  "review_packet_rows": 7,
   "adjudication_label_source": "simulated acceptance labels; not human annotation",
   "offline_live_snapshot_pages": 1,
-  "offline_live_replay_citations": 3,
+  "offline_live_replay_citations": 2,
   "recorded_live_requests": 2,
   "nli_model": "transformer/13a6a604e6803bb9601388af6b22e481f5ff6b86b3fbbc8ea6f45c355a4a0a40/topic-overlap-0.08",
   "nli_citations": 1,
@@ -43,15 +45,28 @@
     "aspect_coverage": {
       "baseline": "storm",
       "paired_tasks": 2,
-      "gain": 0.16666666666666674,
+      "ampwm": 0.8333333333333333,
+      "baseline_value": 0.8333333333333333,
+      "gain": 0.0,
       "threshold": 0.1,
-      "met": true
+      "met": false
     },
     "unsupported_claim_rate": {
       "baseline": "hybrid",
       "paired_tasks": 2,
+      "ampwm": 0.0,
+      "baseline_value": 0.5,
       "gain": 1.0,
       "threshold": 0.15,
+      "met": true
+    },
+    "grounded_accuracy": {
+      "baseline": "hybrid",
+      "paired_tasks": 2,
+      "ampwm": 1.0,
+      "baseline_value": 0.5,
+      "gain": 0.5,
+      "threshold": 0.0,
       "met": true
     }
   }

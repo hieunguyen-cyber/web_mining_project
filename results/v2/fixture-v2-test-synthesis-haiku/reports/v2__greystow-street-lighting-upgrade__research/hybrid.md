@@ -1,0 +1,1 @@
+Evening footfall grew by 38.5 percent after the Greystow street lighting upgrade began. [E1] Night-time road collisions dropped by 30.5 percent after the upgrade began. [E2] The listed evidence does not address bat activity.

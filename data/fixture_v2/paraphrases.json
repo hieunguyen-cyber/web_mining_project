@@ -1,0 +1,80 @@
+{
+  "reduce": {
+    "support": [
+      "The {E} reduced {o} by {pct} percent.",
+      "{O} fell by {pct}% after the {E} was introduced.",
+      "After the {E} began, {o} dropped {pct} percent.",
+      "The {E} cut {o} by roughly {pct}%.",
+      "There was a {pct} percent decrease in {o} following the {E}."
+    ],
+    "refute": [
+      "The {E} did not reduce {o}.",
+      "{O} did not fall after the {E} was introduced.",
+      "The audit found no reduction in {o} that could be attributed to the {E}."
+    ],
+    "hedge": [
+      "The {E} may have reduced {o}, although the evidence is preliminary.",
+      "{O} appears to have fallen after the {E} began, but the sample was small.",
+      "It is possible that the {E} reduced {o}."
+    ]
+  },
+  "increase": {
+    "support": [
+      "The {E} increased {o} by {pct} percent.",
+      "{O} rose by {pct}% after the {E} was introduced.",
+      "After the {E} began, {o} grew {pct} percent.",
+      "The {E} raised {o} by roughly {pct}%.",
+      "There was a {pct} percent increase in {o} following the {E}."
+    ],
+    "refute": [
+      "The {E} did not increase {o}.",
+      "{O} did not rise after the {E} was introduced.",
+      "The audit found no increase in {o} that could be attributed to the {E}."
+    ],
+    "hedge": [
+      "The {E} may have increased {o}, although the evidence is preliminary.",
+      "{O} appears to have risen after the {E} began, but the sample was small.",
+      "It is possible that the {E} increased {o}."
+    ]
+  },
+  "improve": {
+    "support": [
+      "The {E} improved {o}.",
+      "{O} got better after the {E} was introduced.",
+      "The {E} led to better {o}.",
+      "Since the {E} began, {o} has improved markedly.",
+      "Users reported better {o} under the {E}."
+    ],
+    "refute": [
+      "The {E} did not improve {o}.",
+      "{O} did not get better after the {E} was introduced.",
+      "The audit found no improvement in {o} under the {E}."
+    ],
+    "hedge": [
+      "The {E} may have improved {o}, although the evidence is preliminary.",
+      "{O} appears to have improved after the {E} began, but the sample was small.",
+      "It is possible that the {E} improved {o}."
+    ]
+  },
+  "method": [
+    "Researchers at the {org} measured {o} at {n} sites over {m} months.",
+    "The {org} collected data on {o} from {n} locations for {m} months.",
+    "A team from the {org} analysed {o} records covering {n} sites and {m} months."
+  ],
+  "method_survey": [
+    "Researchers at the {org} surveyed {n} residents about {o} over {m} months.",
+    "The {org} interviewed {n} people about {o} during {m} months of fieldwork."
+  ],
+  "restate": [
+    "The study covered {n} sites over {m} months.",
+    "The findings were based on {n} sites tracked for {m} months."
+  ],
+  "restate_survey": [
+    "The study surveyed {n} residents over {m} months.",
+    "The findings were based on interviews with {n} people."
+  ],
+  "audit": [
+    "Auditors from the {org} reviewed {o} records for {m} months.",
+    "The {org} examined official figures on {o} across {n} sites."
+  ]
+}

@@ -1,0 +1,2 @@
+The Public Evidence Centre reports that night-time road collisions fell by 31 percent [E1], while the Morning Ledger reports a smaller fall of roughly 14 percent [E2]. The Metro Bulletin reports that bat activity dropped 17 percent [E3]. The Community Research Trust reports that light pollution rose by roughly 13.5 percent [E4], which contradicts any reduction. No evidence in this set addresses council electricity costs or evening footfall.
+Gap: conclusion-councillors, economic, geographic, methodological, stakeholder and temporal perspectives have no evidence.

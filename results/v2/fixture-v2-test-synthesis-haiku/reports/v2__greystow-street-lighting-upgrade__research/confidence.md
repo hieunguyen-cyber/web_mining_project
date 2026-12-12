@@ -1,0 +1,1 @@
+The Evaluation Collective reports that evening footfall grew 38.5 percent after the Greystow street lighting upgrade began [E1]. The Public Evidence Centre reports that night-time road collisions fell by 29 percent [E2]. No evidence in this set addresses bat activity or council electricity costs.

@@ -1,0 +1,1 @@
+The Northgate Institute reports that emergency department visits fell by 13 percent after the Dovemere community clinics began. [E1] Patient waiting times dropped by 30 percent. [E3] The Civic Data Office says care access for uninsured residents appears to have improved, but the sample was small. [E2]

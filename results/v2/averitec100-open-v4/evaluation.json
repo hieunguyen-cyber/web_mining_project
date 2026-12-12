@@ -1,0 +1,2362 @@
+{
+  "snapshot": "snapshot:8385e68015c2f33d6ce5b495",
+  "model": "transformer/ad0fa4c28624616f/t1/p0.5",
+  "generator": "extractive-v2",
+  "retriever": "bm25+hf-embed/1965a9f8126873bd/w3s2",
+  "budget": {
+    "calls": 4,
+    "pages": 8,
+    "batch": 2,
+    "serp": 10,
+    "tokens": 6000,
+    "seconds": 120,
+    "cost_limit": 0,
+    "search_price": 0,
+    "page_price": 0,
+    "min_hit_score": 0.0,
+    "min_topic_ratio": 0.6,
+    "require_entity": true,
+    "page_read_tokens": 400,
+    "coverage_weight": 1.0,
+    "independence_weight": 0.4,
+    "conflict_weight": 1.2,
+    "cost_weight": 0.15,
+    "redundancy_weight": 0.45,
+    "min_gain": 0.12,
+    "prior_success": 1.0,
+    "prior_failure": 1.0,
+    "exhaust_after": 2,
+    "gap_bonus": 0.3,
+    "source_bonus": 0.1,
+    "duplicate_penalty": 0.3,
+    "copy_penalty": 0.3,
+    "finding_bonus": 0.2,
+    "top_m": 8,
+    "min_relevance": 0.0,
+    "strong_confidence": 0.7,
+    "duplicate_jaccard": 0.8,
+    "shared_figure_overlap": 0.25,
+    "claim_merge": 0.9,
+    "claims_per_page": 3,
+    "subject_gate": true,
+    "namesake_rule": true,
+    "lens_activate": 0.08,
+    "lens_assign": 0.08,
+    "lens_discover": 0.75
+  },
+  "k": 10,
+  "repeats": 1,
+  "variants": {
+    "ampwm": {
+      "system": "ampwm",
+      "disabled": [],
+      "oracle": false
+    },
+    "hybrid": {
+      "system": "hybrid",
+      "disabled": [],
+      "oracle": false
+    },
+    "multiquery": {
+      "system": "multiquery",
+      "disabled": [],
+      "oracle": false
+    },
+    "storm": {
+      "system": "storm",
+      "disabled": [],
+      "oracle": false
+    },
+    "graphrag": {
+      "system": "graphrag",
+      "disabled": [],
+      "oracle": false
+    },
+    "confidence": {
+      "system": "confidence",
+      "disabled": [],
+      "oracle": false
+    },
+    "without_planner": {
+      "system": "ampwm",
+      "disabled": [
+        "planner"
+      ],
+      "oracle": false
+    },
+    "without_feedback": {
+      "system": "ampwm",
+      "disabled": [
+        "feedback"
+      ],
+      "oracle": false
+    },
+    "without_dependencies": {
+      "system": "ampwm",
+      "disabled": [
+        "dependencies"
+      ],
+      "oracle": false
+    },
+    "without_contradiction": {
+      "system": "ampwm",
+      "disabled": [
+        "contradiction"
+      ],
+      "oracle": false
+    },
+    "without_stopping": {
+      "system": "ampwm",
+      "disabled": [
+        "stopping"
+      ],
+      "oracle": false
+    },
+    "without_planner_feedback": {
+      "system": "ampwm",
+      "disabled": [
+        "planner",
+        "feedback"
+      ],
+      "oracle": false
+    },
+    "without_dependencies_contradiction": {
+      "system": "ampwm",
+      "disabled": [
+        "dependencies",
+        "contradiction"
+      ],
+      "oracle": false
+    }
+  },
+  "summary": {
+    "ampwm": {
+      "verdict_accuracy": 0.28,
+      "status_accuracy": 0.29473684210526313,
+      "grounded_accuracy": 0.29473684210526313,
+      "abstention_rate": 0.3380281690140845,
+      "cited_publishers": 1.36,
+      "cited_origin_groups": 1.26,
+      "recall_at_k": 0.02356902356902357,
+      "evidence_per_search": 0.021043771043771045,
+      "useful_edges_per_call": 0.08080808080808081,
+      "search_calls": 2.16,
+      "pages_fetched": 4.25,
+      "pages_admitted": 4.25,
+      "wasted_pages": 2.85,
+      "retrieval_tokens": 1078.58,
+      "latency_seconds": 0.4476650440008962,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.2076624187906047
+    },
+    "hybrid": {
+      "verdict_accuracy": 0.26,
+      "status_accuracy": 0.2736842105263158,
+      "grounded_accuracy": 0.2736842105263158,
+      "abstention_rate": 0.36619718309859156,
+      "cited_publishers": 1.67,
+      "cited_origin_groups": 1.49,
+      "recall_at_k": 0.026936026936026935,
+      "evidence_per_search": 0.012626262626262626,
+      "useful_edges_per_call": 0.022727272727272728,
+      "search_calls": 4,
+      "pages_fetched": 7.8,
+      "pages_admitted": 7.8,
+      "wasted_pages": 6.03,
+      "retrieval_tokens": 1966.99,
+      "latency_seconds": 0.384334859001392,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.190420475435018
+    },
+    "multiquery": {
+      "verdict_accuracy": 0.26,
+      "status_accuracy": 0.2736842105263158,
+      "grounded_accuracy": 0.2736842105263158,
+      "abstention_rate": 0.36619718309859156,
+      "cited_publishers": 1.67,
+      "cited_origin_groups": 1.47,
+      "recall_at_k": 0.026936026936026935,
+      "evidence_per_search": 0.012626262626262626,
+      "useful_edges_per_call": 0.022727272727272728,
+      "search_calls": 4,
+      "pages_fetched": 7.78,
+      "pages_admitted": 7.78,
+      "wasted_pages": 6.03,
+      "retrieval_tokens": 1980.79,
+      "latency_seconds": 0.7315148380000028,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.1964040583440029
+    },
+    "storm": {
+      "verdict_accuracy": 0.26,
+      "status_accuracy": 0.2736842105263158,
+      "grounded_accuracy": 0.2736842105263158,
+      "abstention_rate": 0.36619718309859156,
+      "cited_publishers": 1.63,
+      "cited_origin_groups": 1.45,
+      "recall_at_k": 0.021885521885521887,
+      "evidence_per_search": 0.010101010101010102,
+      "useful_edges_per_call": 0.022727272727272728,
+      "search_calls": 4,
+      "pages_fetched": 7.79,
+      "pages_admitted": 7.79,
+      "wasted_pages": 6.07,
+      "retrieval_tokens": 1995.25,
+      "latency_seconds": 0.5282521280017681,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.18734827881443428
+    },
+    "graphrag": {
+      "verdict_accuracy": 0.27,
+      "status_accuracy": 0.28421052631578947,
+      "grounded_accuracy": 0.28421052631578947,
+      "abstention_rate": 0.39436619718309857,
+      "cited_publishers": 1.61,
+      "cited_origin_groups": 1.44,
+      "recall_at_k": 0.026936026936026935,
+      "evidence_per_search": 0.012626262626262626,
+      "useful_edges_per_call": 0.022727272727272728,
+      "search_calls": 4,
+      "pages_fetched": 7.79,
+      "pages_admitted": 7.79,
+      "wasted_pages": 6.08,
+      "retrieval_tokens": 1969.13,
+      "latency_seconds": 0.36700038800161566,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.19666510318949343
+    },
+    "confidence": {
+      "verdict_accuracy": 0.28,
+      "status_accuracy": 0.29473684210526313,
+      "grounded_accuracy": 0.29473684210526313,
+      "abstention_rate": 0.3380281690140845,
+      "cited_publishers": 1.01,
+      "cited_origin_groups": 0.99,
+      "recall_at_k": 0.018518518518518517,
+      "evidence_per_search": 0.022727272727272728,
+      "useful_edges_per_call": 0.09090909090909091,
+      "search_calls": 2.62,
+      "pages_fetched": 5.05,
+      "pages_admitted": 5.05,
+      "wasted_pages": 4.01,
+      "retrieval_tokens": 1281.9,
+      "latency_seconds": 0.2558943659986835,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.21338785152878106
+    },
+    "without_planner": {
+      "verdict_accuracy": 0.28,
+      "status_accuracy": 0.29473684210526313,
+      "grounded_accuracy": 0.29473684210526313,
+      "abstention_rate": 0.36619718309859156,
+      "cited_publishers": 1.33,
+      "cited_origin_groups": 1.21,
+      "recall_at_k": 0.018518518518518517,
+      "evidence_per_search": 0.018518518518518517,
+      "useful_edges_per_call": 0.08080808080808081,
+      "search_calls": 2.14,
+      "pages_fetched": 4.21,
+      "pages_admitted": 4.21,
+      "wasted_pages": 2.84,
+      "retrieval_tokens": 1073.06,
+      "latency_seconds": 0.2197870589993545,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.2096673369470187
+    },
+    "without_feedback": {
+      "verdict_accuracy": 0.26,
+      "status_accuracy": 0.2736842105263158,
+      "grounded_accuracy": 0.2736842105263158,
+      "abstention_rate": 0.36619718309859156,
+      "cited_publishers": 1.63,
+      "cited_origin_groups": 1.45,
+      "recall_at_k": 0.021885521885521887,
+      "evidence_per_search": 0.010101010101010102,
+      "useful_edges_per_call": 0.022727272727272728,
+      "search_calls": 3.95,
+      "pages_fetched": 7.79,
+      "pages_admitted": 7.79,
+      "wasted_pages": 6.07,
+      "retrieval_tokens": 1995.25,
+      "latency_seconds": 0.47709629000164566,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.18734827881443428
+    },
+    "without_dependencies": {
+      "verdict_accuracy": 0.28,
+      "status_accuracy": 0.29473684210526313,
+      "grounded_accuracy": 0.29473684210526313,
+      "abstention_rate": 0.3380281690140845,
+      "cited_publishers": 1.36,
+      "cited_origin_groups": 1.4,
+      "recall_at_k": 0.02356902356902357,
+      "evidence_per_search": 0.021043771043771045,
+      "useful_edges_per_call": 0.08080808080808081,
+      "search_calls": 2.16,
+      "pages_fetched": 4.25,
+      "pages_admitted": 4.25,
+      "wasted_pages": 2.85,
+      "retrieval_tokens": 1078.58,
+      "latency_seconds": 0.2959227320025093,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.2076624187906047
+    },
+    "without_contradiction": {
+      "verdict_accuracy": 0.28,
+      "status_accuracy": 0.29473684210526313,
+      "grounded_accuracy": 0.29473684210526313,
+      "abstention_rate": 0.3380281690140845,
+      "cited_publishers": 0.94,
+      "cited_origin_groups": 0.93,
+      "recall_at_k": 0.013468013468013467,
+      "evidence_per_search": 0.015151515151515152,
+      "useful_edges_per_call": 0.08080808080808081,
+      "search_calls": 1.45,
+      "pages_fetched": 2.83,
+      "pages_admitted": 2.83,
+      "wasted_pages": 1.86,
+      "retrieval_tokens": 708.03,
+      "latency_seconds": 0.2516018729994539,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.21416982186872666
+    },
+    "without_stopping": {
+      "verdict_accuracy": 0.27,
+      "status_accuracy": 0.2736842105263158,
+      "grounded_accuracy": 0.2736842105263158,
+      "abstention_rate": 0.39436619718309857,
+      "cited_publishers": 1.59,
+      "cited_origin_groups": 1.36,
+      "recall_at_k": 0.02356902356902357,
+      "evidence_per_search": 0.010942760942760943,
+      "useful_edges_per_call": 0.026936026936026935,
+      "search_calls": 3.48,
+      "pages_fetched": 6.87,
+      "pages_admitted": 6.87,
+      "wasted_pages": 5.26,
+      "retrieval_tokens": 1756.57,
+      "latency_seconds": 0.9849963350023608,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.20620117430462256
+    },
+    "without_planner_feedback": {
+      "verdict_accuracy": 0.29,
+      "status_accuracy": 0.29473684210526313,
+      "grounded_accuracy": 0.29473684210526313,
+      "abstention_rate": 0.43661971830985913,
+      "cited_publishers": 1.35,
+      "cited_origin_groups": 1.19,
+      "recall_at_k": 0.026936026936026935,
+      "evidence_per_search": 0.028619528619528618,
+      "useful_edges_per_call": 0.04882154882154882,
+      "search_calls": 1.94,
+      "pages_fetched": 3.85,
+      "pages_admitted": 3.85,
+      "wasted_pages": 2.43,
+      "retrieval_tokens": 955.49,
+      "latency_seconds": 0.21913057900121202,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.21744690364408675
+    },
+    "without_dependencies_contradiction": {
+      "verdict_accuracy": 0.28,
+      "status_accuracy": 0.29473684210526313,
+      "grounded_accuracy": 0.29473684210526313,
+      "abstention_rate": 0.3380281690140845,
+      "cited_publishers": 0.94,
+      "cited_origin_groups": 0.97,
+      "recall_at_k": 0.013468013468013467,
+      "evidence_per_search": 0.015151515151515152,
+      "useful_edges_per_call": 0.08080808080808081,
+      "search_calls": 1.45,
+      "pages_fetched": 2.83,
+      "pages_admitted": 2.83,
+      "wasted_pages": 1.86,
+      "retrieval_tokens": 708.03,
+      "latency_seconds": 0.24982399399974384,
+      "estimated_cost": 0.0,
+      "audit_completeness": 1.0,
+      "verdict_macro_f1": 0.21416982186872666
+    }
+  },
+  "paired_bootstrap": {
+    "hybrid": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.02,
+        "ci95": [
+          -0.04,
+          0.08
+        ],
+        "p_value": 0.7568,
+        "p_holm": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.042105263157894736,
+          0.08447368421052488
+        ],
+        "p_value": 0.7484,
+        "p_holm": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.042105263157894736,
+          0.08447368421052488
+        ],
+        "p_value": 0.7484,
+        "p_holm": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": -0.028169014084507043,
+        "ci95": [
+          -0.09859154929577464,
+          0.04225352112676056
+        ],
+        "p_value": 0.6748,
+        "p_holm": 1.0
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": -0.31,
+        "ci95": [
+          -0.49,
+          -0.12
+        ],
+        "p_value": 0.002,
+        "p_holm": 0.008
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": -0.23,
+        "ci95": [
+          -0.43,
+          -0.03
+        ],
+        "p_value": 0.0356,
+        "p_holm": 0.1424
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": -0.003367003367003367,
+        "ci95": [
+          -0.0101010101010101,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.008417508417508417,
+        "ci95": [
+          -0.004208754208754209,
+          0.026094276094276093
+        ],
+        "p_value": 0.5128,
+        "p_holm": 1.0
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.05808080808080808,
+        "ci95": [
+          -0.005050505050505051,
+          0.18181818181818182
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": -1.84,
+        "ci95": [
+          -2.0,
+          -1.67
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": -3.55,
+        "ci95": [
+          -3.8802499999999998,
+          -3.2
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": -3.55,
+        "ci95": [
+          -3.8802499999999998,
+          -3.2
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": -3.18,
+        "ci95": [
+          -3.5502499999999997,
+          -2.8
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": -888.41,
+        "ci95": [
+          -992.6659999999999,
+          -783.4215000000002
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": 0.06333018499950413,
+        "ci95": [
+          0.0356129658970749,
+          0.091778456596141
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 61,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    "multiquery": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.02,
+        "ci95": [
+          -0.04,
+          0.08
+        ],
+        "p_value": 0.75,
+        "p_holm": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.042105263157894736,
+          0.08421052631578947
+        ],
+        "p_value": 0.7544,
+        "p_holm": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.042105263157894736,
+          0.08421052631578947
+        ],
+        "p_value": 0.7544,
+        "p_holm": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": -0.028169014084507043,
+        "ci95": [
+          -0.09859154929577464,
+          0.04225352112676056
+        ],
+        "p_value": 0.6888,
+        "p_holm": 1.0
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": -0.31,
+        "ci95": [
+          -0.5,
+          -0.12
+        ],
+        "p_value": 0.0038,
+        "p_holm": 0.0114
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": -0.21,
+        "ci95": [
+          -0.4,
+          -0.02
+        ],
+        "p_value": 0.0518,
+        "p_holm": 0.15539999999999998
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": -0.003367003367003367,
+        "ci95": [
+          -0.0101010101010101,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.008417508417508417,
+        "ci95": [
+          -0.004208754208754209,
+          0.026094276094276093
+        ],
+        "p_value": 0.5128,
+        "p_holm": 1.0
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.05808080808080808,
+        "ci95": [
+          -0.005050505050505051,
+          0.18181818181818182
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": -1.84,
+        "ci95": [
+          -2.0,
+          -1.67
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": -3.53,
+        "ci95": [
+          -3.87,
+          -3.17
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": -3.53,
+        "ci95": [
+          -3.87,
+          -3.17
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": -3.18,
+        "ci95": [
+          -3.55,
+          -2.8197500000000013
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": -902.21,
+        "ci95": [
+          -1000.9830000000001,
+          -797.4685000000001
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": -0.28384979399910665,
+        "ci95": [
+          -0.3101331843740627,
+          -0.2563436298500747
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 61,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    "storm": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.02,
+        "ci95": [
+          -0.04,
+          0.08
+        ],
+        "p_value": 0.7456,
+        "p_holm": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.042105263157894736,
+          0.08421052631578947
+        ],
+        "p_value": 0.7656,
+        "p_holm": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.042105263157894736,
+          0.08421052631578947
+        ],
+        "p_value": 0.7656,
+        "p_holm": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": -0.028169014084507043,
+        "ci95": [
+          -0.09894366197183097,
+          0.056338028169014086
+        ],
+        "p_value": 0.7306,
+        "p_holm": 1.0
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": -0.27,
+        "ci95": [
+          -0.49,
+          -0.06
+        ],
+        "p_value": 0.0232,
+        "p_holm": 0.0392
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": -0.19,
+        "ci95": [
+          -0.42,
+          0.03
+        ],
+        "p_value": 0.1274,
+        "p_holm": 0.2492
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": 0.0016835016835016836,
+        "ci95": [
+          -0.0101010101010101,
+          0.015151515151515152
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.010942760942760943,
+        "ci95": [
+          -0.004208754208754209,
+          0.031144781144781145
+        ],
+        "p_value": 0.3868,
+        "p_holm": 1.0
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.05808080808080808,
+        "ci95": [
+          -0.005050505050505051,
+          0.18181818181818182
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": -1.84,
+        "ci95": [
+          -2.0,
+          -1.67
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": -3.54,
+        "ci95": [
+          -3.88,
+          -3.18
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": -3.54,
+        "ci95": [
+          -3.88,
+          -3.18
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": -3.22,
+        "ci95": [
+          -3.59,
+          -2.84
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": -916.67,
+        "ci95": [
+          -1018.3349999999999,
+          -811.5385000000001
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": -0.08058708400087199,
+        "ci95": [
+          -0.10972381887584924,
+          -0.052101715000419074
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 59,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    "graphrag": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.01,
+        "ci95": [
+          -0.06,
+          0.08
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.010526315789473684,
+        "ci95": [
+          -0.05263157894736842,
+          0.08421052631578947
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.010526315789473684,
+        "ci95": [
+          -0.05263157894736842,
+          0.08421052631578947
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": -0.056338028169014086,
+        "ci95": [
+          -0.14084507042253522,
+          0.014084507042253521
+        ],
+        "p_value": 0.2748,
+        "p_holm": 1.0
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": -0.25,
+        "ci95": [
+          -0.45,
+          -0.05
+        ],
+        "p_value": 0.0196,
+        "p_holm": 0.0392
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": -0.18,
+        "ci95": [
+          -0.4,
+          0.03
+        ],
+        "p_value": 0.1246,
+        "p_holm": 0.2492
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": -0.003367003367003367,
+        "ci95": [
+          -0.0101010101010101,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.008417508417508417,
+        "ci95": [
+          -0.004208754208754209,
+          0.026094276094276093
+        ],
+        "p_value": 0.5128,
+        "p_holm": 1.0
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.05808080808080808,
+        "ci95": [
+          -0.005050505050505051,
+          0.18181818181818182
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": -1.84,
+        "ci95": [
+          -2.0,
+          -1.67
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": -3.54,
+        "ci95": [
+          -3.88,
+          -3.18
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": -3.54,
+        "ci95": [
+          -3.88,
+          -3.18
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": -3.23,
+        "ci95": [
+          -3.62,
+          -2.84
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": -890.55,
+        "ci95": [
+          -996.30275,
+          -785.6247500000002
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": 0.08066465599928051,
+        "ci95": [
+          0.05372059914711281,
+          0.10861031845035177
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 58,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    "confidence": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          -0.07,
+          0.06
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.06315789473684211,
+          0.06315789473684211
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.06315789473684211,
+          0.06315789473684211
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": 0.0,
+        "ci95": [
+          -0.056338028169014086,
+          0.056338028169014086
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": 0.35,
+        "ci95": [
+          0.16975000000000004,
+          0.55
+        ],
+        "p_value": 0.0002,
+        "p_holm": 0.001
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": 0.27,
+        "ci95": [
+          0.09,
+          0.47
+        ],
+        "p_value": 0.0058,
+        "p_holm": 0.028999999999999998
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": 0.005050505050505051,
+        "ci95": [
+          0.0,
+          0.015151515151515152
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": -0.0016835016835016836,
+        "ci95": [
+          -0.021885521885521887,
+          0.015151515151515152
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": -0.010101010101010102,
+        "ci95": [
+          -0.030303030303030304,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": -0.46,
+        "ci95": [
+          -0.8,
+          -0.09
+        ],
+        "p_value": 0.0126,
+        "p_holm": 0.0126
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": -0.8,
+        "ci95": [
+          -1.5,
+          -0.08
+        ],
+        "p_value": 0.0286,
+        "p_holm": 0.0286
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": -0.8,
+        "ci95": [
+          -1.5,
+          -0.08
+        ],
+        "p_value": 0.0286,
+        "p_holm": 0.0286
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": -1.16,
+        "ci95": [
+          -1.76,
+          -0.55
+        ],
+        "p_value": 0.0002,
+        "p_holm": 0.0002
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": -203.32,
+        "ci95": [
+          -383.29049999999995,
+          -15.942750000000094
+        ],
+        "p_value": 0.03,
+        "p_holm": 0.03
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": 0.19177067800221267,
+        "ci95": [
+          0.15489521717766913,
+          0.22993222187384527
+        ],
+        "p_value": 0.0,
+        "p_holm": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 64,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    "without_planner": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          -0.03,
+          0.03
+        ],
+        "p_value": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.031578947368421054,
+          0.031578947368421054
+        ],
+        "p_value": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.031578947368421054,
+          0.031578947368421054
+        ],
+        "p_value": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": -0.028169014084507043,
+        "ci95": [
+          -0.07042253521126761,
+          0.0
+        ],
+        "p_value": 0.5122
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": 0.03,
+        "ci95": [
+          -0.07,
+          0.12
+        ],
+        "p_value": 0.6878
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": 0.05,
+        "ci95": [
+          -0.05,
+          0.15
+        ],
+        "p_value": 0.428
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": 0.005050505050505051,
+        "ci95": [
+          0.0,
+          0.015151515151515152
+        ],
+        "p_value": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.0025252525252525255,
+        "ci95": [
+          -0.005892255892255892,
+          0.015151515151515152
+        ],
+        "p_value": 1.0
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": 0.02,
+        "ci95": [
+          -0.06,
+          0.1
+        ],
+        "p_value": 0.8196
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": 0.04,
+        "ci95": [
+          -0.12,
+          0.2
+        ],
+        "p_value": 0.8196
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": 0.04,
+        "ci95": [
+          -0.12,
+          0.2
+        ],
+        "p_value": 0.8196
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": 0.01,
+        "ci95": [
+          -0.15,
+          0.16
+        ],
+        "p_value": 1.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": 5.52,
+        "ci95": [
+          -40.343250000000005,
+          51.19374999999998
+        ],
+        "p_value": 0.8212
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": 0.22787798500154166,
+        "ci95": [
+          0.20868247304891702,
+          0.246912518328194
+        ],
+        "p_value": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 63,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "without_feedback": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.02,
+        "ci95": [
+          -0.04,
+          0.08
+        ],
+        "p_value": 0.7456
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.042105263157894736,
+          0.08421052631578947
+        ],
+        "p_value": 0.7656
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.042105263157894736,
+          0.08421052631578947
+        ],
+        "p_value": 0.7656
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": -0.028169014084507043,
+        "ci95": [
+          -0.09894366197183097,
+          0.056338028169014086
+        ],
+        "p_value": 0.7306
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": -0.27,
+        "ci95": [
+          -0.49,
+          -0.06
+        ],
+        "p_value": 0.0232
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": -0.19,
+        "ci95": [
+          -0.42,
+          0.03
+        ],
+        "p_value": 0.1274
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": 0.0016835016835016836,
+        "ci95": [
+          -0.0101010101010101,
+          0.015151515151515152
+        ],
+        "p_value": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.010942760942760943,
+        "ci95": [
+          -0.004208754208754209,
+          0.031144781144781145
+        ],
+        "p_value": 0.3868
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.05808080808080808,
+        "ci95": [
+          -0.005050505050505051,
+          0.18181818181818182
+        ],
+        "p_value": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": -1.79,
+        "ci95": [
+          -1.95,
+          -1.61
+        ],
+        "p_value": 0.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": -3.54,
+        "ci95": [
+          -3.88,
+          -3.18
+        ],
+        "p_value": 0.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": -3.54,
+        "ci95": [
+          -3.88,
+          -3.18
+        ],
+        "p_value": 0.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": -3.22,
+        "ci95": [
+          -3.59,
+          -2.84
+        ],
+        "p_value": 0.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": -916.67,
+        "ci95": [
+          -1018.3349999999999,
+          -811.5385000000001
+        ],
+        "p_value": 0.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": -0.029431246000749523,
+        "ci95": [
+          -0.057972152050431755,
+          -0.0010399769513824142
+        ],
+        "p_value": 0.0482
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 59,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "without_dependencies": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": -0.14,
+        "ci95": [
+          -0.23,
+          -0.06975000000000137
+        ],
+        "p_value": 0.0014
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": 0.15174231199838686,
+        "ci95": [
+          0.13366443764826547,
+          0.1699614570485719
+        ],
+        "p_value": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 67,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "without_contradiction": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          -0.04,
+          0.04
+        ],
+        "p_value": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.042105263157894736,
+          0.042105263157894736
+        ],
+        "p_value": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.042105263157894736,
+          0.042105263157894736
+        ],
+        "p_value": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": 0.42,
+        "ci95": [
+          0.25,
+          0.6
+        ],
+        "p_value": 0.0002
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": 0.33,
+        "ci95": [
+          0.16975000000000004,
+          0.51
+        ],
+        "p_value": 0.0002
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": 0.010101010101010102,
+        "ci95": [
+          0.0,
+          0.025252525252525252
+        ],
+        "p_value": 0.5016
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.005892255892255892,
+        "ci95": [
+          -0.0033670033670033673,
+          0.019381313131313017
+        ],
+        "p_value": 0.5016
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": 0.71,
+        "ci95": [
+          0.54,
+          0.9
+        ],
+        "p_value": 0.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": 1.42,
+        "ci95": [
+          1.08,
+          1.8
+        ],
+        "p_value": 0.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": 1.42,
+        "ci95": [
+          1.08,
+          1.8
+        ],
+        "p_value": 0.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": 0.99,
+        "ci95": [
+          0.71,
+          1.2902499999999986
+        ],
+        "p_value": 0.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": 370.55,
+        "ci95": [
+          275.33050000000003,
+          468.90324999999996
+        ],
+        "p_value": 0.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": 0.19606317100144224,
+        "ci95": [
+          0.1695945689998334,
+          0.22400655770092995
+        ],
+        "p_value": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 67,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "without_stopping": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.01,
+        "ci95": [
+          -0.04,
+          0.06
+        ],
+        "p_value": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.021052631578947368,
+          0.07368421052631578
+        ],
+        "p_value": 0.6926
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.021052631578947368,
+        "ci95": [
+          -0.021052631578947368,
+          0.07368421052631578
+        ],
+        "p_value": 0.6926
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": -0.056338028169014086,
+        "ci95": [
+          -0.1267605633802817,
+          0.0
+        ],
+        "p_value": 0.2096
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": -0.23,
+        "ci95": [
+          -0.41,
+          -0.06
+        ],
+        "p_value": 0.0134
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": -0.1,
+        "ci95": [
+          -0.24,
+          0.03
+        ],
+        "p_value": 0.2148
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.010101010101010102,
+        "ci95": [
+          0.0,
+          0.026094276094276097
+        ],
+        "p_value": 0.2654
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.05387205387205388,
+        "ci95": [
+          0.0,
+          0.16161616161616163
+        ],
+        "p_value": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": -1.32,
+        "ci95": [
+          -1.48,
+          -1.16
+        ],
+        "p_value": 0.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": -2.62,
+        "ci95": [
+          -2.94,
+          -2.3
+        ],
+        "p_value": 0.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": -2.62,
+        "ci95": [
+          -2.94,
+          -2.3
+        ],
+        "p_value": 0.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": -2.41,
+        "ci95": [
+          -2.77,
+          -2.06
+        ],
+        "p_value": 0.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": -677.99,
+        "ci95": [
+          -764.1804999999999,
+          -588.9292499999999
+        ],
+        "p_value": 0.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": -0.5373312910014647,
+        "ci95": [
+          -0.728233034869816,
+          -0.36402876667764955
+        ],
+        "p_value": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 60,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "without_planner_feedback": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": -0.01,
+        "ci95": [
+          -0.08,
+          0.06
+        ],
+        "p_value": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.06315789473684211,
+          0.07368421052631578
+        ],
+        "p_value": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.06315789473684211,
+          0.07368421052631578
+        ],
+        "p_value": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": -0.09859154929577464,
+        "ci95": [
+          -0.16901408450704225,
+          -0.028169014084507043
+        ],
+        "p_value": 0.0152
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": 0.01,
+        "ci95": [
+          -0.16,
+          0.18
+        ],
+        "p_value": 1.0
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": 0.07,
+        "ci95": [
+          -0.11,
+          0.25
+        ],
+        "p_value": 0.5408
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": -0.003367003367003367,
+        "ci95": [
+          -0.0101010101010101,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": -0.007575757575757576,
+        "ci95": [
+          -0.026094276094276097,
+          0.010101010101010102
+        ],
+        "p_value": 0.496
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.03198653198653199,
+        "ci95": [
+          -0.018518518518518517,
+          0.11784511784511785
+        ],
+        "p_value": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": 0.22,
+        "ci95": [
+          -0.01,
+          0.45
+        ],
+        "p_value": 0.0716
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": 0.4,
+        "ci95": [
+          -0.06,
+          0.86
+        ],
+        "p_value": 0.0968
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": 0.4,
+        "ci95": [
+          -0.06,
+          0.86
+        ],
+        "p_value": 0.0968
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": 0.42,
+        "ci95": [
+          0.01,
+          0.81
+        ],
+        "p_value": 0.045
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": 123.09,
+        "ci95": [
+          -4.49375,
+          254.27349999999993
+        ],
+        "p_value": 0.0572
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": 0.22853446499968413,
+        "ci95": [
+          0.1947163195004614,
+          0.26427195257628766
+        ],
+        "p_value": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 54,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    },
+    "without_dependencies_contradiction": {
+      "verdict_accuracy": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          -0.04,
+          0.04
+        ],
+        "p_value": 1.0
+      },
+      "status_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.042105263157894736,
+          0.042105263157894736
+        ],
+        "p_value": 1.0
+      },
+      "grounded_accuracy": {
+        "n_tasks": 95,
+        "difference": 0.0,
+        "ci95": [
+          -0.042105263157894736,
+          0.042105263157894736
+        ],
+        "p_value": 1.0
+      },
+      "abstention_rate": {
+        "n_tasks": 71,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "cited_publishers": {
+        "n_tasks": 100,
+        "difference": 0.42,
+        "ci95": [
+          0.25,
+          0.6
+        ],
+        "p_value": 0.0002
+      },
+      "cited_origin_groups": {
+        "n_tasks": 100,
+        "difference": 0.29,
+        "ci95": [
+          0.13,
+          0.47
+        ],
+        "p_value": 0.0004
+      },
+      "recall_at_k": {
+        "n_tasks": 99,
+        "difference": 0.010101010101010102,
+        "ci95": [
+          0.0,
+          0.025252525252525252
+        ],
+        "p_value": 0.5016
+      },
+      "evidence_per_search": {
+        "n_tasks": 99,
+        "difference": 0.005892255892255892,
+        "ci95": [
+          -0.0033670033670033673,
+          0.019381313131313017
+        ],
+        "p_value": 0.5016
+      },
+      "useful_edges_per_call": {
+        "n_tasks": 99,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "search_calls": {
+        "n_tasks": 100,
+        "difference": 0.71,
+        "ci95": [
+          0.54,
+          0.9
+        ],
+        "p_value": 0.0
+      },
+      "pages_fetched": {
+        "n_tasks": 100,
+        "difference": 1.42,
+        "ci95": [
+          1.08,
+          1.8
+        ],
+        "p_value": 0.0
+      },
+      "pages_admitted": {
+        "n_tasks": 100,
+        "difference": 1.42,
+        "ci95": [
+          1.08,
+          1.8
+        ],
+        "p_value": 0.0
+      },
+      "wasted_pages": {
+        "n_tasks": 100,
+        "difference": 0.99,
+        "ci95": [
+          0.71,
+          1.2902499999999986
+        ],
+        "p_value": 0.0
+      },
+      "retrieval_tokens": {
+        "n_tasks": 100,
+        "difference": 370.55,
+        "ci95": [
+          275.33050000000003,
+          468.90324999999996
+        ],
+        "p_value": 0.0
+      },
+      "latency_seconds": {
+        "n_tasks": 100,
+        "difference": 0.19784105000115232,
+        "ci95": [
+          0.1709122645527823,
+          0.22692186189990024
+        ],
+        "p_value": 0.0
+      },
+      "estimated_cost": {
+        "n_tasks": 100,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      },
+      "audit_completeness": {
+        "n_tasks": 67,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0
+      }
+    }
+  },
+  "targets": {
+    "grounded_accuracy": {
+      "baseline": "confidence",
+      "paired_tasks": 95,
+      "ampwm": 0.29473684210526313,
+      "baseline_value": 0.29473684210526313,
+      "gain": 0.0,
+      "threshold": 0.0,
+      "met": true
+    }
+  },
+  "n_tasks": 100,
+  "meta": {
+    "tasks": 100,
+    "data": "runs\\benchmarks\\averitec100-open",
+    "config": "configs/averitec-v3.json",
+    "embedder": "hf-embed/1965a9f8126873bd",
+    "nli": "transformer/ad0fa4c28624616f/t1/p0.5",
+    "index_seconds": 87.35044320000452,
+    "seconds": 693.9578863999923
+  }
+}

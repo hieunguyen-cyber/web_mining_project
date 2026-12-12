@@ -1,0 +1,1 @@
+The Community Research Trust reports that traffic on boundary roads rose by roughly 9 percent after the Iverholt low-traffic neighbourhoods began. [E1] The Evaluation Collective reports a 14 percent increase in the same traffic, so the two figures differ in size but agree in direction. [E2] Emergency response times appear to have risen, but the sample was small. [E3]

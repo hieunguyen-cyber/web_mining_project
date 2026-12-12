@@ -1,0 +1,2 @@
+Car journeys into the centre fell by roughly 26.5% after the Ostwell fare cap. [E1][E2] Weekly travel spending fell by 38.5 percent. [E4] One item reports that travel by low-income households rose by roughly 23%, which contradicts the claim that it was reduced. [E3] The evidence does not establish any effect on tourist visits, bus ridership or fare revenue.
+Gap: no evidence on the geographic perspective.

@@ -1,0 +1,1 @@
+The Larkholm cool roofs cut heat-related hospital admissions by roughly 12%. [E1] The Evening Courier reports better comfort in low-income housing. [E2] Both items support the assessments, and no conflicting evidence was given.

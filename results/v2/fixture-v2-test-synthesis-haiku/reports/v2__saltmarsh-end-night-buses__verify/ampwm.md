@@ -1,0 +1,3 @@
+Late-night travel costs fell by 25.5 percent after the Saltmarsh End night buses, and two items agree. [E1][E2] Wheelchair access at night stops has improved markedly, so that statement is supported. [E4] Commute times for shift workers fell by 27.5 percent, so that statement is supported. [E6] On-time departures may have improved, but the evidence is preliminary, so that claim is qualified. [E3] Reported assaults at bus stops fell by 11.5 percent, which contradicts the claim that they rose, so that claim is refuted. [E5] No listed evidence addresses tourist visits.
+
+Gap: event-held, geographic, methodological, plans-questions and safety perspectives have no evidence in the list.
