@@ -3,7 +3,6 @@
 import argparse
 from pathlib import Path
 
-from .acquisition import capture
 from .benchmarks import averitec_snapshot, convert, wiki_snapshot
 from .common import read, uid, write, write_text
 from .data import Snapshot
@@ -11,7 +10,6 @@ from .engine import ABLATIONS, SYSTEMS, Budget, report, run
 from .evaluation import VARIANTS, adjudicate, blind_packet, evaluate, tune
 from .backends import load_embedder
 from .language import TransformerNLI
-from .live import live_provider
 from .retrieval import Index
 
 
@@ -57,8 +55,10 @@ def parser():
         s.add_argument("--nli-temperature", type=float, default=1.0)
         s.add_argument("--nli-threshold", type=float, default=0.5)
         s.add_argument(
-            "--embedder", help="Local BGE-style embedding checkpoint (default: LSA)"
+            "--embedder", help="Local embedding checkpoint (default: LSA)"
         )
+        s.add_argument("--blend-lsa", action="store_true", help="Mix local vectors with LSA")
+        s.add_argument("--evidence-prior", help="Optional AMP-WM snippet model JSON")
         s.add_argument("--device", help="cpu or cuda (default: cuda when available)")
         if name == "run":
             source = s.add_mutually_exclusive_group(required=True)
@@ -104,6 +104,8 @@ def parser():
 def execute(a):
     out = a.out
     if a.command == "capture":
+        from .acquisition import capture
+
         target = out / "snapshot.json"
         cache = Snapshot.load(target) if target.exists() else None
         snap, log = capture(read(a.manifest), cache, a.refresh)
@@ -135,10 +137,14 @@ def execute(a):
         write(out / "gold.json", gold)
     elif a.command in {"run", "evaluate", "tune"}:
         if getattr(a, "live", None):
+            if a.blend_lsa or a.evidence_prior:
+                raise ValueError("--blend-lsa and --evidence-prior require a snapshot")
+            from .live import live_provider
+
             index = live_provider(read(a.live))
         else:
-            embedder = load_embedder(a.embedder, a.device) if a.embedder else None
-            index = Index(Snapshot.load(a.snapshot), embedder)
+            embedder = load_embedder(a.embedder, a.device, blend_lsa=a.blend_lsa)
+            index = Index(Snapshot.load(a.snapshot), embedder, evidence_prior=a.evidence_prior)
         budget = Budget(**read(a.config)) if a.config else Budget()
         nli = (
             TransformerNLI(

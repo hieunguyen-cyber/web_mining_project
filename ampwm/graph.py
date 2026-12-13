@@ -16,9 +16,11 @@ from .language import (
     atomic_claims,
     adjust_stance,
     attributions,
+    effect_hypothesis,
     finding_clause,
     generalize,
     is_finding,
+    matches_outcome,
     namesakes,
     on_subject,
     premise_for,
@@ -39,6 +41,7 @@ class GraphSettings:
     claims_per_page: int = 3
     subject_gate: bool = False
     namesake_rule: bool = False
+    effect_matching: bool = False
 
     @classmethod
     def from_budget(cls, budget):
@@ -270,6 +273,8 @@ class Graph:
             wording = sentence
             if self.profile.effect_question:
                 wording = generalize(finding_clause(sentence))
+                if self.settings.effect_matching:
+                    wording = effect_hypothesis(wording)
             claim_id = match or self.claim(wording)
             if claim_id is None:
                 continue
@@ -340,6 +345,13 @@ class Graph:
             ]
             fit = temporal_fit(wording, s, page.published)
             label = adjust_stance(label, wording, s)
+            if (
+                self.settings.effect_matching
+                and self.nli.version.startswith("lexical-nli")
+                and label == "refutes"
+                and not matches_outcome(wording, s)
+            ):
+                label = "ambiguous"
             if (
                 self.settings.subject_gate
                 and label == "refutes"

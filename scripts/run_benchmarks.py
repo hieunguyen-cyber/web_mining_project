@@ -92,6 +92,8 @@ def main(argv=None):
     p.add_argument("--name", required=True)
     p.add_argument("--config", required=True)
     p.add_argument("--embedder")
+    p.add_argument("--blend-lsa", action="store_true")
+    p.add_argument("--evidence-prior")
     p.add_argument("--nli-model")
     p.add_argument("--nli-temperature", type=float, default=1.0)
     p.add_argument("--device")
@@ -114,8 +116,9 @@ def main(argv=None):
     rubric_path = a.data / "rubric.json"
     rubrics = read(rubric_path) if rubric_path.exists() else None
     started = time.perf_counter()
-    embedder = load_embedder(a.embedder, a.device) if a.embedder else None
-    index = Index(Snapshot.load(a.data / "snapshot.json"), embedder)
+    embedder = load_embedder(a.embedder, a.device, blend_lsa=a.blend_lsa)
+    index = Index(Snapshot.load(a.data / "snapshot.json"), embedder,
+                  evidence_prior=a.evidence_prior)
     nli = (
         TransformerNLI(a.nli_model, temperature=a.nli_temperature, device=a.device)
         if a.nli_model

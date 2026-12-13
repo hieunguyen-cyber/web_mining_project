@@ -335,6 +335,32 @@ def generalize(claim):
     return " ".join(text.split()).rstrip(" ,.")
 
 
+def effect_hypothesis(text):
+    """Form a testable proposition. Negation stays in the original evidence."""
+    verbs = {"increase": "increased", "decrease": "decreased", "reduce": "reduced",
+             "improve": "improved", "worsen": "worsened", "raise": "raised"}
+    match = re.fullmatch(
+        r"(.+?) did not (increase|decrease|reduce|improve|worsen|raise) (.+)", text, re.I
+    )
+    if match and not HEDGE.search(text):
+        subject, verb, outcome = match.groups()
+        return f"{subject} {verbs[verb.lower()]} {outcome}"
+    return text
+
+
+def matches_outcome(claim, sentence):
+    """Require the object of a direct effect claim in lexical contradictions."""
+    match = re.search(
+        r"\b(?:increased|decreased|reduced|improved|worsened|raised|lowered)\s+(.+)",
+        claim, re.I,
+    )
+    if not match:
+        return True
+    obj = re.split(r"\b(?:after|before|by|since|during|following)\b", match[1], flags=re.I)[0]
+    required = {_stem(w) for w in terms(obj) if w.isalpha()}
+    return required <= {_stem(w) for w in terms(sentence)}
+
+
 def dehedge(sentence):
     """The asserted content of a tentative sentence, for stance inference only.
 

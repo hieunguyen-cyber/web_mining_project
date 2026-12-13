@@ -1,6 +1,7 @@
 """Sentence/passage embedders. Neural backends load pinned local checkpoints only."""
 
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -61,7 +62,7 @@ class LSAEmbedder:
 
 
 class HFEmbedder:
-    """CLS-pooled, L2-normalized embeddings from a local BERT-style checkpoint (BGE)."""
+    """Local BGE or mean-pooled Sentence Transformers, with L2 normalization."""
 
     QUERY = "Represent this sentence for searching relevant passages: "
 
@@ -72,6 +73,15 @@ class HFEmbedder:
         root = Path(path)
         if not root.is_dir():
             raise ValueError("Provide a local embedding checkpoint directory")
+        pooling = root / "1_Pooling" / "config.json"
+        self.mean_pool = False
+        if pooling.is_file():
+            settings = json.loads(pooling.read_text(encoding="utf-8"))
+            modes = {k for k, v in settings.items() if k.startswith("pooling_mode_") and v}
+            if modes == {"pooling_mode_mean_tokens"}:
+                self.mean_pool = True
+            elif modes != {"pooling_mode_cls_token"}:
+                raise ValueError(f"Unsupported pooling configuration in {pooling}")
         self.torch = torch
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.tokenizer = AutoTokenizer.from_pretrained(root, local_files_only=True)
@@ -82,12 +92,14 @@ class HFEmbedder:
         self.model.eval()
         self.batch, self.max_length = batch, max_length
         self.version = f"hf-embed/{checkpoint_digest(root)[:16]}"
+        if self.mean_pool:
+            self.version += "/mean-no-prefix"
 
     def fit(self, texts):
         return self
 
     def encode(self, texts, *, query=False):
-        prefix = self.QUERY if query else ""
+        prefix = self.QUERY if query and not self.mean_pool else ""
         out = []
         for i in range(0, len(texts), self.batch):
             chunk = [prefix + t for t in texts[i : i + self.batch]]
@@ -99,7 +111,12 @@ class HFEmbedder:
                 return_tensors="pt",
             ).to(self.device)
             with self.torch.inference_mode():
-                hidden = self.model(**inputs).last_hidden_state[:, 0]
+                tokens = self.model(**inputs).last_hidden_state
+                if self.mean_pool:
+                    mask = inputs["attention_mask"].unsqueeze(-1).float()
+                    hidden = (tokens * mask).sum(1) / mask.sum(1).clamp_min(1)
+                else:
+                    hidden = tokens[:, 0]
             vectors = self.torch.nn.functional.normalize(hidden.float(), dim=-1)
             out.append(vectors.cpu().numpy())
         if not out:
@@ -127,5 +144,30 @@ class Encoder:
         return np.stack([self.cache[t, query] for t in texts])
 
 
-def load_embedder(path=None, device=None):
-    return HFEmbedder(path, device=device) if path else LSAEmbedder()
+class BlendedEmbedder:
+    """Equal-weight fusion of local semantic and corpus-specific LSA vectors."""
+
+    def __init__(self, neural):
+        self.neural = neural
+        self.lsa = LSAEmbedder()
+        self.version = f"blend50/{neural.version}+{self.lsa.version}"
+
+    def fit(self, texts):
+        self.neural.fit(texts)
+        self.lsa.fit(texts)
+        return self
+
+    def encode(self, texts, *, query=False):
+        semantic = self.neural.encode(texts, query=query)
+        if not texts:
+            width = self.lsa.encode([""]).shape[1]
+            return np.empty((0, semantic.shape[1] + width), dtype=np.float32)
+        lexical = self.lsa.encode(texts, query=query)
+        return normalize(np.concatenate((semantic, lexical), axis=1))
+
+
+def load_embedder(path=None, device=None, *, blend_lsa=False):
+    if blend_lsa and not path:
+        raise ValueError("--blend-lsa requires --embedder")
+    model = HFEmbedder(path, device=device) if path else LSAEmbedder()
+    return BlendedEmbedder(model) if blend_lsa else model

@@ -95,3 +95,113 @@ Task JSON nhận `question`, `type` (`research` hoặc `verification`), `claims`
 `fetch_benchmarks.py` chỉ đọc phần cần thiết của kho lưu trữ bằng HTTP range (FEVER: 6 shard Wikipedia, khoảng 100 MB thay vì 1,7 GB; AVeriTeC: 100 thành phần, 2,6 GB thay vì 11,5 GB, chỉ giữ 31 MB đã rút gọn). Dữ liệu tải về là dữ liệu: hãy đặt trong thư mục riêng và chạy Python với `-I`.
 
 [Quy trình chi tiết](docs/EXPERIMENTS.md) · [Kế hoạch cải tiến](docs/IMPROVEMENT_PLAN.md)
+
+### Thử nghiệm offline ưu tiên nguồn nghiên cứu
+
+Dùng LSA và LexicalNLI trên fixture v2 tổng hợp. Chọn cấu hình trên 24 tác vụ dev theo độ bao phủ. Trên 48 tác vụ test (24 chủ đề), các cấu hình đều giới hạn 4 lượt tìm, 6 trang và 4.000 token. Cột SERP là số kết quả xem trước mỗi lượt.
+
+| Cấu hình | SERP | Bao phủ | Grounded accuracy | Stance F1 mềm | Recall@k | Precision trích dẫn mềm | Trang đọc TB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Gốc](results/v2/offline-v3-test/evaluation.json) | 10 | 38,33% | 82,46% | 48,64% | 36,51% | 96,30% | 5,08 |
+| [Chỉ mở rộng tìm kiếm](results/v2/offline-wide-test/evaluation.json) | 25 | 48,75% | 78,99% | 53,55% | 42,60% | 91,66% | 5,50 |
+| [Điều chỉnh trọng số và ngưỡng dừng](results/v2/offline-no-study-test/evaluation.json) | 25 | 57,71% | 80,38% | 59,10% | 48,98% | 91,78% | 6,00 |
+| [Thêm ưu tiên nghiên cứu](results/v2/offline-study-test/evaluation.json) | 25 | 70,63% | 83,40% | 68,85% | 58,37% | 94,73% | 6,00 |
+
+Cấu hình cuối cộng 0,4 điểm cho tiêu đề gợi ý nghiên cứu và 0,4 điểm cho đoạn xem trước có dấu hiệu mô tả phương pháp. Điểm này chỉ dùng để chọn trang. Mặc định study_bonus bằng 0 để giữ hành vi cũ. Tỷ lệ nhận định thiếu căn cứ tăng nhẹ từ 13,86% lên 13,92%. Dữ liệu mô phỏng có tiêu đề theo mẫu nên cần đánh giá riêng trên nguồn thực trước khi áp dụng rộng rãi.
+
+Chạy lại trong PowerShell từ thư mục gốc với các thư viện Python đã cài. Thay test bằng dev ở cả tên và tham số split để kiểm tra tập phát triển.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+$env:PYTHONUTF8 = "1"
+foreach ($variant in "v3", "wide", "no-study", "study") {
+    python scripts/run_benchmarks.py --data data/fixture_v2 --name "offline-$variant-test" --config "configs/fixture-$variant.json" --split test --variants ampwm
+}
+```
+
+### So sánh embedding trên cùng cấu hình fixture-study
+
+Giữ BM25, LexicalNLI và chính sách chọn trang. Trên 24 tác vụ dev, độ bao phủ đạt 72,1% với LSA, 66,2% với all-MiniLM-L6-v2 và 75,0% với all-mpnet-base-v2. Chọn MPNet để so với LSA trên test. Hai checkpoint Sentence Transformers dùng trung bình vector token có mặt nạ bỏ padding, không thêm tiền tố truy vấn BGE.
+
+| Test | Độ bao phủ | Recall@k | Stance F1 mềm | Grounded accuracy | Nhận định thiếu căn cứ |
+|---|---:|---:|---:|---:|---:|
+| [LSA](results/v2/offline-study-test/evaluation.json) | 70,63% | 58,37% | 68,85% | 83,40% | 13,92% |
+| [MPNet](results/v2/mpnet-study-test/evaluation.json) | 76,46% | 59,95% | 69,02% | 82,95% | 14,79% |
+
+[Bootstrap theo 24 chủ đề](results/v2/mpnet-study-test/paired.txt) lấy mẫu lại 10.000 lần với seed 42. Độ bao phủ chỉ áp dụng cho 24 câu nghiên cứu. Chênh lệch MPNet trừ LSA có khoảng 95% từ −1,04 đến +13,13 điểm phần trăm cho độ bao phủ và từ +0,23 đến +3,19 cho Recall@k. Đây là phân tích thăm dò trên tập test đã dùng ở vòng trước.
+
+[Kiểm tra truy xuất tài liệu](results/v2/docs-retrieval.json) dùng 12 câu tự soạn trên 531 đoạn từ 4 trang Kubernetes và Python. Một đoạn được tính đúng khi chứa cụm đáp án đã chọn. LSA, MiniLM và MPNet lần lượt đạt 5/12, 2/12 và 2/12 ở top 1, cùng 7/12, 7/12 và 9/12 ở top 5. Phép đo này không chấm kết luận hay trích dẫn của toàn hệ thống.
+
+Chạy trong PowerShell với hai checkpoint đã tải ở cache Hugging Face và các biến môi trường ở phần trên. Lệnh bootstrap cần kết quả offline-study-test từ phần trước.
+
+```powershell
+$mini = (Get-Item ~/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/c9745ed1d9f207416be6d2e6f8de32d1f16199bf).FullName
+$mpnet = (Get-Item ~/.cache/huggingface/hub/models--sentence-transformers--all-mpnet-base-v2/snapshots/e8c3b32edf5434bc2275fc9bab85f82640a19130).FullName
+python scripts/run_benchmarks.py --data data/fixture_v2 --config configs/fixture-study.json --variants ampwm --embedder $mini --split dev --name mini-study-dev
+foreach ($split in "dev", "test") {
+    python scripts/run_benchmarks.py --data data/fixture_v2 --config configs/fixture-study.json --variants ampwm --embedder $mpnet --split $split --name "mpnet-study-$split"
+}
+python scripts/fixture_paired.py offline-study-test mpnet-study-test
+python scripts/docs_retrieval.py --mini $mini --mpnet $mpnet
+```
+
+### Kết hợp MPNet và LSA
+
+Tùy chọn `--blend-lsa` ghép hai vector đã chuẩn hóa rồi chuẩn hóa lại. Khi cả hai thành phần đều khác 0, độ tương đồng cosine bằng trung bình của hai độ tương đồng. BM25 vẫn tham gia xếp hạng như trước. Tùy chọn này áp dụng cho snapshot và cần checkpoint cục bộ truyền qua `--embedder`.
+
+Trên 24 tác vụ dev, độ bao phủ đạt 78,75% so với 75,00% của MPNet. Trên [12 câu hỏi tài liệu](results/v2/docs-blend.json), kết hợp hai model đưa đoạn chứa đáp án lên vị trí đầu ở 5 câu và vào top 5 ở 8 câu. MPNet đạt lần lượt 2 và 9 câu. MRR tăng từ 0,377 lên 0,527. Đây là bộ câu hỏi nhỏ đã dùng để phân tích lỗi.
+
+Dùng lại biến PowerShell `$mpnet` từ phần trước. Lệnh cuối cần kết quả của cả hai lượt test trên cùng máy.
+
+```powershell
+foreach ($split in "dev", "test") {
+    python scripts/run_benchmarks.py --data data/fixture_v2 --config configs/fixture-study.json --variants ampwm --embedder $mpnet --blend-lsa --split $split --name "blend-study-$split"
+}
+python scripts/docs_retrieval.py --mpnet $mpnet --blend-only
+python scripts/fixture_paired.py mpnet-study-test blend-study-test
+```
+
+Trên [48 tác vụ test](results/v2/blend-study-test/evaluation.json), bản kết hợp đạt độ bao phủ 75,63% trên 24 câu nghiên cứu, grounded accuracy 81,53% và stance F1 mềm 68,39%. Cả ba đều thấp hơn MPNet. [Khoảng bootstrap 95%](results/v2/blend-study-test/paired.txt) cho từng chênh lệch đều chứa 0. Khuyến nghị giữ MPNet với fixture-study cho mục tiêu bao phủ.
+
+### Học cách ưu tiên trang có bằng chứng trên Fixture v2
+
+Tùy chọn `--evidence-prior configs/fixture-prior.json` cộng xác suất dự đoán trang có bằng chứng vào điểm chọn trang của AMP-WM. Hồi quy logistic dùng sự hiện diện của từ trong tiêu đề và đoạn xem trước. URL chỉ phục vụ ghép nhãn khi huấn luyện. LSA tạo đoạn xem trước cho 301 trang của 12 chủ đề dev, trong đó 112 trang có bằng chứng. Điểm average precision khi lần lượt giữ lại một chủ đề là 0,9921. Tiêu đề tổng hợp lặp lại theo mẫu nên kết quả này chưa cho biết hiệu quả trên web thực.
+
+Cùng giới hạn 6 trang và 25 kết quả mỗi lượt, đo trên 48 tác vụ test đã dùng ở các vòng trước. Độ bao phủ chỉ tính trên 24 câu nghiên cứu.
+
+| Cấu hình | Bao phủ | Recall@k | Precision trích dẫn mềm | Grounded accuracy | Nhận định thiếu căn cứ |
+|---|---:|---:|---:|---:|---:|
+| LSA | 70,63% | 58,37% | 94,73% | 83,40% | 13,92% |
+| [LSA có ưu tiên](results/v2/offline-prior-test/evaluation.json) | 69,58% | 60,85% | 95,67% | 81,46% | 16,91% |
+| MPNet | 76,46% | 59,95% | 94,70% | 82,95% | 14,79% |
+| [MPNet có ưu tiên](results/v2/mpnet-prior-test/evaluation.json) | 78,54% | 60,57% | 96,64% | 82,15% | 16,60% |
+
+[Bootstrap theo chủ đề cho MPNet](results/v2/mpnet-prior-test/paired.txt) cho khoảng 95% của chênh lệch độ bao phủ từ −3,12 đến +7,71 điểm phần trăm. Đây là kết quả thăm dò. Nên giữ MPNet gốc nếu cần hạn chế nhận định thiếu căn cứ. Lệnh dưới dùng lại biến PowerShell `$mpnet` ở trên và các lượt chạy đối chứng đã lưu.
+
+```powershell
+python scripts/train_evidence_prior.py
+python scripts/run_benchmarks.py --data data/fixture_v2 --config configs/fixture-study.json --variants ampwm --evidence-prior configs/fixture-prior.json --split test --name offline-prior-test
+python scripts/run_benchmarks.py --data data/fixture_v2 --config configs/fixture-study.json --variants ampwm --evidence-prior configs/fixture-prior.json --split test --name mpnet-prior-test --embedder $mpnet
+python scripts/fixture_paired.py offline-study-test offline-prior-test
+python scripts/fixture_paired.py mpnet-study-test mpnet-prior-test
+```
+
+### Ưu tiên tài liệu kiểm chứng và đối chiếu đúng đối tượng
+
+Cấu hình `configs/fixture-review.json` giữ ngân sách của fixture-study và bật hai thay đổi.
+
+- `review_bonus` cộng 1,2 điểm cho tiêu đề chứa dấu hiệu kiểm chứng như audit, review hoặc replication. Trên dev, áp dụng cả cho đoạn xem trước gây nhiễu vì các thông báo dự kiến rà soát cũng được chọn.
+- `effect_matching` chuẩn hóa một số câu phủ định trực tiếp thành giả thuyết để kiểm tra ở câu hỏi mở. Ví dụ, với câu “The library did not increase attendance”, hệ thống kiểm tra “The library increased attendance” và giữ nguyên câu trích làm bằng chứng phản bác. Khi LexicalNLI dự đoán phản bác cho một nhận định về thay đổi, hệ thống còn kiểm tra từ chỉ đối tượng để tránh nhầm hai kết quả khác nhau. Quy tắc so khớp từ có thể bỏ sót cách diễn đạt đồng nghĩa.
+
+Trên 24 tác vụ dev, so với MPNet dùng fixture-study, độ bao phủ giữ ở mức 75%, Stance F1 mềm tăng 2,53 điểm phần trăm và tỷ lệ nhận định thiếu căn cứ giảm 4,31 điểm. [Bảng kết quả test theo loại câu hỏi](results/v2/review-comparison.md) dùng tập test đã xem ở các vòng trước. Đây là phân tích thăm dò trên dữ liệu tổng hợp.
+
+Chạy lại với biến PowerShell `$mpnet` và hai đối chứng mpnet-study-test, mpnet-prior-test từ các phần trước.
+
+```powershell
+python scripts/run_benchmarks.py --data data/fixture_v2 --config configs/fixture-review.json --variants ampwm --embedder $mpnet --split test --name mpnet-review-test
+python scripts/run_benchmarks.py --data data/fixture_v2 --config configs/fixture-review.json --variants ampwm --embedder $mpnet --split test --name mpnet-review-prior-test --evidence-prior configs/fixture-prior.json
+python scripts/review_comparison.py
+python scripts/fixture_paired.py mpnet-study-test mpnet-review-test
+python scripts/fixture_paired.py mpnet-prior-test mpnet-review-prior-test
+```

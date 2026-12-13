@@ -42,7 +42,8 @@ class Index:
     """
 
     def __init__(
-        self, snapshot, embedder=None, *, window=3, stride=2, dense_weight=0.5
+        self, snapshot, embedder=None, *, window=3, stride=2, dense_weight=0.5,
+        evidence_prior=None,
     ):
         self.snapshot = snapshot
         self.pages = sorted(snapshot.pages.values(), key=lambda p: p.id)
@@ -50,6 +51,12 @@ class Index:
         self.dense_weight = dense_weight
         self.k1, self.b = 1.2, 0.75
         self.version = f"bm25+{self.embedder.version}/w{window}s{stride}"
+        self.evidence_prior = None
+        if evidence_prior:
+            from .evidence_prior import EvidencePrior
+
+            self.evidence_prior = EvidencePrior(evidence_prior)
+            self.version += "+" + self.evidence_prior.version
         self.passages = []
         self.pointer = []
         prose = []

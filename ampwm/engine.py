@@ -17,7 +17,7 @@ import numpy as np
 from .backends import Encoder, LSAEmbedder
 from .common import bounded_number
 from .graph import Cache, Graph, GraphSettings
-from .language import ContrastiveNLI, LexicalNLI, entities, is_finding, profile
+from .language import ContrastiveNLI, LexicalNLI, entities, is_finding, looks_primary, profile
 from .planner import Planner
 from .retrieval import as_hit, best_ranges
 from .similarity import figures
@@ -63,6 +63,9 @@ class Budget:
     duplicate_penalty: float = 0.3
     copy_penalty: float = 0.3
     finding_bonus: float = 0.2
+    study_bonus: float = 0.0
+    review_bonus: float = 0.0
+    effect_matching: bool = False
     # Shared graph and planner thresholds.
     top_m: int = 8
     min_relevance: float = 0.0
@@ -271,7 +274,29 @@ def _progress(old, new, action, target):
     return bool(after - before) or bool(new.covered - old.covered)
 
 
-def select(hits, system, disabled, graph, b, action, k, encode):
+STUDY_TITLE = re.compile(
+    r"\b(?:study|analysis|evaluation|findings|report|survey|trial|review|"
+    r"independent|impact|effects?|outcomes?|changed)\b", re.I
+)
+STUDY_METHOD = re.compile(
+    r"\b(?:surveyed|measured|interviewed|tracked|collected|fieldwork|"
+    r"compared|analy[sz]ed|participants|respondents)\b", re.I
+)
+
+
+REVIEW_CUE = re.compile(
+    r"\b(?:audits?|auditors?|review|replication|reanalysis|fact[ -]check|"
+    r"counterevidence|no (?:significant )?(?:effect|change|difference))\b", re.I
+)
+
+
+def study_signal(hit):
+    """Prefer research leads using only the result title and visible snippet."""
+    method = looks_primary(hit.snippet) or bool(STUDY_METHOD.search(hit.snippet))
+    return float(bool(STUDY_TITLE.search(hit.page.title))) + float(method)
+
+
+def select(hits, system, disabled, graph, b, action, k, encode, prior=None):
     """Choose which unread hits to read. Baselines read the top-ranked hits."""
     if k <= 0 or not hits:
         return []
@@ -303,6 +328,9 @@ def select(hits, system, disabled, graph, b, action, k, encode):
         - b.duplicate_penalty * max(0.0, float(duplicate[i]))
         - b.copy_penalty * copies[i]
         + b.finding_bonus * findings[i]
+        + (b.study_bonus * study_signal(h) if b.study_bonus else 0.0)
+        + (b.review_bonus if b.review_bonus and REVIEW_CUE.search(h.page.title) else 0.0)
+        + (prior(h) if prior is not None else 0.0)
         for i, h in enumerate(hits)
     ]
     order = sorted(range(len(hits)), key=lambda i: (-utility[i], i))
@@ -464,7 +492,10 @@ def run(
         k = min(b.batch, remaining)
         if b.page_price:
             k = min(k, int((b.cost_limit - spent + 1e-12) / b.page_price))
-        chosen = select(hits, system, disabled, graph, b, action["action"], k, encode)
+        chosen = select(
+            hits, system, disabled, graph, b, action["action"], k, encode,
+            prior=getattr(index, "evidence_prior", None),
+        )
         added, read_tokens = [], 0
         for hit in chosen:
             page = hit.page

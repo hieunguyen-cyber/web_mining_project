@@ -1,0 +1,6 @@
+aspect_coverage n=24/24 -0.0292 [-0.0625, +0.0000]
+grounded_accuracy n=48/48 +0.0101 [-0.0132, +0.0319]
+stance_f1_soft n=48/48 +0.0033 [-0.0162, +0.0232]
+recall_at_k n=48/48 -0.0002 [-0.0069, +0.0062]
+citation_precision_soft n=48/48 -0.0171 [-0.0364, -0.0003]
+unsupported_claim_rate n=48/48 -0.0382 [-0.0670, -0.0080]
