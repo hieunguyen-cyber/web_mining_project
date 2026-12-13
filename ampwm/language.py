@@ -668,3 +668,67 @@ class TransformerNLI:
 
     def infer(self, claim, passage):
         return self.infer_many([(claim, passage)])[0]
+
+
+AUXILIARY = re.compile(
+    r"\b(should|must|can|could|will|would|shall|may|might|is|are|was|were|has|have|"
+    r"does|do|did)\b",
+    re.I,
+)
+
+
+def negate(claim):
+    """The claim's negation: "not" after its first auxiliary, otherwise a prefix."""
+    text = " ".join(claim.split())
+    m = AUXILIARY.search(text)
+    if m:
+        return text[: m.end()] + " not" + text[m.end() :]
+    return "It is not the case that " + text[:1].lower() + text[1:]
+
+
+class ContrastiveNLI:
+    """Stance from a claim and its negation, for argumentative text.
+
+    An argument for a normative claim ("X should be banned") seldom entails the claim
+    but often contradicts its negation, and an argument against it the reverse. With
+    p = P(claim | sentence) and q = P(negation | sentence) over [entail, neutral,
+    contradict], support combines p_entail and q_contradict, refutation p_contradict
+    and q_entail, by their mean or their maximum. Needs a model with probabilities.
+    """
+
+    def __init__(self, base, combine="mean"):
+        if not hasattr(base, "probabilities"):
+            raise ValueError("Contrastive stance needs an NLI model with probabilities")
+        if combine not in {"mean", "max"}:
+            raise ValueError("combine must be mean or max")
+        self.base, self.combine = base, combine
+        self.threshold = getattr(base, "threshold", 0.5)
+        self.min_overlap = getattr(base, "min_overlap", 0.0)
+        self.wants_context = getattr(base, "wants_context", False)
+        self.version = f"{base.version}/contrastive-{combine}"
+
+    def scores(self, pos, neg):
+        if self.combine == "mean":
+            return (pos[0] + neg[2]) / 2, (pos[2] + neg[0]) / 2
+        return max(pos[0], neg[2]), max(pos[2], neg[0])
+
+    def infer_many(self, pairs):
+        both = [q for c, s in pairs for q in ((c, s), (negate(c), s))]
+        probs = self.base.probabilities(both)
+        results = []
+        for n, (claim, passage) in enumerate(pairs):
+            support, refute = self.scores(probs[2 * n], probs[2 * n + 1])
+            if support >= self.threshold and support > refute:
+                label, confidence = "supports", support
+            elif refute >= self.threshold and refute > support:
+                label, confidence = "refutes", refute
+            else:
+                label, confidence = "ambiguous", max(1 - support - refute, 0.0)
+            relevance = overlap(claim, passage)
+            if label != "ambiguous" and relevance < self.min_overlap:
+                label = "ambiguous"
+            results.append((label, confidence, relevance))
+        return results
+
+    def infer(self, claim, passage):
+        return self.infer_many([(claim, passage)])[0]

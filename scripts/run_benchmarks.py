@@ -28,6 +28,7 @@ from ampwm.retrieval import Index  # noqa: E402
 
 HEADLINE = [
     "aspect_coverage",
+    "perspective_recall_at_k",
     "grounded_accuracy",
     "status_accuracy",
     "verdict_accuracy",

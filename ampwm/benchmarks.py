@@ -1,6 +1,8 @@
 """Import published split files without exposing gold answers to retrieval."""
 
 import json
+import re
+from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
@@ -160,3 +162,131 @@ def averitec_snapshot(files, captured):
                     license="AVeriTeC research knowledge store; original page rights apply",
                 )
     return Snapshot(pages.values())
+
+
+PERSPECTRUM_STANCE = {"SUPPORT": "supports", "UNDERMINE": "refutes"}
+PERSPECTRUM_LICENSE = "CC BY-SA 4.0; Perspectrum (Chen et al., 2019), CogComp"
+
+
+def perspectrum_question(claim):
+    return (
+        "What are the arguments for and against the claim: "
+        + claim.strip().rstrip(".")
+        + "?"
+    )
+
+
+def perspectrum_url(source, eid):
+    # A reserved .invalid host: pages are dataset paragraphs, not live site copies.
+    return f"https://{source or 'unknown'}.perspectrum.invalid/evidence/{eid}"
+
+
+def perspectrum_benchmark(
+    claims, perspectives, evidence, split_of, split, captured, min_clusters=2
+):
+    """Perspective discovery on debate claims (Perspectrum, Chen et al., 2019).
+
+    Every claim of ``split`` with at least ``min_clusters`` perspective clusters that
+    have evidence becomes a research task whose given claim is the debate claim.
+    Pages are the evidence paragraphs of those claims, pooled into one corpus, so the
+    other claims' paragraphs act as distractors. Gold perspectives are the annotated
+    clusters (coverage counts a cluster once a citation lands in one of its
+    paragraphs); edges carry the cluster stance toward the claim, except paragraphs
+    that clusters of both stances share. The rubric (one perspective sentence per
+    cluster) is read only by oracle variants.
+    """
+    perspective_text = {p["pId"]: p["text"].strip() for p in perspectives}
+    paragraphs = {e["eId"]: e for e in evidence}
+    tasks, gold, rubric, used = [], {}, {}, {}
+    for claim in sorted(claims, key=lambda c: c["cId"]):
+        if split_of.get(str(claim["cId"])) != split:
+            continue
+        clusters = [
+            c
+            for c in claim["perspectives"]
+            if c["stance_label_3"] in PERSPECTRUM_STANCE
+            and any(
+                e in paragraphs and paragraphs[e]["text"].strip() for e in c["evidence"]
+            )
+        ]
+        if len(clusters) < min_clusters:
+            continue
+        text = " ".join(claim["text"].split())
+        identifier = f"perspectrum/{split}/{claim['cId']}"
+        lenses, rows, stance_of = {}, {}, {}
+        counts = Counter()
+        for cluster in clusters:
+            word = "pro" if cluster["stance_label_3"] == "SUPPORT" else "con"
+            counts[word] += 1
+            lens = f"{word}-{counts[word]}"
+            sentence = next(
+                (perspective_text[p] for p in cluster["pids"] if p in perspective_text),
+                lens,
+            )
+            lenses[lens] = sentence
+            rows[lens] = []
+            for eid in cluster["evidence"]:
+                para = paragraphs.get(eid)
+                body = para["text"].strip() if para else ""
+                if not body:
+                    continue
+                url = perspectrum_url(para.get("source"), eid)
+                used[eid] = (url, body)
+                rows[lens].append({"url": url, "start": 0, "end": len(body)})
+                stance_of.setdefault(eid, set()).add(
+                    PERSPECTRUM_STANCE[cluster["stance_label_3"]]
+                )
+        edges = [
+            {
+                "url": used[eid][0],
+                "start": 0,
+                "end": len(used[eid][1]),
+                "claim": text,
+                "stance": next(iter(stances)),
+            }
+            for eid, stances in sorted(stance_of.items())
+            if len(stances) == 1
+        ]
+        found = {e["stance"] for e in edges}
+        status = (
+            "disputed"
+            if found == {"supports", "refutes"}
+            else "supported"
+            if found == {"supports"}
+            else "refuted"
+            if found == {"refutes"}
+            else "insufficient"
+        )
+        tasks.append(
+            {
+                "id": identifier,
+                "split": split,
+                "track": "perspectrum",
+                "type": "research",
+                "question": perspectrum_question(text),
+                "claims": [text],
+            }
+        )
+        gold[identifier] = {
+            "claims": {text: status},
+            "edges": edges,
+            "evidence": [
+                {"url": used[eid][0], "start": 0, "end": len(used[eid][1])}
+                for eid in sorted(stance_of)
+            ],
+            "perspectives": rows,
+        }
+        rubric[identifier] = lenses
+    pages = []
+    for eid, (url, body) in sorted(used.items()):
+        first = re.split(r"(?<=[.!?])\s", body, maxsplit=1)[0]
+        pages.append(
+            Page(
+                url,
+                " ".join(first.split()[:16]),
+                body,
+                captured,
+                license=PERSPECTRUM_LICENSE,
+            )
+        )
+    return tasks, gold, rubric, Snapshot(pages)

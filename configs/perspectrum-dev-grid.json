@@ -1,0 +1,47 @@
+{
+ "base": "configs/fixture-v2-tuned.json",
+ "split": "dev",
+ "candidates": {
+  "base": {
+   "note": "configs/fixture-v2-tuned.json unchanged"
+  },
+  "noentity": {
+   "require_entity": false
+  },
+  "budget12": {
+   "calls": 6,
+   "pages": 12,
+   "tokens": 6000
+  },
+  "noentity-budget12": {
+   "require_entity": false,
+   "calls": 6,
+   "pages": 12,
+   "tokens": 6000
+  },
+  "mean": {
+   "require_entity": false,
+   "stance_mode": "contrastive-mean"
+  },
+  "max": {
+   "require_entity": false,
+   "stance_mode": "contrastive-max"
+  },
+  "mean-budget12": {
+   "require_entity": false,
+   "stance_mode": "contrastive-mean",
+   "calls": 6,
+   "pages": 12,
+   "tokens": 6000
+  },
+  "max-budget12": {
+   "require_entity": false,
+   "stance_mode": "contrastive-max",
+   "calls": 6,
+   "pages": 12,
+   "tokens": 6000
+  }
+ },
+ "criterion": "mean over the six policies of (aspect_coverage + grounded_accuracy) / 2",
+ "selected": "max-budget12, then AMP-WM coverage_weight 2.0 by evaluation.tune (results/v2/perspectrum-tuning.json)"
+}

@@ -17,13 +17,14 @@ import numpy as np
 from .backends import Encoder, LSAEmbedder
 from .common import bounded_number
 from .graph import Cache, Graph, GraphSettings
-from .language import LexicalNLI, entities, is_finding, profile
+from .language import ContrastiveNLI, LexicalNLI, entities, is_finding, profile
 from .planner import Planner
 from .retrieval import as_hit, best_ranges
 from .similarity import figures
 
 SYSTEMS = ("ampwm", "hybrid", "multiquery", "storm", "graphrag", "confidence")
 ABLATIONS = {"planner", "feedback", "dependencies", "contradiction", "stopping"}
+STANCE_MODES = {"plain", "contrastive-mean", "contrastive-max"}
 MULTIQUERY = [
     ("evidence", "evidence findings"),
     ("comparison", "comparative outcomes"),
@@ -73,12 +74,18 @@ class Budget:
     # v0.3 stance rules (off by default so v0.2 runs replay unchanged).
     subject_gate: bool = False
     namesake_rule: bool = False
+    # Stance from the claim alone ("plain") or contrasted with its negation (Perspectrum).
+    stance_mode: str = "plain"
     lens_activate: float = 0.08
     lens_assign: float = 0.08
     lens_discover: float = 0.75
 
     def __post_init__(self):
         for f in fields(self):
+            if f.type is str:
+                if getattr(self, f.name) not in STANCE_MODES:
+                    raise ValueError(f"{f.name} must be one of {sorted(STANCE_MODES)}")
+                continue
             if f.type is bool:
                 if not isinstance(getattr(self, f.name), bool):
                     raise ValueError(f"{f.name} must be true or false")
@@ -330,6 +337,8 @@ def run(
     if system not in SYSTEMS or set(disabled) - ABLATIONS:
         raise ValueError("Unknown policy or ablation")
     b, nli = budget or Budget(), nli or LexicalNLI()
+    if b.stance_mode != "plain":
+        nli = ContrastiveNLI(nli, b.stance_mode.split("-", 1)[1])
     use_planner = "planner" not in disabled and system in {"ampwm", "storm"}
     prof = profile(task, use_planner, oracle)
     live = hasattr(index, "collector")

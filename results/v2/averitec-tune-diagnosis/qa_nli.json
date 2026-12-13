@@ -1,0 +1,62 @@
+{
+  "nli": "transformer/ad0fa4c28624616f/t1/p0.5",
+  "claims": 100,
+  "concatenated_answers": {
+    "accuracy": 0.4,
+    "confusion": {
+      "supported": [
+        10,
+        2,
+        0,
+        13
+      ],
+      "refuted": [
+        2,
+        15,
+        0,
+        8
+      ],
+      "disputed": [
+        8,
+        11,
+        0,
+        6
+      ],
+      "insufficient": [
+        5,
+        5,
+        0,
+        15
+      ]
+    }
+  },
+  "per_answer_max": {
+    "accuracy": 0.35,
+    "confusion": {
+      "supported": [
+        6,
+        4,
+        2,
+        13
+      ],
+      "refuted": [
+        0,
+        16,
+        1,
+        8
+      ],
+      "disputed": [
+        6,
+        12,
+        4,
+        3
+      ],
+      "insufficient": [
+        5,
+        11,
+        0,
+        9
+      ]
+    }
+  }
+}

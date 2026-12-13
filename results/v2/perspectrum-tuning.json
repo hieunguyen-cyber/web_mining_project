@@ -1,0 +1,70 @@
+{
+ "trials": [
+  {
+   "parameters": {
+    "min_gain": 0.12,
+    "coverage_weight": 1.0
+   },
+   "objective": 0.2743405015463839
+  },
+  {
+   "parameters": {
+    "min_gain": 0.12,
+    "coverage_weight": 2.0
+   },
+   "objective": 0.2770548315633455
+  },
+  {
+   "parameters": {
+    "min_gain": 0.06,
+    "coverage_weight": 1.0
+   },
+   "objective": 0.27216935398049946
+  },
+  {
+   "parameters": {
+    "min_gain": 0.06,
+    "coverage_weight": 2.0
+   },
+   "objective": 0.2770548315633455
+  },
+  {
+   "parameters": {
+    "min_gain": 0.03,
+    "coverage_weight": 1.0
+   },
+   "objective": 0.2707073656764059
+  },
+  {
+   "parameters": {
+    "min_gain": 0.03,
+    "coverage_weight": 2.0
+   },
+   "objective": 0.2770548315633455
+  },
+  {
+   "parameters": {
+    "min_gain": 0.0,
+    "coverage_weight": 1.0
+   },
+   "objective": 0.2707073656764059
+  },
+  {
+   "parameters": {
+    "min_gain": 0.0,
+    "coverage_weight": 2.0
+   },
+   "objective": 0.2770548315633455
+  }
+ ],
+ "selected": {
+  "min_gain": 0.12,
+  "coverage_weight": 2.0
+ },
+ "ties": 4,
+ "embedder": "hf-embed/1965a9f8126873bd",
+ "nli": "transformer/ad0fa4c28624616f/t1/p0.5",
+ "tasks": 114,
+ "split": "dev",
+ "data": "perspectrum-dev"
+}

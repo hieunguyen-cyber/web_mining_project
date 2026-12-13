@@ -244,6 +244,13 @@ def score(result, gold, k=10):
             criteria = {identity(r) for r in rubric}
             perspective_strict[lens] = ratio(len(criteria & predicted), len(criteria))
     valid = [v for v in perspective_recalls.values() if v is not None]
+    # Retrieval-level breadth: a perspective counts once one of its rubric pages is
+    # among the first k pages read, whatever stance (if any) the graph gave it.
+    perspective_read = [
+        any(ranks.get(url_key(r["url"]), float("inf")) < k for r in rubric)
+        for rubric in gold.get("perspectives", {}).values()
+        if rubric
+    ]
     valid_strict = [v for v in perspective_strict.values() if v is not None]
 
     def stance_only(keys):
@@ -386,6 +393,9 @@ def score(result, gold, k=10):
             if useful is not None
             else None,
             "aspect_coverage": ratio(sum(r > 0 for r in valid), len(valid)),
+            "perspective_recall_at_k": ratio(
+                sum(perspective_read), len(perspective_read)
+            ),
             "aspect_coverage_strict": ratio(
                 sum(r > 0 for r in valid_strict), len(valid_strict)
             ),

@@ -136,3 +136,38 @@ Recorded in the order they were made. None was motivated by a test-split result.
     dev pairs with `scripts/nli_eval.py`; the choice of model plus the v0.3 rules was
     made on the FEVER tuning slice. Runs without the rules are reported as an
     ablation only.
+12. **AVeriTeC tuning slice and diagnosis (exploratory).** 100 claims (25 per label,
+    seed 29) from the published train split, built with the same recipe as the dev
+    slice (`fetch_benchmarks.py averitec --split train`; only `train_0_999.zip` is
+    read). All diagnosis runs on this slice only (`scripts/averitec_diagnosis.py`).
+    On it, the v0.3 rules lowered verdict accuracy for five of six policies, so the
+    AVeriTeC configuration is `configs/averitec.json` (no rules) with the v0.4 model.
+    The dev runs of that configuration already existed as the v0.4 ablation and had
+    been seen before this choice; they are reported as such. Retrieval changes were
+    not run on dev, because even oracle evidence did not raise verdict accuracy on
+    the tuning slice.
+13. **Perspectrum benchmark (exploratory, added after every result above).** Debate
+    claims from Perspectrum (Chen et al., 2019; CC BY-SA 4.0), pinned at commit
+    `b42c27b8`, with the published dev/test split (`fetch_benchmarks.py perspectrum`;
+    claims with at least two supporting or undermining perspective clusters that have
+    evidence). Each claim is a research task; each perspective cluster is a gold lens
+    whose rubric rows are its evidence paragraphs; the corpus is the evidence
+    paragraphs of the split. Policies never see the clusters (the oracle variants
+    read only the first perspective sentence of each). Every choice below was made on
+    the 114 dev claims; the 184 test claims were run once, with the locked
+    configuration `configs/perspectrum.json`:
+    - `require_entity` off: debate claims rarely name an entity, and the gate removed
+      on-topic arguments for every policy;
+    - 6 search calls and 12 pages (tokens 6000): a claim has 7 clusters on average;
+    - stance `contrastive-max` (`ampwm/language.py`, `ContrastiveNLI`): an argument
+      supports the claim when the sentence entails it or contradicts its negation,
+      and refutes it in the reverse case. Plain NLI recognised 15% of supporting
+      paragraphs on dev; this rule was compared with plain NLI and a mean variant by
+      the mean of aspect coverage and grounded accuracy over all six policies;
+    - AMP-WM `coverage_weight` 2.0, chosen with `evaluation.tune` and the
+      preregistered objective over `min_gain` x `coverage_weight` (8 settings,
+      `results/v2/perspectrum-tuning.json`; the four `min_gain` values tied).
+    A retrieval-level metric is added, `perspective_recall_at_k`: the share of gold
+    lenses with an evidence page among the first k pages read, whatever stance the
+    graph gave it (the proposal's per-perspective recall). It does not change any
+    other metric.

@@ -17,6 +17,7 @@ Hai vòng cải thiện thăm dò sửa bộ stance dùng chung cho mọi chính
 
 - **v0.3** ([mục riêng](#vòng-cải-thiện-v03-thăm-dò)) thêm hai luật stance. FEVER score của AMP-WM tăng từ 0,413 lên 0,523; AVeriTeC giảm nhẹ; fixture không đổi.
 - **v0.4** ([mục riêng](#vòng-cải-thiện-v04-thăm-dò)) thay mô hình NLI bằng checkpoint huấn luyện thêm trên FEVER-NLI và giữ hai luật v0.3. FEVER score của AMP-WM tăng lên 0,670, verdict đúng lên 0,740. AVeriTeC vẫn gần mức ngẫu nhiên. Trên cả hai benchmark, AMP-WM không khác có ý nghĩa so với baseline nào.
+- **Chẩn đoán AVeriTeC** ([mục riêng](#chẩn-đoán-averitec-trên-tập-tune-thăm-dò)), làm trên một tập tune từ split train. Ngay cả với bằng chứng gold hoàn hảo, NLI chỉ đạt 0,30–0,40 verdict đúng, nên nút thắt là bước kết luận chứ không phải truy xuất. Luật v0.3 bị tắt cho AVeriTeC.
 
 AMP-WM có độ chính xác có căn cứ (grounded accuracy) cao nhất trong sáu chính sách (0,828), nhưng chênh lệch so với STORM (0,827) gần bằng 0. Ưu thế rõ nhất nằm ở task kiểm chứng (0,767 so với 0,743 của multiquery và 0,717 của STORM). Ở task nghiên cứu mở, multiquery phủ nhiều góc nhìn hơn và STORM có kết luận có căn cứ hơn.
 
@@ -179,7 +180,7 @@ Nguồn: [gold](../results/v2/averitec100-gold/comparison.md) · [open](../resul
 
 - **Mọi chính sách gần mức ngẫu nhiên.** Với bốn nhãn cân bằng, đoán ngẫu nhiên đạt 0,25; các chính sách đạt 0,28–0,33. Không có khác biệt verdict nào có ý nghĩa sau hiệu chỉnh Holm.
 - **AMP-WM đọc ít hơn và tìm thấy ít bằng chứng gold hơn.** AMP-WM đọc một nửa số trang so với các baseline 4 lượt. Recall@10 trong thiết lập gold thấp hơn multiquery (−0,059, p Holm = 0,036) và STORM (−0,075, p Holm = 0,036).
-- **Bỏ trang gold gần như không đổi verdict, nên nút thắt đầu tiên là truy xuất.** Ma trận nhầm lẫn của AMP-WM giữa hai thiết lập chỉ khác ở 3 claim *Conflicting*. 76% claim có trang gold trong kho, nhưng các chính sách hiếm khi đưa trang đó vào 10 kết quả đầu. Kết luận vì thế dựa chủ yếu vào trang không phải bằng chứng gold. Truy vấn bằng chính câu claim trên trang web thật (dài, nhiều nhiễu) kém hơn nhiều so với fixture và Wikipedia.
+- **Bỏ trang gold gần như không đổi verdict.** Ma trận nhầm lẫn của AMP-WM giữa hai thiết lập chỉ khác ở 3 claim *Conflicting*. 76% claim có trang gold trong kho, nhưng các chính sách hiếm khi đưa trang đó vào 10 kết quả đầu. Ban đầu điều này được đọc là nút thắt nằm ở truy xuất. [Chẩn đoán trên tập tune](#chẩn-đoán-averitec-trên-tập-tune-thăm-dò) bác bỏ cách đọc đó: ngay cả khi có bằng chứng gold, verdict cũng không tăng.
 - **Lỗi lặp lại mẫu của FEVER.** Claim *Not Enough Evidence* và *Conflicting* thường bị kết luận *supported* hoặc *refuted*, còn *refuted* thường bị kết luận *insufficient* (11/25 với AMP-WM).
 - **Chưa so được với kết quả công bố.** Điểm chính thức của AVeriTeC yêu cầu sinh cặp câu hỏi–trả lời làm bằng chứng. Ở đây chỉ chấm nhãn.
 
@@ -338,7 +339,67 @@ Nguồn: [FEVER v0.4](../results/v2/fever300-v4/comparison.md) · [FEVER không 
 
 **Còn lại sau v0.4.**
 - Trên FEVER, 28/100 claim NEI vẫn bị kết luận *refuted* và 14/100 claim *REFUTES* bị kết luận *insufficient*. Muốn sửa tiếp cần chỉnh ngưỡng stance, và việc chỉnh đó phải làm trên tập tune.
-- Trên AVeriTeC, việc cần làm trước là truy xuất, ví dụ sinh truy vấn hoặc câu hỏi từ claim theo định dạng chính thức. Mọi lựa chọn phải chọn trên một tập tune dựng từ split train.
+- Trên AVeriTeC, giả thuyết ban đầu là truy xuất. [Chẩn đoán trên tập tune](#chẩn-đoán-averitec-trên-tập-tune-thăm-dò) cho thấy giả thuyết này sai.
+
+## Chẩn đoán AVeriTeC trên tập tune (thăm dò)
+
+Câu hỏi của vòng này: verdict AVeriTeC thấp là do không tìm được bằng chứng, hay do bước kết luận từ bằng chứng? Mọi phân tích chỉ chạy trên một tập tune; 100 claim dev chưa được chạy lại với bất kỳ thay đổi nào ([sai lệch 12](PREREGISTRATION.md#deviations-after-freezing)).
+
+**Tập tune.**
+- 100 claim từ split train (25 mỗi nhãn, seed 29), dựng theo đúng công thức của lát dev (`fetch_benchmarks.py averitec --split train`).
+- Đọc 2,41 GB bằng range read từ `train_0_999.zip`, giữ lại 43 MB.
+- Thiết lập gold có 3.028 trang, 63% claim có URL bằng chứng gold trong kho (dev: 76%). Thiết lập open có 2.947 trang.
+- Manifest: [gold](../results/v2/averitec-tune100-gold/manifest.json) · [open](../results/v2/averitec-tune100-open/manifest.json). Script: [averitec_diagnosis.py](../scripts/averitec_diagnosis.py). Kết quả: [results/v2/averitec-tune-diagnosis/](../results/v2/averitec-tune-diagnosis/).
+
+**Truy xuất trang gold** (63 claim có trang gold trong kho; xếp hạng trang gold tốt nhất khi truy vấn bằng chính claim trên toàn kho):
+
+| Xếp hạng | Top 1 | Top 2 | Top 5 | Top 10 | Top 30 | Top 100 |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 + dense (như hệ thống) | 4 | 5 | 11 | 25 | 42 | 50 |
+| Chỉ BM25 | 3 | 6 | 11 | 20 | 42 | 49 |
+| Chỉ dense | 2 | 4 | 9 | 25 | 39 | 49 |
+
+- Trang gold thường xếp thấp. Ở 13/63 claim, nó nằm ngoài top 100.
+- Cổng thực thể dùng chung loại mọi trang gold ở 12/63 claim. Nguyên nhân là trích tên sai ("In Nigeria", "No Covid-19", "Central") hoặc trang gold không nhắc tên trong claim: claim về Peter Navarro có bằng chứng là trang về hydroxychloroquine. Cổng chủ đề loại thêm 3 claim.
+- Chỉ 8/120 trang gold là trang lỗi (Perma.cc, Wayback, thông báo cookie), theo một mẫu chuỗi đơn giản.
+
+**Verdict đúng trên tập tune** (thiết lập gold, mô hình v0.4):
+
+| Cấu hình | AMP-WM | Hybrid | Multiquery | STORM | GraphRAG-style | Confidence |
+|---|---:|---:|---:|---:|---:|---:|
+| Có luật v0.3 (cấu hình v0.4) | 0,340 | 0,320 | 0,350 | 0,340 | 0,340 | 0,370 |
+| Có luật, bỏ cổng thực thể, ngưỡng chủ đề 0,3 | 0,330 | 0,320 | 0,360 | 0,320 | 0,330 | 0,360 |
+| **Không luật** | 0,330 | **0,410** | **0,410** | **0,410** | **0,420** | **0,420** |
+| Không luật, kho chỉ gồm trang gold (oracle) | 0,320 | 0,300 | — | — | — | 0,310 |
+| Không luật, kho chỉ gồm cặp hỏi–đáp gold (oracle) | 0,300 | 0,330 | — | — | — | 0,330 |
+
+Nguồn: [có luật](../results/v2/averitec-tune100-gold-v4/comparison.md) · [bỏ cổng](../results/v2/averitec-tune100-gold-nogate/comparison.md) · [không luật](../results/v2/averitec-tune100-gold-v4-norules/comparison.md) · [oracle trang](../results/v2/averitec-tune100-oracle-pages/comparison.md) · [oracle hỏi–đáp](../results/v2/averitec-tune100-oracle-qa/comparison.md).
+
+Đọc kết quả:
+
+- **Bỏ cổng thực thể không cải thiện verdict.** Đọc được trang gold cũng không giúp nhiều: trong các claim mà chính sách đã đọc trang gold, verdict đúng chỉ đạt 0,35–0,45.
+- **Bằng chứng hoàn hảo cũng không nâng verdict.** Khi kho chỉ gồm trang gold, hoặc chỉ gồm các cặp hỏi–đáp do người chú thích viết, verdict vẫn chỉ đạt 0,30–0,33.
+- **Trần của NLI trên bằng chứng gold.** Cho mô hình đọc thẳng các cặp hỏi–đáp gold, không qua truy xuất:
+  - ghép mọi cặp của một claim thành một premise: verdict đúng 0,40, và không bao giờ ra *Conflicting*;
+  - xét từng cặp rồi lấy max: 0,35.
+
+  13/25 claim *Supported* vẫn bị xem là trung lập. Mỗi câu trả lời chỉ chứa một mảnh của lập luận, ví dụ "November 2016", nên không câu nào tự hàm ý cả claim. Nhãn *Conflicting/Cherrypicking* đòi hỏi đánh giá claim có gây hiểu lầm hay không, điều mà NLI theo cặp không mô hình hóa ([qa_nli.json](../results/v2/averitec-tune-diagnosis/qa_nli.json)).
+- **Ghép các đoạn hệ thống đã đọc thành một premise cũng không giúp.** Verdict đạt 0,29–0,40, không cao hơn verdict của chính các chính sách ([concat.json](../results/v2/averitec-tune-diagnosis/concat.json)).
+
+**Kết luận.** Trên AVeriTeC, nút thắt là bước kết luận chứ không phải truy xuất. Bộ stance so claim với từng câu nên không ghép được bằng chứng nhiều bước. Vì vậy không thay đổi truy xuất nào được chạy trên dev.
+
+**Một lựa chọn cấu hình.** Trên tập tune, luật v0.3 làm giảm verdict ở 5/6 chính sách:
+- trung bình −0,057;
+- hybrid −0,09 (p = 0,004), GraphRAG-style −0,08 (p = 0,007), STORM −0,07 (p = 0,036);
+- AMP-WM +0,01 (không có ý nghĩa).
+
+Cấu hình AVeriTeC vì thế bỏ luật (`configs/averitec.json` với mô hình v0.4). Kết quả dev của cấu hình này là ablation không luật ở mục v0.4: 0,29–0,31 ở cả gold và open. Số dev đó đã được xem trước khi chọn, nên không phải đánh giá mù.
+
+**Bước tiếp theo, nếu muốn nâng AVeriTeC.** Cần một bộ kết luận đọc được nhiều mẩu bằng chứng cùng lúc. Có hai hướng:
+- bộ phân loại veracity huấn luyện trên split train, như baseline chính thức;
+- LLM chấm nhãn từ bằng chứng đã truy xuất.
+
+Cả hai đều nằm ngoài thiết kế hiện tại, vốn chỉ dùng NLI cục bộ.
 
 ## Kiểm toán lỗi
 
@@ -351,7 +412,8 @@ Nguồn: [FEVER v0.4](../results/v2/fever300-v4/comparison.md) · [FEVER không 
 ## Giới hạn
 
 - Fixture v2 là dữ liệu tổng hợp có cấu trúc câu đều đặn. Nó phân biệt được các chính sách (hybrid chỉ đạt 0,456 độ phủ) nhưng không thay cho benchmark thật.
-- Trên hai benchmark thật (FEVER, AVeriTeC), mọi chính sách bị giới hạn bởi bộ stance và truy xuất dùng chung; khác biệt giữa chính sách nhỏ hơn nhiều so với khoảng cách tới kết quả tốt. Luật v0.3 tăng FEVER nhưng được chọn trên Wikipedia và làm AVeriTeC giảm nhẹ, kể cả khi dùng mô hình v0.4. AVeriTeC chỉ chấm nhãn, không chấm bằng chứng hỏi–đáp như thang chính thức.
+- Trên hai benchmark thật (FEVER, AVeriTeC), mọi chính sách bị giới hạn bởi bộ stance và truy xuất dùng chung; khác biệt giữa chính sách nhỏ hơn nhiều so với khoảng cách tới kết quả tốt. Luật v0.3 tăng FEVER nhưng được chọn trên Wikipedia và làm AVeriTeC giảm, nên đã tắt cho AVeriTeC. AVeriTeC chỉ chấm nhãn, không chấm bằng chứng hỏi–đáp như thang chính thức.
+- Trên AVeriTeC, NLI theo cặp câu đặt trần khoảng 0,40 verdict đúng ngay cả với bằng chứng gold. Benchmark này vì thế chưa phân biệt được các chính sách truy xuất. Muốn so chúng ở đây cần một bộ kết luận khác.
 - Mô hình stance v0.4 được huấn luyện có FEVER-NLI (split train), nên cải thiện trên FEVER dev một phần đến từ việc cùng miền Wikipedia. Mô hình không cải thiện AVeriTeC. Kết quả tiền đăng ký trên fixture vẫn dùng mô hình chỉ huấn luyện trên MNLI.
 - DeepResearch Bench và chấm RACE/FACT không chạy (quyết định D5).
 - Chưa có nhãn người. [Phiếu chấm mù](../results/v2/review/GUIDE.md) gồm 282 dòng từ sáu chính sách, cân bằng 45–49 dòng mỗi chính sách; khóa giải mù nằm ngoài thư mục kết quả.

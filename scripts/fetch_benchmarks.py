@@ -6,6 +6,9 @@ as JSON and never executed. Keep them in their own directory (--data).
 
     python -I scripts/fetch_benchmarks.py fever --data DIR --out runs/benchmarks/fever300
     python -I scripts/fetch_benchmarks.py averitec --data DIR --out runs/benchmarks/averitec100
+    python -I scripts/fetch_benchmarks.py averitec --split train --data DIR \
+        --out runs/benchmarks/averitec-tune100   # tuning slice from the train split
+    python -I scripts/fetch_benchmarks.py perspectrum --data DIR --out runs/benchmarks/perspectrum
 
 Selection is seeded; the manifest (claim ids, page ids, sizes, SHA-256 digests) is
 written next to the outputs so the slice can be rebuilt and checked.
@@ -28,7 +31,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ampwm.benchmarks import averitec_snapshot, convert, rows, wiki_snapshot  # noqa: E402
+from ampwm.benchmarks import (  # noqa: E402
+    averitec_snapshot,
+    convert,
+    perspectrum_benchmark,
+    rows,
+    wiki_snapshot,
+)
 from ampwm.common import read, terms, write, write_text  # noqa: E402
 
 AGENT = "ampwm-benchmark-fetch/0.2"
@@ -38,6 +47,28 @@ AVERITEC_DEV = "https://raw.githubusercontent.com/MichSchli/AVeriTeC/main/data/d
 AVERITEC_STORE = (
     "https://huggingface.co/chenxwh/AVeriTeC/resolve/main/data_store/"
     "knowledge_store/dev_knowledge_store.zip"
+)
+# Tuning slices come from the published train split: claims 0-999 live in the first
+# of three train archives, so only that archive is read.
+AVERITEC_TRAIN = (
+    "https://raw.githubusercontent.com/MichSchli/AVeriTeC/main/data/train.json"
+)
+AVERITEC_TRAIN_STORE = (
+    "https://huggingface.co/chenxwh/AVeriTeC/resolve/main/data_store/"
+    "knowledge_store/train/train_0_999.zip"
+)
+PERSPECTRUM_COMMIT = "b42c27b85f20f2a35c0a0895698fa242ccf160ab"
+PERSPECTRUM = (
+    "https://raw.githubusercontent.com/CogComp/perspectrum/"
+    + PERSPECTRUM_COMMIT
+    + "/data/dataset/"
+)
+PERSPECTRUM_FILES = (
+    "perspectrum_with_answers_v1.0.json",
+    "perspective_pool_v1.0.json",
+    "evidence_pool_v1.0.json",
+    "dataset_split_v1.0.json",
+    "license.txt",
 )
 CAPTURED = "2026-12-12T00:00:00Z"
 
@@ -276,16 +307,24 @@ def _bm25_rank(claim_terms, docs, k):
     return bm25_top(claim_terms, stats, df, len(docs), avg, k)
 
 
-def averitec(data, out, seed, claims, pool):
+def averitec(data, out, seed, claims, pool, split="dev"):
     """Two settings over the same claims: `gold` keeps the store's gold-typed pages
     (the official setting), `open` removes them. Each claim contributes its top
     `pool` BM25 pages (ranked by claim text over the first 40 lines); all claims'
-    pages form one shared corpus, so other claims' pages act as distractors."""
+    pages form one shared corpus, so other claims' pages act as distractors.
+    `split="train"` builds a tuning slice from the train split with the same recipe."""
     data.mkdir(parents=True, exist_ok=True)
-    dev = download(AVERITEC_DEV, data / "averitec_dev.json")
-    if sha256(dev) != AVERITEC_DEV_SHA256:
-        raise ValueError("AVeriTeC dev.json does not match the recorded digest")
-    remote = RangeFile(AVERITEC_STORE)
+    if split == "dev":
+        source, store_url = AVERITEC_DEV, AVERITEC_STORE
+        dev = download(source, data / "averitec_dev.json")
+        if sha256(dev) != AVERITEC_DEV_SHA256:
+            raise ValueError("AVeriTeC dev.json does not match the recorded digest")
+    elif split == "train":
+        source, store_url = AVERITEC_TRAIN, AVERITEC_TRAIN_STORE
+        dev = download(source, data / "averitec_train.json")
+    else:
+        raise ValueError("AVeriTeC slices come from the dev or train split")
+    remote = RangeFile(store_url)
     archive = zipfile.ZipFile(remote)
     names = {n.rsplit("/", 1)[-1]: n for n in archive.namelist() if n.endswith(".json")}
     rows_ = list(rows(dev))
@@ -370,13 +409,15 @@ def averitec(data, out, seed, claims, pool):
         snapshot.save(target / "snapshot.json")
         subset_rows = [dict(rows_[i], id=i) for i in chosen]
         write_text(
-            target / "dev.jsonl", "".join(json.dumps(r) + "\n" for r in subset_rows)
+            target / f"{split}.jsonl",
+            "".join(json.dumps(r) + "\n" for r in subset_rows),
         )
-        tasks, gold = convert("averitec", target / "dev.jsonl", "dev")
+        tasks, gold = convert("averitec", target / f"{split}.jsonl", split)
         write(target / "tasks.json", tasks)
         write(target / "gold.json", gold)
         manifest = {
-            "source": {"dev": AVERITEC_DEV, "store": AVERITEC_STORE},
+            "source": {split: source, "store": store_url},
+            "split": split,
             "setting": setting,
             "seed": seed,
             "claims": len(chosen),
@@ -387,7 +428,7 @@ def averitec(data, out, seed, claims, pool):
             "gold_url_in_pool_rate": in_pool / len(chosen),
             "pages": len(snapshot.pages),
             "bytes_fetched": remote.fetched,
-            "dev_sha256": sha256(dev),
+            f"{split}_sha256": sha256(dev),
             "sha256": {n: sha256(target / n) for n in ["store.jsonl", "snapshot.json"]},
         }
         write(target / "manifest.json", manifest)
@@ -398,9 +439,52 @@ def averitec(data, out, seed, claims, pool):
         )
 
 
+# ---------------------------------------------------------------- Perspectrum
+def perspectrum(data, out, min_clusters):
+    """Dev and test slices of Perspectrum (CC BY-SA 4.0), pinned to one commit: every
+    claim of the split with at least `min_clusters` evidenced perspective clusters."""
+    data.mkdir(parents=True, exist_ok=True)
+    files = {
+        name: download(PERSPECTRUM + name, data / name) for name in PERSPECTRUM_FILES
+    }
+    claims = read(files["perspectrum_with_answers_v1.0.json"])
+    perspectives = read(files["perspective_pool_v1.0.json"])
+    evidence = read(files["evidence_pool_v1.0.json"])
+    split_of = read(files["dataset_split_v1.0.json"])
+    for split in ("dev", "test"):
+        tasks, gold, rubric, snapshot = perspectrum_benchmark(
+            claims, perspectives, evidence, split_of, split, CAPTURED, min_clusters
+        )
+        target = out.parent / f"{out.name}-{split}"
+        target.mkdir(parents=True, exist_ok=True)
+        snapshot.save(target / "snapshot.json")
+        write(target / "tasks.json", tasks)
+        write(target / "gold.json", gold)
+        write(target / "rubric.json", rubric)
+        statuses = Counter(s for g in gold.values() for s in g["claims"].values())
+        manifest = {
+            "source": PERSPECTRUM,
+            "commit": PERSPECTRUM_COMMIT,
+            "license": "CC BY-SA 4.0 (see license.txt in the source)",
+            "split": split,
+            "min_clusters": min_clusters,
+            "claims": len(tasks),
+            "clusters": sum(len(g["perspectives"]) for g in gold.values()),
+            "gold_status": dict(statuses),
+            "pages": len(snapshot.pages),
+            "file_sha256": {name: sha256(path) for name, path in files.items()},
+            "sha256": {
+                n: sha256(target / n)
+                for n in ["snapshot.json", "tasks.json", "gold.json", "rubric.json"]
+            },
+        }
+        write(target / "manifest.json", manifest)
+        print(json.dumps(manifest, indent=1))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("benchmark", choices=["fever", "averitec"])
+    p.add_argument("benchmark", choices=["fever", "averitec", "perspectrum"])
     p.add_argument(
         "--data", type=Path, required=True, help="Directory for downloaded files"
     )
@@ -412,13 +496,27 @@ def main(argv=None):
     p.add_argument("--claims", type=int, default=100)
     p.add_argument("--pool", type=int, default=30)
     p.add_argument(
+        "--split",
+        choices=["dev", "train"],
+        default="dev",
+        help="AVeriTeC: train builds a tuning slice from the train split",
+    )
+    p.add_argument(
         "--reuse", type=Path, help="FEVER: manifest of a slice to stay disjoint from"
+    )
+    p.add_argument(
+        "--min-clusters",
+        type=int,
+        default=2,
+        help="Perspectrum: evidenced perspective clusters a claim needs",
     )
     a = p.parse_args(argv)
     if a.benchmark == "fever":
         fever(a.data, a.out, a.seed, a.shards, a.per_label, a.distractors, a.reuse)
+    elif a.benchmark == "perspectrum":
+        perspectrum(a.data, a.out, a.min_clusters)
     else:
-        averitec(a.data, a.out, a.seed, a.claims, a.pool)
+        averitec(a.data, a.out, a.seed, a.claims, a.pool, a.split)
 
 
 if __name__ == "__main__":
