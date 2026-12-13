@@ -1,0 +1,2 @@
+Reported assaults at bus stops fell after the Saltmarsh End night buses: the Community Research Trust reports an 11.5 percent decrease, [E1] and a second item from the same source reports a 13 percent fall. [E2] The Field Research Unit and the Metro Bulletin both report that wheelchair access at night stops improved. [E3][E4] The Halden Policy Group reports that late-night travel costs fell by 25.5 percent. [E5]
+Gap: stakeholder perspectives have no listed evidence.

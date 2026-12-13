@@ -1,0 +1,1 @@
+Weekly travel spending fell by 38.5 percent after the Ostwell fare cap, attributed to the Public Evidence Centre, so that statement is supported. [E1] The listed evidence does not address fare revenue, so that statement is insufficient.

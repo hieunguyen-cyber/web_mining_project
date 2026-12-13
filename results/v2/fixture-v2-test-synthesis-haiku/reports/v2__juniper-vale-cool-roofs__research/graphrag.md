@@ -1,0 +1,1 @@
+Heat-related hospital admissions fell by about 38 percent after the Juniper Vale cool roofs, per Weekly Digest. [E1] Community Research Trust reports the same figure of roughly 38 percent. [E2] The two sources agree on this figure, and no listed evidence reports on other effects.

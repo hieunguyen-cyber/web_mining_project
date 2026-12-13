@@ -1,0 +1,1 @@
+Users reported better care access for uninsured residents under the Elverby community clinics. [E1] Clinic running costs rose by 10 percent following the clinics. [E2] These are a user report and a cost figure, so the evidence contains no measured patient outcome.

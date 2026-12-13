@@ -1,0 +1,1 @@
+Late-night travel costs fell by 8 percent after the Lowenby night buses were introduced, reported by two items. [E1][E2] Wheelchair access at night stops appears to have improved, but the evidence is a small sample, so that statement is only qualified. [E3] On-time departures improved, so that statement is supported. [E4] No listed evidence contradicts these findings.

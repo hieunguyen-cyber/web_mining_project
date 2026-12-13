@@ -1,0 +1,1 @@
+Comfort in low-income housing improved after the Pellingham cool roofs, according to two items. [E1][E2] Heat-related hospital admissions fell by 35%. [E3] The evidence does not establish whether roof repair requests increased, which is rated insufficient.

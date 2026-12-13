@@ -1,0 +1,1 @@
+The Weekly Digest reports a 38 percent decrease in heat-related hospital admissions following the Juniper Vale cool roofs. [E1] No other listed item addresses this question, so the finding rests on one source.

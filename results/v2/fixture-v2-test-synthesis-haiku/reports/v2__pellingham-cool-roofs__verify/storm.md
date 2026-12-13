@@ -1,0 +1,2 @@
+Roof repair requests may have increased after the Pellingham cool roofs, though the Metro Bulletin calls the evidence preliminary. [E1] Comfort in low-income housing improved, according to the Evening Courier. [E2] Household energy bills fell by 37 percent, according to the Halden Policy Group. [E3] Heat-related hospital admissions fell 25.5 percent following the roofs, according to the Survey Cooperative. [E4] The listed evidence does not address indoor summer temperatures or tourist visits.
+Gap: geographic, installed-signs, methodological, temporal

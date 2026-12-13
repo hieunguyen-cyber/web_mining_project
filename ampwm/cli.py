@@ -3,15 +3,14 @@
 import argparse
 from pathlib import Path
 
-from .acquisition import capture
 from .benchmarks import averitec_snapshot, convert, wiki_snapshot
 from .common import read, uid, write, write_text
 from .data import Snapshot
 from .engine import ABLATIONS, SYSTEMS, Budget, report, run
 from .evaluation import VARIANTS, adjudicate, blind_packet, evaluate, tune
+from .backends import load_embedder
 from .language import TransformerNLI
 from .retrieval import Index
-from .live import live_provider
 
 
 def parser():
@@ -52,8 +51,15 @@ def parser():
         else:
             s.add_argument("--snapshot", required=True)
         s.add_argument("--config")
-        if name != "tune":
-            s.add_argument("--nli-model", help="Local MNLI checkpoint directory")
+        s.add_argument("--nli-model", help="Local 3-way NLI checkpoint directory")
+        s.add_argument("--nli-temperature", type=float, default=1.0)
+        s.add_argument("--nli-threshold", type=float, default=0.5)
+        s.add_argument(
+            "--embedder", help="Local embedding checkpoint (default: LSA)"
+        )
+        s.add_argument("--blend-lsa", action="store_true", help="Mix local vectors with LSA")
+        s.add_argument("--evidence-prior", help="Optional AMP-WM snippet model JSON")
+        s.add_argument("--device", help="cpu or cuda (default: cuda when available)")
         if name == "run":
             source = s.add_mutually_exclusive_group(required=True)
             source.add_argument("--question")
@@ -63,12 +69,21 @@ def parser():
             s.add_argument(
                 "--without", choices=sorted(ABLATIONS), nargs="+", default=[]
             )
+            s.add_argument(
+                "--oracle-perspectives",
+                action="store_true",
+                help="Give the planner the task's rubric lenses (oracle condition)",
+            )
         else:
             s.add_argument("--tasks", required=True)
             s.add_argument("--gold", required=True)
         if name == "evaluate":
             s.add_argument("--variants", choices=list(VARIANTS), nargs="+")
-            s.add_argument("--repeats", type=int, default=3)
+            s.add_argument(
+                "--rubric",
+                help="Rubric file (task id -> lenses); read only by oracle variants",
+            )
+            s.add_argument("--repeats", type=int, default=1)
             s.add_argument("--k", type=int, default=10)
         if name == "tune":
             s.add_argument("--grid", required=True)
@@ -89,6 +104,8 @@ def parser():
 def execute(a):
     out = a.out
     if a.command == "capture":
+        from .acquisition import capture
+
         target = out / "snapshot.json"
         cache = Snapshot.load(target) if target.exists() else None
         snap, log = capture(read(a.manifest), cache, a.refresh)
@@ -119,13 +136,26 @@ def execute(a):
         write(out / "tasks.json", tasks)
         write(out / "gold.json", gold)
     elif a.command in {"run", "evaluate", "tune"}:
-        index = (
-            live_provider(read(a.live))
-            if getattr(a, "live", None)
-            else Index(Snapshot.load(a.snapshot))
-        )
+        if getattr(a, "live", None):
+            if a.blend_lsa or a.evidence_prior:
+                raise ValueError("--blend-lsa and --evidence-prior require a snapshot")
+            from .live import live_provider
+
+            index = live_provider(read(a.live))
+        else:
+            embedder = load_embedder(a.embedder, a.device, blend_lsa=a.blend_lsa)
+            index = Index(Snapshot.load(a.snapshot), embedder, evidence_prior=a.evidence_prior)
         budget = Budget(**read(a.config)) if a.config else Budget()
-        nli = TransformerNLI(a.nli_model) if getattr(a, "nli_model", None) else None
+        nli = (
+            TransformerNLI(
+                a.nli_model,
+                threshold=a.nli_threshold,
+                temperature=a.nli_temperature,
+                device=a.device,
+            )
+            if a.nli_model
+            else None
+        )
         if a.command == "run":
             task = read(a.task) if a.task else {"question": a.question}
             if isinstance(task, list):
@@ -134,7 +164,15 @@ def execute(a):
                     raise ValueError("Select one task with --id")
                 task = matches[0]
             try:
-                result = run(task, index, budget, a.system, a.without, nli)
+                result = run(
+                    task,
+                    index,
+                    budget,
+                    a.system,
+                    a.without,
+                    nli,
+                    oracle=a.oracle_perspectives,
+                )
             except (ValueError, OSError) as exc:
                 if getattr(a, "live", None):
                     index.snapshot.archive(out)
@@ -205,6 +243,7 @@ def execute(a):
                 k=a.k,
                 nli=nli,
                 save_run=save,
+                rubrics=read(a.rubric) if a.rubric else None,
             )
             for v, rows in dr_reports.items():
                 write_text(
@@ -213,13 +252,16 @@ def execute(a):
             write(out / "evaluation.json", result)
             headers = [
                 "aspect_coverage",
-                "citation_precision",
-                "stance_f1",
+                "grounded_accuracy",
+                "citation_precision_soft",
+                "stance_f1_soft",
                 "unsupported_claim_rate",
+                "cluster_bcubed_f1",
                 "recall_at_k",
                 "search_calls",
+                "pages_fetched",
+                "wasted_pages",
                 "latency_seconds",
-                "estimated_cost",
             ]
             lines = [
                 "| Policy | " + " | ".join(headers) + " |",
@@ -232,7 +274,7 @@ def execute(a):
         else:
             write(
                 out / "tuning.json",
-                tune(read(a.tasks), read(a.gold), index, budget, read(a.grid)),
+                tune(read(a.tasks), read(a.gold), index, budget, read(a.grid), nli),
             )
     elif a.command == "blind":
         rubrics = (

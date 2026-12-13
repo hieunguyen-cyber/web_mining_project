@@ -1,0 +1,1 @@
+Light pollution rose by roughly 13.5% after the Corravale street lighting upgrade. [E1] Night-time road collisions fell by roughly 14%. [E2][E3] Both assessments are supported by these items, and no conflicting evidence was given.

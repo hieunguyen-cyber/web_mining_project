@@ -1,0 +1,1 @@
+Late-night travel costs fell 8 percent after the Lowenby night buses, per Urban Observatory. [E1] Metro Bulletin repeats this figure and attributes it to the same source, so it adds no independent confirmation. [E2]

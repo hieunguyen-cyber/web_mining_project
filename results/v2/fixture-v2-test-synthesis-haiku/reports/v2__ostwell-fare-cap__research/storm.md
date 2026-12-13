@@ -1,0 +1,2 @@
+The Independent Review Panel's audit found no increase in bus ridership attributable to the Ostwell fare cap, a qualified finding. [E1] Weekly travel spending fell 38.5 percent after the cap, according to the Public Evidence Centre as relayed by the Weekly Digest. [E2] Car journeys into the centre fell 26.5 percent after the cap was introduced, according to the Survey Cooperative as relayed by the Evening Courier. [E3]
+Gap: equity, stakeholder

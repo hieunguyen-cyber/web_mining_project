@@ -1,0 +1,1658 @@
+{
+  "haldane-cross-night-buses": {
+    "entity": "Haldane Cross night buses",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "workers",
+        "rubric": "journeys of people on late shifts",
+        "o": "commute times for shift workers",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Haldane Cross night buses reduced commute times for shift workers"
+      },
+      {
+        "lens": "accessibility",
+        "rubric": "use by riders with mobility impairments",
+        "o": "wheelchair access at night stops",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Haldane Cross night buses improved wheelchair access at night stops"
+      },
+      {
+        "lens": "security",
+        "rubric": "personal security while waiting",
+        "o": "reported assaults at bus stops",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Haldane Cross night buses reduced reported assaults at bus stops"
+      },
+      {
+        "lens": "reliability",
+        "rubric": "keeping to the published timetable",
+        "o": "on-time departures",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Haldane Cross night buses improved on-time departures"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Haldane Cross night buses reduced late-night travel costs",
+    "pages": 24,
+    "evidence_pages": 9
+  },
+  "ullswick-refill-stations": {
+    "entity": "Ullswick refill stations",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "affordability",
+        "rubric": "household outlay on drinks",
+        "o": "household spending on bottled water",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Ullswick refill stations reduced household spending on bottled water"
+      },
+      {
+        "lens": "environment",
+        "rubric": "single-use packaging discarded",
+        "o": "plastic bottle litter",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ullswick refill stations reduced plastic bottle litter"
+      },
+      {
+        "lens": "equity",
+        "rubric": "provision for people without stable housing",
+        "o": "drinking water access for homeless residents",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Ullswick refill stations improved drinking water access for homeless residents"
+      },
+      {
+        "lens": "health",
+        "rubric": "illness during heatwaves",
+        "o": "heat-related illness on hot days",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ullswick refill stations reduced heat-related illness on hot days"
+      },
+      {
+        "lens": "high street",
+        "rubric": "custom for neighbouring retailers",
+        "o": "footfall at nearby shops",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Ullswick refill stations increased footfall at nearby shops"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Ullswick refill stations increased tourist visits",
+    "pages": 30,
+    "evidence_pages": 13
+  },
+  "juniper-vale-cool-roofs": {
+    "entity": "Juniper Vale cool roofs",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "comfort",
+        "rubric": "how hot dwellings get",
+        "o": "indoor summer temperatures",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Juniper Vale cool roofs reduced indoor summer temperatures"
+      },
+      {
+        "lens": "bills",
+        "rubric": "what tenants pay for power",
+        "o": "household energy bills",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Juniper Vale cool roofs reduced household energy bills"
+      },
+      {
+        "lens": "health",
+        "rubric": "hospital use in heatwaves",
+        "o": "heat-related hospital admissions",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Juniper Vale cool roofs reduced heat-related hospital admissions"
+      },
+      {
+        "lens": "equity",
+        "rubric": "benefits for poorer tenants",
+        "o": "comfort in low-income housing",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Juniper Vale cool roofs improved comfort in low-income housing"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Juniper Vale cool roofs increased roof repair requests",
+    "pages": 23,
+    "evidence_pages": 10
+  },
+  "kingsmere-evening-libraries": {
+    "entity": "Kingsmere evening libraries",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "learners",
+        "rubric": "study habits of pupils",
+        "o": "student attendance",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Kingsmere evening libraries increased student attendance"
+      },
+      {
+        "lens": "access",
+        "rubric": "opening for people who work days",
+        "o": "access for shift workers",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Kingsmere evening libraries improved access for shift workers"
+      },
+      {
+        "lens": "budget",
+        "rubric": "outlay for the extra hours",
+        "o": "library staffing costs",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Kingsmere evening libraries increased library staffing costs"
+      },
+      {
+        "lens": "energy",
+        "rubric": "power consumption in cold months",
+        "o": "winter energy use",
+        "direction": "increase",
+        "status": "disputed",
+        "claim": "Kingsmere evening libraries increased winter energy use"
+      }
+    ],
+    "reversed_in_verify": 1,
+    "decoy": "Kingsmere evening libraries reduced antisocial behaviour near libraries",
+    "pages": 28,
+    "evidence_pages": 10
+  },
+  "garrowmere-fare-cap": {
+    "entity": "Garrowmere fare cap",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "affordability",
+        "rubric": "money riders hand over each week",
+        "o": "weekly travel spending",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Garrowmere fare cap reduced weekly travel spending"
+      },
+      {
+        "lens": "equity",
+        "rubric": "mobility of poorer households",
+        "o": "travel by low-income households",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Garrowmere fare cap increased travel by low-income households"
+      },
+      {
+        "lens": "congestion",
+        "rubric": "private vehicles entering the core",
+        "o": "car journeys into the centre",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Garrowmere fare cap reduced car journeys into the centre"
+      },
+      {
+        "lens": "operator finances",
+        "rubric": "money collected by the operator",
+        "o": "fare revenue",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Garrowmere fare cap reduced fare revenue"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Garrowmere fare cap increased bus ridership",
+    "pages": 28,
+    "evidence_pages": 10
+  },
+  "eastholt-bike-share": {
+    "entity": "Eastholt bike share",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "injuries",
+        "rubric": "people hurt while riding",
+        "o": "cycling injuries",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Eastholt bike share increased cycling injuries"
+      },
+      {
+        "lens": "costs",
+        "rubric": "outlay for getting to work",
+        "o": "commuting costs",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Eastholt bike share reduced commuting costs"
+      },
+      {
+        "lens": "rail links",
+        "rubric": "connections to trains",
+        "o": "trips to the station",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Eastholt bike share increased trips to the station"
+      },
+      {
+        "lens": "older people",
+        "rubric": "uptake among seniors",
+        "o": "use by older residents",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Eastholt bike share increased use by older residents"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Eastholt bike share reduced short car trips",
+    "pages": 18,
+    "evidence_pages": 8
+  },
+  "marrowfield-school-meals-programme": {
+    "entity": "Marrowfield school meals programme",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "attendance",
+        "rubric": "pupils turning up",
+        "o": "pupil attendance",
+        "direction": "increase",
+        "status": "disputed",
+        "claim": "Marrowfield school meals programme increased pupil attendance"
+      },
+      {
+        "lens": "family budgets",
+        "rubric": "grocery outlay of parents",
+        "o": "family food spending",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Marrowfield school meals programme reduced family food spending"
+      },
+      {
+        "lens": "nutrition",
+        "rubric": "children going without",
+        "o": "child hunger",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Marrowfield school meals programme reduced child hunger"
+      },
+      {
+        "lens": "inclusion",
+        "rubric": "uptake by poorer pupils",
+        "o": "participation by low-income pupils",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Marrowfield school meals programme increased participation by low-income pupils"
+      },
+      {
+        "lens": "waste",
+        "rubric": "uneaten food discarded",
+        "o": "food waste in schools",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Marrowfield school meals programme increased food waste in schools"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Marrowfield school meals programme increased tourist visits",
+    "pages": 24,
+    "evidence_pages": 9
+  },
+  "greystow-street-lighting-upgrade": {
+    "entity": "Greystow street lighting upgrade",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "road safety",
+        "rubric": "crashes after dark",
+        "o": "night-time road collisions",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Greystow street lighting upgrade reduced night-time road collisions"
+      },
+      {
+        "lens": "council budget",
+        "rubric": "power bills paid by the authority",
+        "o": "council electricity costs",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Greystow street lighting upgrade reduced council electricity costs"
+      },
+      {
+        "lens": "sky glow",
+        "rubric": "artificial brightness overhead",
+        "o": "light pollution",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Greystow street lighting upgrade increased light pollution"
+      },
+      {
+        "lens": "nightlife",
+        "rubric": "people out in the evening",
+        "o": "evening footfall",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Greystow street lighting upgrade increased evening footfall"
+      },
+      {
+        "lens": "wildlife",
+        "rubric": "nocturnal animals",
+        "o": "bat activity",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Greystow street lighting upgrade reduced bat activity"
+      }
+    ],
+    "reversed_in_verify": 0,
+    "decoy": "Greystow street lighting upgrade increased tourist visits",
+    "pages": 21,
+    "evidence_pages": 10
+  },
+  "tolverton-flood-barriers": {
+    "entity": "Tolverton flood barriers",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "property",
+        "rubric": "harm to dwellings when rivers rise",
+        "o": "flood damage to homes",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Tolverton flood barriers reduced flood damage to homes"
+      },
+      {
+        "lens": "insurance",
+        "rubric": "cover prices for homeowners",
+        "o": "home insurance premiums",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Tolverton flood barriers reduced home insurance premiums"
+      },
+      {
+        "lens": "downstream",
+        "rubric": "communities further along the waterway",
+        "o": "flooding downstream",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Tolverton flood barriers increased flooding downstream"
+      },
+      {
+        "lens": "business",
+        "rubric": "firms on the riverbank",
+        "o": "riverside business closures",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Tolverton flood barriers reduced riverside business closures"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Tolverton flood barriers reduced river habitat quality",
+    "pages": 21,
+    "evidence_pages": 9
+  },
+  "dovemere-community-clinics": {
+    "entity": "Dovemere community clinics",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "hospital demand",
+        "rubric": "pressure on emergency care",
+        "o": "emergency department visits",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Dovemere community clinics reduced emergency department visits"
+      },
+      {
+        "lens": "equity",
+        "rubric": "care for people lacking cover",
+        "o": "care access for uninsured residents",
+        "direction": "improve",
+        "status": "qualified",
+        "claim": "Dovemere community clinics improved care access for uninsured residents"
+      },
+      {
+        "lens": "costs",
+        "rubric": "outlay for running sites",
+        "o": "clinic running costs",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Dovemere community clinics increased clinic running costs"
+      },
+      {
+        "lens": "waits",
+        "rubric": "delay before seeing staff",
+        "o": "patient waiting times",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Dovemere community clinics reduced patient waiting times"
+      },
+      {
+        "lens": "prevention",
+        "rubric": "jabs in the cold season",
+        "o": "winter flu vaccinations",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Dovemere community clinics increased winter flu vaccinations"
+      }
+    ],
+    "reversed_in_verify": 0,
+    "decoy": "Dovemere community clinics increased tourist visits",
+    "pages": 28,
+    "evidence_pages": 11
+  },
+  "ravensholt-food-waste-collection": {
+    "entity": "Ravensholt food waste collection",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "landfill",
+        "rubric": "material sent for burial",
+        "o": "landfill waste",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Ravensholt food waste collection reduced landfill waste"
+      },
+      {
+        "lens": "council costs",
+        "rubric": "disposal outlay",
+        "o": "council disposal costs",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ravensholt food waste collection reduced council disposal costs"
+      },
+      {
+        "lens": "participation",
+        "rubric": "households taking part",
+        "o": "household recycling participation",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Ravensholt food waste collection increased household recycling participation"
+      },
+      {
+        "lens": "pests",
+        "rubric": "vermin complaints",
+        "o": "rat sightings",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Ravensholt food waste collection increased rat sightings"
+      },
+      {
+        "lens": "emissions",
+        "rubric": "climate gases from rubbish",
+        "o": "methane emissions from waste",
+        "direction": "reduce",
+        "status": "disputed",
+        "claim": "Ravensholt food waste collection reduced methane emissions from waste"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Ravensholt food waste collection increased tourist visits",
+    "pages": 24,
+    "evidence_pages": 12
+  },
+  "norbridge-low-traffic-neighbourhoods": {
+    "entity": "Norbridge low-traffic neighbourhoods",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "safety",
+        "rubric": "people hurt on streets",
+        "o": "road injuries",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Norbridge low-traffic neighbourhoods reduced road injuries"
+      },
+      {
+        "lens": "air",
+        "rubric": "pollutants people breathe",
+        "o": "nitrogen dioxide levels",
+        "direction": "reduce",
+        "status": "disputed",
+        "claim": "Norbridge low-traffic neighbourhoods reduced nitrogen dioxide levels"
+      },
+      {
+        "lens": "trade",
+        "rubric": "takings of small retailers",
+        "o": "trade at local shops",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Norbridge low-traffic neighbourhoods increased trade at local shops"
+      },
+      {
+        "lens": "emergency services",
+        "rubric": "ambulance and fire timings",
+        "o": "emergency response times",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Norbridge low-traffic neighbourhoods increased emergency response times"
+      }
+    ],
+    "reversed_in_verify": 0,
+    "decoy": "Norbridge low-traffic neighbourhoods increased traffic on boundary roads",
+    "pages": 25,
+    "evidence_pages": 9
+  },
+  "saltmarsh-end-night-buses": {
+    "entity": "Saltmarsh End night buses",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "affordability",
+        "rubric": "what riders pay for trips after dark",
+        "o": "late-night travel costs",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Saltmarsh End night buses reduced late-night travel costs"
+      },
+      {
+        "lens": "workers",
+        "rubric": "journeys of people on late shifts",
+        "o": "commute times for shift workers",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Saltmarsh End night buses reduced commute times for shift workers"
+      },
+      {
+        "lens": "accessibility",
+        "rubric": "use by riders with mobility impairments",
+        "o": "wheelchair access at night stops",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Saltmarsh End night buses improved wheelchair access at night stops"
+      },
+      {
+        "lens": "security",
+        "rubric": "personal security while waiting",
+        "o": "reported assaults at bus stops",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Saltmarsh End night buses reduced reported assaults at bus stops"
+      },
+      {
+        "lens": "reliability",
+        "rubric": "keeping to the published timetable",
+        "o": "on-time departures",
+        "direction": "improve",
+        "status": "qualified",
+        "claim": "Saltmarsh End night buses improved on-time departures"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Saltmarsh End night buses increased tourist visits",
+    "pages": 26,
+    "evidence_pages": 11
+  },
+  "amberleigh-refill-stations": {
+    "entity": "Amberleigh refill stations",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "affordability",
+        "rubric": "household outlay on drinks",
+        "o": "household spending on bottled water",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Amberleigh refill stations reduced household spending on bottled water"
+      },
+      {
+        "lens": "environment",
+        "rubric": "single-use packaging discarded",
+        "o": "plastic bottle litter",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Amberleigh refill stations reduced plastic bottle litter"
+      },
+      {
+        "lens": "equity",
+        "rubric": "provision for people without stable housing",
+        "o": "drinking water access for homeless residents",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Amberleigh refill stations improved drinking water access for homeless residents"
+      },
+      {
+        "lens": "high street",
+        "rubric": "custom for neighbouring retailers",
+        "o": "footfall at nearby shops",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Amberleigh refill stations increased footfall at nearby shops"
+      }
+    ],
+    "reversed_in_verify": 0,
+    "decoy": "Amberleigh refill stations reduced heat-related illness on hot days",
+    "pages": 25,
+    "evidence_pages": 8
+  },
+  "pellingham-cool-roofs": {
+    "entity": "Pellingham cool roofs",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "comfort",
+        "rubric": "how hot dwellings get",
+        "o": "indoor summer temperatures",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Pellingham cool roofs reduced indoor summer temperatures"
+      },
+      {
+        "lens": "bills",
+        "rubric": "what tenants pay for power",
+        "o": "household energy bills",
+        "direction": "reduce",
+        "status": "disputed",
+        "claim": "Pellingham cool roofs reduced household energy bills"
+      },
+      {
+        "lens": "health",
+        "rubric": "hospital use in heatwaves",
+        "o": "heat-related hospital admissions",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Pellingham cool roofs reduced heat-related hospital admissions"
+      },
+      {
+        "lens": "equity",
+        "rubric": "benefits for poorer tenants",
+        "o": "comfort in low-income housing",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Pellingham cool roofs improved comfort in low-income housing"
+      },
+      {
+        "lens": "upkeep",
+        "rubric": "maintenance of building fabric",
+        "o": "roof repair requests",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Pellingham cool roofs increased roof repair requests"
+      }
+    ],
+    "reversed_in_verify": 0,
+    "decoy": "Pellingham cool roofs increased tourist visits",
+    "pages": 24,
+    "evidence_pages": 11
+  },
+  "yarlow-evening-libraries": {
+    "entity": "Yarlow evening libraries",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "learners",
+        "rubric": "study habits of pupils",
+        "o": "student attendance",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Yarlow evening libraries increased student attendance"
+      },
+      {
+        "lens": "access",
+        "rubric": "opening for people who work days",
+        "o": "access for shift workers",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Yarlow evening libraries improved access for shift workers"
+      },
+      {
+        "lens": "budget",
+        "rubric": "outlay for the extra hours",
+        "o": "library staffing costs",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Yarlow evening libraries increased library staffing costs"
+      },
+      {
+        "lens": "order",
+        "rubric": "disorder in the vicinity",
+        "o": "antisocial behaviour near libraries",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Yarlow evening libraries reduced antisocial behaviour near libraries"
+      },
+      {
+        "lens": "energy",
+        "rubric": "power consumption in cold months",
+        "o": "winter energy use",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Yarlow evening libraries increased winter energy use"
+      }
+    ],
+    "reversed_in_verify": 1,
+    "decoy": "Yarlow evening libraries increased tourist visits",
+    "pages": 26,
+    "evidence_pages": 9
+  },
+  "ostwell-fare-cap": {
+    "entity": "Ostwell fare cap",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "affordability",
+        "rubric": "money riders hand over each week",
+        "o": "weekly travel spending",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ostwell fare cap reduced weekly travel spending"
+      },
+      {
+        "lens": "patronage",
+        "rubric": "how many people ride",
+        "o": "bus ridership",
+        "direction": "increase",
+        "status": "disputed",
+        "claim": "Ostwell fare cap increased bus ridership"
+      },
+      {
+        "lens": "equity",
+        "rubric": "mobility of poorer households",
+        "o": "travel by low-income households",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Ostwell fare cap increased travel by low-income households"
+      },
+      {
+        "lens": "congestion",
+        "rubric": "private vehicles entering the core",
+        "o": "car journeys into the centre",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ostwell fare cap reduced car journeys into the centre"
+      },
+      {
+        "lens": "operator finances",
+        "rubric": "money collected by the operator",
+        "o": "fare revenue",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Ostwell fare cap reduced fare revenue"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Ostwell fare cap increased tourist visits",
+    "pages": 21,
+    "evidence_pages": 11
+  },
+  "fallowmere-bike-share": {
+    "entity": "Fallowmere bike share",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "injuries",
+        "rubric": "people hurt while riding",
+        "o": "cycling injuries",
+        "direction": "increase",
+        "status": "disputed",
+        "claim": "Fallowmere bike share increased cycling injuries"
+      },
+      {
+        "lens": "costs",
+        "rubric": "outlay for getting to work",
+        "o": "commuting costs",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Fallowmere bike share reduced commuting costs"
+      },
+      {
+        "lens": "rail links",
+        "rubric": "connections to trains",
+        "o": "trips to the station",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Fallowmere bike share increased trips to the station"
+      },
+      {
+        "lens": "older people",
+        "rubric": "uptake among seniors",
+        "o": "use by older residents",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Fallowmere bike share increased use by older residents"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Fallowmere bike share reduced short car trips",
+    "pages": 29,
+    "evidence_pages": 12
+  },
+  "ashcombe-school-meals-programme": {
+    "entity": "Ashcombe school meals programme",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "attendance",
+        "rubric": "pupils turning up",
+        "o": "pupil attendance",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Ashcombe school meals programme increased pupil attendance"
+      },
+      {
+        "lens": "family budgets",
+        "rubric": "grocery outlay of parents",
+        "o": "family food spending",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ashcombe school meals programme reduced family food spending"
+      },
+      {
+        "lens": "nutrition",
+        "rubric": "children going without",
+        "o": "child hunger",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ashcombe school meals programme reduced child hunger"
+      },
+      {
+        "lens": "inclusion",
+        "rubric": "uptake by poorer pupils",
+        "o": "participation by low-income pupils",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Ashcombe school meals programme increased participation by low-income pupils"
+      },
+      {
+        "lens": "waste",
+        "rubric": "uneaten food discarded",
+        "o": "food waste in schools",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Ashcombe school meals programme increased food waste in schools"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Ashcombe school meals programme increased tourist visits",
+    "pages": 26,
+    "evidence_pages": 10
+  },
+  "corravale-street-lighting-upgrade": {
+    "entity": "Corravale street lighting upgrade",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "road safety",
+        "rubric": "crashes after dark",
+        "o": "night-time road collisions",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Corravale street lighting upgrade reduced night-time road collisions"
+      },
+      {
+        "lens": "sky glow",
+        "rubric": "artificial brightness overhead",
+        "o": "light pollution",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Corravale street lighting upgrade increased light pollution"
+      },
+      {
+        "lens": "nightlife",
+        "rubric": "people out in the evening",
+        "o": "evening footfall",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Corravale street lighting upgrade increased evening footfall"
+      },
+      {
+        "lens": "wildlife",
+        "rubric": "nocturnal animals",
+        "o": "bat activity",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Corravale street lighting upgrade reduced bat activity"
+      }
+    ],
+    "reversed_in_verify": 1,
+    "decoy": "Corravale street lighting upgrade reduced council electricity costs",
+    "pages": 25,
+    "evidence_pages": 11
+  },
+  "dunholt-flood-barriers": {
+    "entity": "Dunholt flood barriers",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "property",
+        "rubric": "harm to dwellings when rivers rise",
+        "o": "flood damage to homes",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Dunholt flood barriers reduced flood damage to homes"
+      },
+      {
+        "lens": "insurance",
+        "rubric": "cover prices for homeowners",
+        "o": "home insurance premiums",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Dunholt flood barriers reduced home insurance premiums"
+      },
+      {
+        "lens": "habitat",
+        "rubric": "ecology of the waterway",
+        "o": "river habitat quality",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Dunholt flood barriers reduced river habitat quality"
+      },
+      {
+        "lens": "downstream",
+        "rubric": "communities further along the waterway",
+        "o": "flooding downstream",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Dunholt flood barriers increased flooding downstream"
+      },
+      {
+        "lens": "business",
+        "rubric": "firms on the riverbank",
+        "o": "riverside business closures",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Dunholt flood barriers reduced riverside business closures"
+      }
+    ],
+    "reversed_in_verify": 4,
+    "decoy": "Dunholt flood barriers increased tourist visits",
+    "pages": 26,
+    "evidence_pages": 9
+  },
+  "elverby-community-clinics": {
+    "entity": "Elverby community clinics",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "hospital demand",
+        "rubric": "pressure on emergency care",
+        "o": "emergency department visits",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Elverby community clinics reduced emergency department visits"
+      },
+      {
+        "lens": "equity",
+        "rubric": "care for people lacking cover",
+        "o": "care access for uninsured residents",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Elverby community clinics improved care access for uninsured residents"
+      },
+      {
+        "lens": "costs",
+        "rubric": "outlay for running sites",
+        "o": "clinic running costs",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Elverby community clinics increased clinic running costs"
+      },
+      {
+        "lens": "waits",
+        "rubric": "delay before seeing staff",
+        "o": "patient waiting times",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Elverby community clinics reduced patient waiting times"
+      }
+    ],
+    "reversed_in_verify": 1,
+    "decoy": "Elverby community clinics increased winter flu vaccinations",
+    "pages": 18,
+    "evidence_pages": 7
+  },
+  "zelbourne-food-waste-collection": {
+    "entity": "Zelbourne food waste collection",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "landfill",
+        "rubric": "material sent for burial",
+        "o": "landfill waste",
+        "direction": "reduce",
+        "status": "disputed",
+        "claim": "Zelbourne food waste collection reduced landfill waste"
+      },
+      {
+        "lens": "council costs",
+        "rubric": "disposal outlay",
+        "o": "council disposal costs",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Zelbourne food waste collection reduced council disposal costs"
+      },
+      {
+        "lens": "participation",
+        "rubric": "households taking part",
+        "o": "household recycling participation",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Zelbourne food waste collection increased household recycling participation"
+      },
+      {
+        "lens": "pests",
+        "rubric": "vermin complaints",
+        "o": "rat sightings",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Zelbourne food waste collection increased rat sightings"
+      },
+      {
+        "lens": "emissions",
+        "rubric": "climate gases from rubbish",
+        "o": "methane emissions from waste",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Zelbourne food waste collection reduced methane emissions from waste"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Zelbourne food waste collection increased tourist visits",
+    "pages": 23,
+    "evidence_pages": 11
+  },
+  "brindlewick-low-traffic-neighbourhoods": {
+    "entity": "Brindlewick low-traffic neighbourhoods",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "safety",
+        "rubric": "people hurt on streets",
+        "o": "road injuries",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Brindlewick low-traffic neighbourhoods reduced road injuries"
+      },
+      {
+        "lens": "air",
+        "rubric": "pollutants people breathe",
+        "o": "nitrogen dioxide levels",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Brindlewick low-traffic neighbourhoods reduced nitrogen dioxide levels"
+      },
+      {
+        "lens": "trade",
+        "rubric": "takings of small retailers",
+        "o": "trade at local shops",
+        "direction": "increase",
+        "status": "disputed",
+        "claim": "Brindlewick low-traffic neighbourhoods increased trade at local shops"
+      },
+      {
+        "lens": "emergency services",
+        "rubric": "ambulance and fire timings",
+        "o": "emergency response times",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Brindlewick low-traffic neighbourhoods increased emergency response times"
+      }
+    ],
+    "reversed_in_verify": 1,
+    "decoy": "Brindlewick low-traffic neighbourhoods increased traffic on boundary roads",
+    "pages": 23,
+    "evidence_pages": 10
+  },
+  "lowenby-night-buses": {
+    "entity": "Lowenby night buses",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "affordability",
+        "rubric": "what riders pay for trips after dark",
+        "o": "late-night travel costs",
+        "direction": "reduce",
+        "status": "disputed",
+        "claim": "Lowenby night buses reduced late-night travel costs"
+      },
+      {
+        "lens": "workers",
+        "rubric": "journeys of people on late shifts",
+        "o": "commute times for shift workers",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Lowenby night buses reduced commute times for shift workers"
+      },
+      {
+        "lens": "accessibility",
+        "rubric": "use by riders with mobility impairments",
+        "o": "wheelchair access at night stops",
+        "direction": "improve",
+        "status": "qualified",
+        "claim": "Lowenby night buses improved wheelchair access at night stops"
+      },
+      {
+        "lens": "reliability",
+        "rubric": "keeping to the published timetable",
+        "o": "on-time departures",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Lowenby night buses improved on-time departures"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Lowenby night buses reduced reported assaults at bus stops",
+    "pages": 24,
+    "evidence_pages": 9
+  },
+  "wexmoor-refill-stations": {
+    "entity": "Wexmoor refill stations",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "affordability",
+        "rubric": "household outlay on drinks",
+        "o": "household spending on bottled water",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Wexmoor refill stations reduced household spending on bottled water"
+      },
+      {
+        "lens": "environment",
+        "rubric": "single-use packaging discarded",
+        "o": "plastic bottle litter",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Wexmoor refill stations reduced plastic bottle litter"
+      },
+      {
+        "lens": "equity",
+        "rubric": "provision for people without stable housing",
+        "o": "drinking water access for homeless residents",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Wexmoor refill stations improved drinking water access for homeless residents"
+      },
+      {
+        "lens": "health",
+        "rubric": "illness during heatwaves",
+        "o": "heat-related illness on hot days",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Wexmoor refill stations reduced heat-related illness on hot days"
+      },
+      {
+        "lens": "high street",
+        "rubric": "custom for neighbouring retailers",
+        "o": "footfall at nearby shops",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Wexmoor refill stations increased footfall at nearby shops"
+      }
+    ],
+    "reversed_in_verify": 1,
+    "decoy": "Wexmoor refill stations increased tourist visits",
+    "pages": 27,
+    "evidence_pages": 9
+  },
+  "larkholm-cool-roofs": {
+    "entity": "Larkholm cool roofs",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "comfort",
+        "rubric": "how hot dwellings get",
+        "o": "indoor summer temperatures",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Larkholm cool roofs reduced indoor summer temperatures"
+      },
+      {
+        "lens": "bills",
+        "rubric": "what tenants pay for power",
+        "o": "household energy bills",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Larkholm cool roofs reduced household energy bills"
+      },
+      {
+        "lens": "health",
+        "rubric": "hospital use in heatwaves",
+        "o": "heat-related hospital admissions",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Larkholm cool roofs reduced heat-related hospital admissions"
+      },
+      {
+        "lens": "equity",
+        "rubric": "benefits for poorer tenants",
+        "o": "comfort in low-income housing",
+        "direction": "improve",
+        "status": "disputed",
+        "claim": "Larkholm cool roofs improved comfort in low-income housing"
+      },
+      {
+        "lens": "upkeep",
+        "rubric": "maintenance of building fabric",
+        "o": "roof repair requests",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Larkholm cool roofs increased roof repair requests"
+      }
+    ],
+    "reversed_in_verify": 1,
+    "decoy": "Larkholm cool roofs increased tourist visits",
+    "pages": 21,
+    "evidence_pages": 10
+  },
+  "fennick-evening-libraries": {
+    "entity": "Fennick evening libraries",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "learners",
+        "rubric": "study habits of pupils",
+        "o": "student attendance",
+        "direction": "increase",
+        "status": "disputed",
+        "claim": "Fennick evening libraries increased student attendance"
+      },
+      {
+        "lens": "budget",
+        "rubric": "outlay for the extra hours",
+        "o": "library staffing costs",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Fennick evening libraries increased library staffing costs"
+      },
+      {
+        "lens": "order",
+        "rubric": "disorder in the vicinity",
+        "o": "antisocial behaviour near libraries",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Fennick evening libraries reduced antisocial behaviour near libraries"
+      },
+      {
+        "lens": "energy",
+        "rubric": "power consumption in cold months",
+        "o": "winter energy use",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Fennick evening libraries increased winter energy use"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Fennick evening libraries improved access for shift workers",
+    "pages": 24,
+    "evidence_pages": 11
+  },
+  "varrington-fare-cap": {
+    "entity": "Varrington fare cap",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "affordability",
+        "rubric": "money riders hand over each week",
+        "o": "weekly travel spending",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Varrington fare cap reduced weekly travel spending"
+      },
+      {
+        "lens": "patronage",
+        "rubric": "how many people ride",
+        "o": "bus ridership",
+        "direction": "increase",
+        "status": "disputed",
+        "claim": "Varrington fare cap increased bus ridership"
+      },
+      {
+        "lens": "equity",
+        "rubric": "mobility of poorer households",
+        "o": "travel by low-income households",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Varrington fare cap increased travel by low-income households"
+      },
+      {
+        "lens": "operator finances",
+        "rubric": "money collected by the operator",
+        "o": "fare revenue",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Varrington fare cap reduced fare revenue"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Varrington fare cap reduced car journeys into the centre",
+    "pages": 19,
+    "evidence_pages": 8
+  },
+  "jessop-hythe-bike-share": {
+    "entity": "Jessop Hythe bike share",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "emissions",
+        "rubric": "replacing brief motor journeys",
+        "o": "short car trips",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Jessop Hythe bike share reduced short car trips"
+      },
+      {
+        "lens": "injuries",
+        "rubric": "people hurt while riding",
+        "o": "cycling injuries",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Jessop Hythe bike share increased cycling injuries"
+      },
+      {
+        "lens": "costs",
+        "rubric": "outlay for getting to work",
+        "o": "commuting costs",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Jessop Hythe bike share reduced commuting costs"
+      },
+      {
+        "lens": "rail links",
+        "rubric": "connections to trains",
+        "o": "trips to the station",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Jessop Hythe bike share increased trips to the station"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Jessop Hythe bike share increased use by older residents",
+    "pages": 24,
+    "evidence_pages": 8
+  },
+  "quenby-school-meals-programme": {
+    "entity": "Quenby school meals programme",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "attendance",
+        "rubric": "pupils turning up",
+        "o": "pupil attendance",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Quenby school meals programme increased pupil attendance"
+      },
+      {
+        "lens": "family budgets",
+        "rubric": "grocery outlay of parents",
+        "o": "family food spending",
+        "direction": "reduce",
+        "status": "disputed",
+        "claim": "Quenby school meals programme reduced family food spending"
+      },
+      {
+        "lens": "nutrition",
+        "rubric": "children going without",
+        "o": "child hunger",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Quenby school meals programme reduced child hunger"
+      },
+      {
+        "lens": "waste",
+        "rubric": "uneaten food discarded",
+        "o": "food waste in schools",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Quenby school meals programme increased food waste in schools"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Quenby school meals programme increased participation by low-income pupils",
+    "pages": 21,
+    "evidence_pages": 10
+  },
+  "ilsmoor-street-lighting-upgrade": {
+    "entity": "Ilsmoor street lighting upgrade",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "road safety",
+        "rubric": "crashes after dark",
+        "o": "night-time road collisions",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ilsmoor street lighting upgrade reduced night-time road collisions"
+      },
+      {
+        "lens": "council budget",
+        "rubric": "power bills paid by the authority",
+        "o": "council electricity costs",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ilsmoor street lighting upgrade reduced council electricity costs"
+      },
+      {
+        "lens": "sky glow",
+        "rubric": "artificial brightness overhead",
+        "o": "light pollution",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Ilsmoor street lighting upgrade increased light pollution"
+      },
+      {
+        "lens": "nightlife",
+        "rubric": "people out in the evening",
+        "o": "evening footfall",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Ilsmoor street lighting upgrade increased evening footfall"
+      },
+      {
+        "lens": "wildlife",
+        "rubric": "nocturnal animals",
+        "o": "bat activity",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Ilsmoor street lighting upgrade reduced bat activity"
+      }
+    ],
+    "reversed_in_verify": 1,
+    "decoy": "Ilsmoor street lighting upgrade increased tourist visits",
+    "pages": 22,
+    "evidence_pages": 11
+  },
+  "calderwick-flood-barriers": {
+    "entity": "Calderwick flood barriers",
+    "split": "dev",
+    "propositions": [
+      {
+        "lens": "property",
+        "rubric": "harm to dwellings when rivers rise",
+        "o": "flood damage to homes",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Calderwick flood barriers reduced flood damage to homes"
+      },
+      {
+        "lens": "habitat",
+        "rubric": "ecology of the waterway",
+        "o": "river habitat quality",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Calderwick flood barriers reduced river habitat quality"
+      },
+      {
+        "lens": "downstream",
+        "rubric": "communities further along the waterway",
+        "o": "flooding downstream",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Calderwick flood barriers increased flooding downstream"
+      },
+      {
+        "lens": "business",
+        "rubric": "firms on the riverbank",
+        "o": "riverside business closures",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Calderwick flood barriers reduced riverside business closures"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Calderwick flood barriers reduced home insurance premiums",
+    "pages": 23,
+    "evidence_pages": 6
+  },
+  "merriton-community-clinics": {
+    "entity": "Merriton community clinics",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "hospital demand",
+        "rubric": "pressure on emergency care",
+        "o": "emergency department visits",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Merriton community clinics reduced emergency department visits"
+      },
+      {
+        "lens": "equity",
+        "rubric": "care for people lacking cover",
+        "o": "care access for uninsured residents",
+        "direction": "improve",
+        "status": "supported",
+        "claim": "Merriton community clinics improved care access for uninsured residents"
+      },
+      {
+        "lens": "costs",
+        "rubric": "outlay for running sites",
+        "o": "clinic running costs",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Merriton community clinics increased clinic running costs"
+      },
+      {
+        "lens": "waits",
+        "rubric": "delay before seeing staff",
+        "o": "patient waiting times",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Merriton community clinics reduced patient waiting times"
+      },
+      {
+        "lens": "prevention",
+        "rubric": "jabs in the cold season",
+        "o": "winter flu vaccinations",
+        "direction": "increase",
+        "status": "disputed",
+        "claim": "Merriton community clinics increased winter flu vaccinations"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Merriton community clinics increased tourist visits",
+    "pages": 28,
+    "evidence_pages": 10
+  },
+  "kestrelby-food-waste-collection": {
+    "entity": "Kestrelby food waste collection",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "landfill",
+        "rubric": "material sent for burial",
+        "o": "landfill waste",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Kestrelby food waste collection reduced landfill waste"
+      },
+      {
+        "lens": "council costs",
+        "rubric": "disposal outlay",
+        "o": "council disposal costs",
+        "direction": "reduce",
+        "status": "disputed",
+        "claim": "Kestrelby food waste collection reduced council disposal costs"
+      },
+      {
+        "lens": "participation",
+        "rubric": "households taking part",
+        "o": "household recycling participation",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Kestrelby food waste collection increased household recycling participation"
+      },
+      {
+        "lens": "pests",
+        "rubric": "vermin complaints",
+        "o": "rat sightings",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Kestrelby food waste collection increased rat sightings"
+      },
+      {
+        "lens": "emissions",
+        "rubric": "climate gases from rubbish",
+        "o": "methane emissions from waste",
+        "direction": "reduce",
+        "status": "qualified",
+        "claim": "Kestrelby food waste collection reduced methane emissions from waste"
+      }
+    ],
+    "reversed_in_verify": 3,
+    "decoy": "Kestrelby food waste collection increased tourist visits",
+    "pages": 28,
+    "evidence_pages": 10
+  },
+  "iverholt-low-traffic-neighbourhoods": {
+    "entity": "Iverholt low-traffic neighbourhoods",
+    "split": "test",
+    "propositions": [
+      {
+        "lens": "safety",
+        "rubric": "people hurt on streets",
+        "o": "road injuries",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Iverholt low-traffic neighbourhoods reduced road injuries"
+      },
+      {
+        "lens": "air",
+        "rubric": "pollutants people breathe",
+        "o": "nitrogen dioxide levels",
+        "direction": "reduce",
+        "status": "supported",
+        "claim": "Iverholt low-traffic neighbourhoods reduced nitrogen dioxide levels"
+      },
+      {
+        "lens": "displacement",
+        "rubric": "vehicles on perimeter routes",
+        "o": "traffic on boundary roads",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Iverholt low-traffic neighbourhoods increased traffic on boundary roads"
+      },
+      {
+        "lens": "trade",
+        "rubric": "takings of small retailers",
+        "o": "trade at local shops",
+        "direction": "increase",
+        "status": "supported",
+        "claim": "Iverholt low-traffic neighbourhoods increased trade at local shops"
+      },
+      {
+        "lens": "emergency services",
+        "rubric": "ambulance and fire timings",
+        "o": "emergency response times",
+        "direction": "increase",
+        "status": "qualified",
+        "claim": "Iverholt low-traffic neighbourhoods increased emergency response times"
+      }
+    ],
+    "reversed_in_verify": 2,
+    "decoy": "Iverholt low-traffic neighbourhoods increased tourist visits",
+    "pages": 27,
+    "evidence_pages": 9
+  }
+}

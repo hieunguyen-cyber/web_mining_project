@@ -1,0 +1,1 @@
+Traffic on boundary roads rose roughly 9 percent after the Iverholt low-traffic neighbourhoods, per Community Research Trust. [E1] Road injuries fell 17.5 percent after the neighbourhoods began, per Records Laboratory. [E2] No listed evidence addresses emergency response times.

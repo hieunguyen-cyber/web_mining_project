@@ -1,0 +1,1 @@
+Emergency response times rose by roughly 33 percent after the Brindlewick low-traffic neighbourhoods began, according to the Survey Cooperative. [E1] Trade at local shops rose 34 percent following the neighbourhoods, according to the Community Newsletter. [E2] Each finding rests on a single source.

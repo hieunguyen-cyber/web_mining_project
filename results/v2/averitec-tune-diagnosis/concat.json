@@ -1,0 +1,48 @@
+{
+  "nli": "transformer/ad0fa4c28624616f/t1/p0.5",
+  "runs": "runs\\v2\\averitec-tune100-gold-v4-norules",
+  "policies": {
+    "ampwm": {
+      "system": 0.32,
+      "top1": 0.34,
+      "top3": 0.34,
+      "top5": 0.32,
+      "top8": 0.33
+    },
+    "confidence": {
+      "system": 0.43,
+      "top1": 0.35,
+      "top3": 0.33,
+      "top5": 0.36,
+      "top8": 0.34
+    },
+    "graphrag": {
+      "system": 0.42,
+      "top1": 0.33,
+      "top3": 0.34,
+      "top5": 0.4,
+      "top8": 0.33
+    },
+    "hybrid": {
+      "system": 0.42,
+      "top1": 0.33,
+      "top3": 0.34,
+      "top5": 0.37,
+      "top8": 0.32
+    },
+    "multiquery": {
+      "system": 0.41,
+      "top1": 0.35,
+      "top3": 0.4,
+      "top5": 0.39,
+      "top8": 0.36
+    },
+    "storm": {
+      "system": 0.41,
+      "top1": 0.36,
+      "top3": 0.38,
+      "top5": 0.38,
+      "top8": 0.29
+    }
+  }
+}

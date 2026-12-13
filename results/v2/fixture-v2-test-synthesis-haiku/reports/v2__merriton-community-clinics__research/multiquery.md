@@ -1,0 +1,1 @@
+Care access for uninsured residents got better after the Merriton community clinics, as the Northgate Institute and the Field Research Unit both report. [E1][E2] The Accounts Commission found that winter flu vaccinations did not increase. [E3] The listed evidence does not address clinic running costs.

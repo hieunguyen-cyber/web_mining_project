@@ -1,0 +1,1 @@
+The Northgate Institute reports that the Merriton community clinics led to better care access for uninsured residents. [E1] The Weekly Digest item says, citing the Survey Cooperative, that the clinics may have reduced patient waiting times, and it is qualified as possible. [E2] The listed evidence does not address clinic running costs.

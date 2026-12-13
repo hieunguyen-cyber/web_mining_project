@@ -1,0 +1,1 @@
+Late-night travel costs fell by 8 percent after the Lowenby night buses were introduced. [E1] A second item from the Metro Bulletin reports the same 8 percent drop, attributed to the Urban Observatory. [E2] The Northgate Institute reports that the buses improved on-time departures. [E3] Wheelchair access at night stops appears to have improved, but the sample was small. [E4]

@@ -1,0 +1,1 @@
+Patient waiting times dropped 30 percent after the Dovemere community clinics began. [E1] Winter flu vaccinations rose by 29 percent following the clinics. [E2] Emergency department visits fell by 13 percent. [E3] The listed evidence does not address care access for uninsured residents.

@@ -1,0 +1,1 @@
+Light pollution rose after the Corravale street lighting upgrade. [E1][E2] The two Community Research Trust items give different sizes, roughly 13.5% [E1] and 38 percent [E2]. The Applied Policy Lab says it is possible the upgrade increased evening footfall, a qualified finding. [E3]

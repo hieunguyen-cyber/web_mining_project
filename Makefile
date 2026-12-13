@@ -13,18 +13,13 @@ demo:
 	$(PYTHON) -m ampwm run --snapshot $(SNAP) --task $(TASKS) --id transit --config configs/default.json --out runs/demo
 
 evaluate:
-	$(PYTHON) -m ampwm evaluate --snapshot $(SNAP) --tasks $(TASKS) --gold $(GOLD) --config configs/default.json --out runs/experiment
+	$(PYTHON) scripts/tasks.py evaluate
 
 tune:
-	$(PYTHON) -m ampwm tune --snapshot $(SNAP) --tasks data/dev.tasks.json --gold $(GOLD) --grid configs/tuning-grid.json --out runs/tuning
+	$(PYTHON) scripts/tasks.py tune
 
 acceptance:
 	$(PYTHON) scripts/run_acceptance_demo.py
 
 check:
-	$(PYTHON) -m pip check
-	$(PYTHON) -m compileall -q ampwm scripts
-	$(PYTHON) -m pytest -q
-	$(RUFF) check ampwm scripts tests
-	$(RUFF) format --check ampwm scripts tests
-	$(PYTHON) scripts/run_acceptance_demo.py
+	$(PYTHON) scripts/tasks.py check

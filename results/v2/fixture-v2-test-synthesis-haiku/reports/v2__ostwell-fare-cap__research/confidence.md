@@ -1,0 +1,1 @@
+Car journeys into the centre fell by 26.5 percent after the Ostwell fare cap, attributed to the Survey Cooperative, so that statement is supported. [E1] No listed evidence addresses fare revenue or the travel of low-income households, so those statements are insufficient.

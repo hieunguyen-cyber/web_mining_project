@@ -1,5 +1,12 @@
 # Quy trình thực nghiệm
 
+> **Phiên bản.** Tài liệu này mô tả quy trình của bản 0.1 và tái lập các kết quả trong
+> `results/v1/`. Quy trình của bản 0.2 (fixture v2, tiền đăng ký, mô hình thần kinh,
+> FEVER bằng range read, kiểm chứng trích dẫn, phiếu chấm mù) nằm trong bảng
+> *Thực nghiệm* của [README](../README.md) và trong [PREREGISTRATION.md](PREREGISTRATION.md).
+> Các định nghĩa ngân sách và điều kiện so sánh dưới đây vẫn áp dụng cho bản 0.2, trừ
+> `repeats`: cấu hình tất định chạy một lần.
+
 ## Ngân sách và điều kiện so sánh
 
 Cấu hình chuẩn trong `configs/default.json` cho mỗi tác vụ tối đa 5 lượt tìm, 10 tài liệu, 2 kết quả mỗi lượt, 12.000 token ước lượng bằng tách khoảng trắng và 90 giây. Giá tìm và giá trang mặc định bằng 0 cho tra cứu snapshot cục bộ. Các phép đo tiền tệ là số ước lượng từ đơn giá cấu hình. Latency đo từ lúc bắt đầu vòng lặp đến lúc tổng hợp kết luận, gồm thời gian truy xuất và suy luận. Việc nạp checkpoint, xây chỉ mục dùng chung và ghi tệp được thực hiện bên ngoài đồng hồ này. Bộ điều khiển kiểm tra deadline giữa các thao tác. Một lần suy luận đang chạy có thể kết thúc sau deadline.

@@ -1,0 +1,5 @@
+There was a decrease in reported assaults at bus stops following the Saltmarsh End night buses. [E2][E1]
+The Saltmarsh End night buses cut commute times for shift workers. [E3][E4]
+Reported assaults at bus stops fell after the Saltmarsh End night buses was introduced. [E2][E1]
+The Saltmarsh End night buses reduced late-night travel costs. [E5]
+There was a decrease in commute times for shift workers following the Saltmarsh End night buses. [E3][E4]

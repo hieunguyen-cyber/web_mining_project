@@ -1,0 +1,1 @@
+Trade at local shops grew 17 percent after the Norbridge low-traffic neighbourhoods began, per Halden Policy Group. [E1] Road injuries fell 30 percent, per Northgate Institute. [E2] No listed evidence addresses emergency response times.

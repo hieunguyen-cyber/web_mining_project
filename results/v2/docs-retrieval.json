@@ -1,0 +1,209 @@
+{
+  "lsa": {
+    "model": "lsa-tfidf/2",
+    "passages": 531,
+    "hit_at_1": 0.4166666666666667,
+    "hit_at_5": 0.5833333333333334,
+    "mrr": 0.48890047659947655,
+    "rows": [
+      {
+        "query": "How can a cluster accommodate pods that won't fit?",
+        "anchor": "new nodes can be",
+        "rank": 1
+      },
+      {
+        "query": "What can stop provisioning even if more nodes are needed?",
+        "anchor": "provisioning limits",
+        "rank": 1
+      },
+      {
+        "query": "What happens to machines that are no longer used efficiently?",
+        "anchor": "consolidate the nodes",
+        "rank": 1
+      },
+      {
+        "query": "How often does the HPA control loop run by default?",
+        "anchor": "15 seconds",
+        "rank": 17
+      },
+      {
+        "query": "How does Kubernetes scale vertically?",
+        "anchor": "assigning more resources",
+        "rank": 89
+      },
+      {
+        "query": "How can we smooth out rapid changes in replica counts?",
+        "anchor": "stabilization window",
+        "rank": 4
+      },
+      {
+        "query": "What restricts simultaneous voluntary pod outages?",
+        "anchor": "a pdb limits",
+        "rank": 17
+      },
+      {
+        "query": "Which API should a cluster maintenance tool call to respect budgets?",
+        "anchor": "eviction api",
+        "rank": 1
+      },
+      {
+        "query": "What type of disruption results from unavoidable system failures?",
+        "anchor": "involuntary disruptions to an application",
+        "rank": 1
+      },
+      {
+        "query": "Does Python preserve the ordering of items tied on the sort key?",
+        "anchor": "original order",
+        "rank": 23
+      },
+      {
+        "query": "How many times does Python evaluate the sorting key per element?",
+        "anchor": "exactly once",
+        "rank": 9
+      },
+      {
+        "query": "How do I sort an iterable without modifying it in place?",
+        "anchor": "new sorted list",
+        "rank": 3
+      }
+    ]
+  },
+  "mini": {
+    "model": "hf-embed/82eee3a371814a97/mean-no-prefix",
+    "passages": 531,
+    "hit_at_1": 0.16666666666666666,
+    "hit_at_5": 0.5833333333333334,
+    "mrr": 0.3667261904761905,
+    "rows": [
+      {
+        "query": "How can a cluster accommodate pods that won't fit?",
+        "anchor": "new nodes can be",
+        "rank": 7
+      },
+      {
+        "query": "What can stop provisioning even if more nodes are needed?",
+        "anchor": "provisioning limits",
+        "rank": 2
+      },
+      {
+        "query": "What happens to machines that are no longer used efficiently?",
+        "anchor": "consolidate the nodes",
+        "rank": 7
+      },
+      {
+        "query": "How often does the HPA control loop run by default?",
+        "anchor": "15 seconds",
+        "rank": 2
+      },
+      {
+        "query": "How does Kubernetes scale vertically?",
+        "anchor": "assigning more resources",
+        "rank": 4
+      },
+      {
+        "query": "How can we smooth out rapid changes in replica counts?",
+        "anchor": "stabilization window",
+        "rank": 5
+      },
+      {
+        "query": "What restricts simultaneous voluntary pod outages?",
+        "anchor": "a pdb limits",
+        "rank": 25
+      },
+      {
+        "query": "Which API should a cluster maintenance tool call to respect budgets?",
+        "anchor": "eviction api",
+        "rank": 3
+      },
+      {
+        "query": "What type of disruption results from unavoidable system failures?",
+        "anchor": "involuntary disruptions to an application",
+        "rank": 1
+      },
+      {
+        "query": "Does Python preserve the ordering of items tied on the sort key?",
+        "anchor": "original order",
+        "rank": 8
+      },
+      {
+        "query": "How many times does Python evaluate the sorting key per element?",
+        "anchor": "exactly once",
+        "rank": 6
+      },
+      {
+        "query": "How do I sort an iterable without modifying it in place?",
+        "anchor": "new sorted list",
+        "rank": 1
+      }
+    ]
+  },
+  "mpnet": {
+    "model": "hf-embed/4b5ba40522d11bb6/mean-no-prefix",
+    "passages": 531,
+    "hit_at_1": 0.16666666666666666,
+    "hit_at_5": 0.75,
+    "mrr": 0.3773148148148148,
+    "rows": [
+      {
+        "query": "How can a cluster accommodate pods that won't fit?",
+        "anchor": "new nodes can be",
+        "rank": 2
+      },
+      {
+        "query": "What can stop provisioning even if more nodes are needed?",
+        "anchor": "provisioning limits",
+        "rank": 1
+      },
+      {
+        "query": "What happens to machines that are no longer used efficiently?",
+        "anchor": "consolidate the nodes",
+        "rank": 5
+      },
+      {
+        "query": "How often does the HPA control loop run by default?",
+        "anchor": "15 seconds",
+        "rank": 6
+      },
+      {
+        "query": "How does Kubernetes scale vertically?",
+        "anchor": "assigning more resources",
+        "rank": 5
+      },
+      {
+        "query": "How can we smooth out rapid changes in replica counts?",
+        "anchor": "stabilization window",
+        "rank": 2
+      },
+      {
+        "query": "What restricts simultaneous voluntary pod outages?",
+        "anchor": "a pdb limits",
+        "rank": 15
+      },
+      {
+        "query": "Which API should a cluster maintenance tool call to respect budgets?",
+        "anchor": "eviction api",
+        "rank": 5
+      },
+      {
+        "query": "What type of disruption results from unavoidable system failures?",
+        "anchor": "involuntary disruptions to an application",
+        "rank": 1
+      },
+      {
+        "query": "Does Python preserve the ordering of items tied on the sort key?",
+        "anchor": "original order",
+        "rank": 9
+      },
+      {
+        "query": "How many times does Python evaluate the sorting key per element?",
+        "anchor": "exactly once",
+        "rank": 3
+      },
+      {
+        "query": "How do I sort an iterable without modifying it in place?",
+        "anchor": "new sorted list",
+        "rank": 4
+      }
+    ]
+  }
+}

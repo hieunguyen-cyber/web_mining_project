@@ -1,0 +1,2 @@
+Three items report that family food spending fell by about 35.5 percent after the Quenby school meals programme began: the Statistics Bureau [E1], the Community Newsletter [E2], and the Morning Ledger [E3]. The Accounts Commission says the audit found no reduction in family food spending that could be attributed to the programme, which directly conflicts with those three reports. [E4] Pupil attendance grew by 23.5 percent. [E5]
+Gap: environmental perspectives have no listed evidence.

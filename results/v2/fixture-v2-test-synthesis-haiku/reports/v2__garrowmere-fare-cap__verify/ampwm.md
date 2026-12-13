@@ -1,0 +1,2 @@
+Car journeys into the centre fell by 24.5 percent after the Garrowmere fare cap, according to the Community Research Trust. [E1] Weekly travel spending fell, with the Survey Cooperative reporting a 23.5 percent cut [E2] and a separate 14 percent drop, [E3] so the two sizes differ. Travel by low-income households may have increased, but the Applied Policy Lab calls the evidence preliminary. [E4] The listed evidence does not address fare revenue or bus ridership.
+Gap: geographic, methodological

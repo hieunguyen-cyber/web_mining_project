@@ -1,0 +1,5 @@
+The Larkholm cool roofs led to better comfort in low-income housing. [E2][E1]
+After the Larkholm cool roofs began, heat-related hospital admissions dropped. [E3][E4]
+After the Larkholm cool roofs began, household energy bills dropped. [E5]
+The Larkholm cool roofs cut heat-related hospital admissions. [E4][E3]
+Roof repair requests appears to have risen after the Larkholm cool roofs began, but the sample was small. [E6]

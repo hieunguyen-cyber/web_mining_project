@@ -1,0 +1,1 @@
+Council electricity costs fell by 27.5 percent after the Ilsmoor street lighting upgrade, per Weekly Digest. [E1] Field Research Unit gives a roughly 27.5 percent cut, so the claim that costs increased is refuted. [E2] No listed evidence addresses bat activity, road collisions, evening footfall, tourist visits or light pollution.

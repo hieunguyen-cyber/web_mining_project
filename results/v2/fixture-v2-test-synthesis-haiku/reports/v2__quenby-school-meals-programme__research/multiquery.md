@@ -1,0 +1,1 @@
+Family food spending fell by 35.5 percent after the Quenby school meals programme, so that statement is supported. [E1] Pupil attendance rose, with one item saying 15 percent and another saying 23.5 percent, so that statement is supported although the size differs. [E2][E3] Child hunger appears to have fallen, but the sample was small, so that claim is qualified. [E4]

@@ -1,0 +1,1 @@
+Weekly travel spending appears to have fallen after the Varrington fare cap began, but the sample was small. [E1] A second item says it is possible that the fare cap reduced weekly travel spending. [E2] Both items are hedged, and the listed evidence does not establish a firm effect.

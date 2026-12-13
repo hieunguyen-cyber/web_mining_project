@@ -1,0 +1,1 @@
+Landfill waste fell by 33 percent after the Kestrelby food waste collection was introduced, according to the Community Newsletter. [E1] Rat sightings rose by 23.5 percent following the collection, according to the Records Laboratory. [E2] The two sources report different outcomes and do not conflict, since each measures a separate effect.

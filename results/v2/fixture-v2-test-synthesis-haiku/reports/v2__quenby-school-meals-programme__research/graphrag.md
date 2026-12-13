@@ -1,0 +1,1 @@
+The Applied Policy Lab reports that pupil attendance grew 23.5 percent after the Quenby school meals programme began [E1]. The Field Research Unit reports a 15 percent rise in pupil attendance after the programme was introduced [E2]. The two sources agree on the direction of change but differ in size. No evidence in this set addresses family food spending or food waste.

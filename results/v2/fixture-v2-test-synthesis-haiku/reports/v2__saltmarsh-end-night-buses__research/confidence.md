@@ -1,0 +1,1 @@
+The Community Research Trust reports that reported assaults at bus stops fell by 11.5 percent following the Saltmarsh End night buses. [E1] The Northgate Institute reports that the buses cut commute times for shift workers by roughly 14 percent. [E2] Each finding rests on a single listed item.

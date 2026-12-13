@@ -1,0 +1,1 @@
+Pupil attendance rose by roughly 8 percent after the Ashcombe school meals programme, per Evaluation Collective. [E1] This is the only listed item, so the figure has no corroboration and no contrary evidence is listed.

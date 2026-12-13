@@ -1,0 +1,5 @@
+Larkholm cool roofs reduced indoor summer temperatures. [E1]
+Larkholm cool roofs improved comfort in low-income housing. [E2]
+The Larkholm cool roofs improved comfort in low-income housing. [E2]
+Larkholm cool roofs reduced heat-related hospital admissions. [E3][E4]
+Roof repair requests appears to have risen after the Larkholm cool roofs began, but the sample was small. [E6]

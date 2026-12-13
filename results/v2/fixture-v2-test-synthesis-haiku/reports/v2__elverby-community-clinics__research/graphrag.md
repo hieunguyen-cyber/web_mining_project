@@ -1,0 +1,1 @@
+Metro Bulletin reports that users reported better care access for uninsured residents under the clinics. [E1] Two items report that clinic running costs rose by 10 percent after the clinics began. [E2][E3] The listed evidence does not address emergency department visits.

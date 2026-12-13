@@ -1,0 +1,1 @@
+Evening footfall grew 38.5 percent after the Greystow street lighting upgrade, per Evaluation Collective. [E1] Council electricity costs fell by roughly 20 percent, per Applied Policy Lab. [E2] No listed evidence addresses bat activity.

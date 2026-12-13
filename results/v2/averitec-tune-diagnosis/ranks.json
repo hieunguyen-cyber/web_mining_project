@@ -1,0 +1,810 @@
+{
+  "summary": {
+    "claims": 100,
+    "claims_with_gold_page_in_corpus": 63,
+    "best_gold_rank_fused": {
+      "top1": 4,
+      "top2": 5,
+      "top5": 11,
+      "top10": 25,
+      "top30": 42,
+      "top100": 50
+    },
+    "best_gold_rank_bm25": {
+      "top1": 3,
+      "top2": 6,
+      "top5": 11,
+      "top10": 20,
+      "top30": 42,
+      "top100": 49
+    },
+    "best_gold_rank_dense": {
+      "top1": 2,
+      "top2": 4,
+      "top5": 9,
+      "top10": 25,
+      "top30": 39,
+      "top100": 49
+    },
+    "entity_gate_keeps_a_gold_page": 51,
+    "both_gates_keep_a_gold_page": 48
+  },
+  "rows": [
+    {
+      "task": "averitec/train/3",
+      "names": [
+        "Biden"
+      ],
+      "rank_fused": 7,
+      "rank_bm25": 8,
+      "rank_dense": 8,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/12",
+      "names": [
+        "Donald Trump"
+      ],
+      "rank_fused": 11,
+      "rank_bm25": 19,
+      "rank_dense": 8,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/19",
+      "names": [
+        "Donald Trump"
+      ],
+      "rank_fused": 6,
+      "rank_bm25": 14,
+      "rank_dense": 5,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/29",
+      "names": [
+        "Kenya"
+      ],
+      "rank_fused": 53,
+      "rank_bm25": 21,
+      "rank_dense": 40,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/30",
+      "names": [
+        "There",
+        "Kenya"
+      ],
+      "rank_fused": 45,
+      "rank_bm25": 9,
+      "rank_dense": 58,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/33",
+      "names": [
+        "Kenyan"
+      ],
+      "rank_fused": 35,
+      "rank_bm25": 16,
+      "rank_dense": 67,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/60",
+      "names": [
+        "Democrats",
+        "US Pledge",
+        "Allegiance",
+        "God"
+      ],
+      "rank_fused": 6,
+      "rank_bm25": 1,
+      "rank_dense": 5,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/64",
+      "names": [
+        "Social Security",
+        "U",
+        "S"
+      ],
+      "rank_fused": 4,
+      "rank_bm25": 3,
+      "rank_dense": 5,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/103",
+      "names": [
+        "Late",
+        "Sushant Singh Rajput",
+        "Covid-19"
+      ],
+      "rank_fused": 3,
+      "rank_bm25": 1,
+      "rank_dense": 160,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/107",
+      "names": [
+        "United States Postal Service"
+      ],
+      "rank_fused": 3003,
+      "rank_bm25": 1990,
+      "rank_dense": 3001,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/139",
+      "names": [
+        "T",
+        "SARS-CoV-2"
+      ],
+      "rank_fused": 11,
+      "rank_bm25": 10,
+      "rank_dense": 15,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/141",
+      "names": [
+        "Australian"
+      ],
+      "rank_fused": 305,
+      "rank_bm25": 650,
+      "rank_dense": 261,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/156",
+      "names": [
+        "You",
+        "Covid-19"
+      ],
+      "rank_fused": 23,
+      "rank_bm25": 24,
+      "rank_dense": 156,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/216",
+      "names": [
+        "Reports",
+        "Nigerian",
+        "Zamfara"
+      ],
+      "rank_fused": 24,
+      "rank_bm25": 23,
+      "rank_dense": 13,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/255",
+      "names": [
+        "Sanitation"
+      ],
+      "rank_fused": 27,
+      "rank_bm25": 26,
+      "rank_dense": 18,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/268",
+      "names": [
+        "Man",
+        "R N Cooper Hospital",
+        "Mumbai"
+      ],
+      "rank_fused": 6,
+      "rank_bm25": 7,
+      "rank_dense": 8,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/273",
+      "names": [
+        "USA"
+      ],
+      "rank_fused": 446,
+      "rank_bm25": 2497,
+      "rank_dense": 86,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/287",
+      "names": [
+        "Joe Biden"
+      ],
+      "rank_fused": 4,
+      "rank_bm25": 5,
+      "rank_dense": 4,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/352",
+      "names": [
+        "Peter Navarro",
+        "Covid-19"
+      ],
+      "rank_fused": 75,
+      "rank_bm25": 62,
+      "rank_dense": 62,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/361",
+      "names": [
+        "Bubonic"
+      ],
+      "rank_fused": 9,
+      "rank_bm25": 15,
+      "rank_dense": 9,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/368",
+      "names": [
+        "PCR"
+      ],
+      "rank_fused": 15,
+      "rank_bm25": 25,
+      "rank_dense": 8,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/461",
+      "names": [
+        "Alex Jones",
+        "InfoWars",
+        "Covid-19"
+      ],
+      "rank_fused": 2954,
+      "rank_bm25": 2607,
+      "rank_dense": 2945,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/467",
+      "names": [
+        "A",
+        "COVID-19",
+        "June",
+        "India"
+      ],
+      "rank_fused": 15,
+      "rank_bm25": 14,
+      "rank_dense": 22,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/473",
+      "names": [
+        "In Nigeria"
+      ],
+      "rank_fused": 3009,
+      "rank_bm25": 2324,
+      "rank_dense": 3006,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/483",
+      "names": [
+        "PLA",
+        "Chinese",
+        "Galwan Valley"
+      ],
+      "rank_fused": 27,
+      "rank_bm25": 27,
+      "rank_dense": 17,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/486",
+      "names": [
+        "First Lady",
+        "US Melania Trump",
+        "I",
+        "India",
+        "Indian Army",
+        "Chinese PLA"
+      ],
+      "rank_fused": 1414,
+      "rank_bm25": 2518,
+      "rank_dense": 1107,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/497",
+      "names": [
+        "Pregnant",
+        "COVID-19"
+      ],
+      "rank_fused": 9,
+      "rank_bm25": 10,
+      "rank_dense": 6,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/499",
+      "names": [
+        "People",
+        "UK"
+      ],
+      "rank_fused": 14,
+      "rank_bm25": 6,
+      "rank_dense": 19,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/520",
+      "names": [
+        "President Donald Trump",
+        "MINORITY Actors",
+        "June",
+        "Tulsa",
+        "Oklahoma"
+      ],
+      "rank_fused": 22,
+      "rank_bm25": 20,
+      "rank_dense": 12,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/540",
+      "names": [
+        "Nigeria",
+        "GDP",
+        "Covid-19"
+      ],
+      "rank_fused": 8,
+      "rank_bm25": 11,
+      "rank_dense": 3,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/558",
+      "names": [
+        "Over",
+        "Irish"
+      ],
+      "rank_fused": 20,
+      "rank_bm25": 26,
+      "rank_dense": 8,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/566",
+      "names": [
+        "Vitamin B17"
+      ],
+      "rank_fused": 8,
+      "rank_bm25": 9,
+      "rank_dense": 18,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/570",
+      "names": [
+        "African Americans",
+        "Covid"
+      ],
+      "rank_fused": 5,
+      "rank_bm25": 16,
+      "rank_dense": 5,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/587",
+      "names": [
+        "A",
+        "CERT-in",
+        "Chinese"
+      ],
+      "rank_fused": 0,
+      "rank_bm25": 0,
+      "rank_dense": 2,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/644",
+      "names": [
+        "Derek Chauvin",
+        "Minneapolis",
+        "George Floyd"
+      ],
+      "rank_fused": 28,
+      "rank_bm25": 32,
+      "rank_dense": 13,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/645",
+      "names": [
+        "If"
+      ],
+      "rank_fused": 2,
+      "rank_bm25": 5,
+      "rank_dense": 0,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/660",
+      "names": [
+        "Two-thirds",
+        "Americans",
+        "Donald Trump"
+      ],
+      "rank_fused": 155,
+      "rank_bm25": 100,
+      "rank_dense": 514,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/669",
+      "names": [
+        "Influenza",
+        "MMRV",
+        "Varicella",
+        "Rotavirus",
+        "Zoster"
+      ],
+      "rank_fused": 0,
+      "rank_bm25": 1,
+      "rank_dense": 0,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/672",
+      "names": [
+        "COVID-19"
+      ],
+      "rank_fused": 433,
+      "rank_bm25": 539,
+      "rank_dense": 391,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/692",
+      "names": [
+        "Farm Bankruptcies",
+        "USA Increased",
+        "Trump",
+        "Unmitigated"
+      ],
+      "rank_fused": 5,
+      "rank_bm25": 4,
+      "rank_dense": 7,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/697",
+      "names": [
+        "Namibian Police",
+        "Sebastian Ndeitunga",
+        "Namibia"
+      ],
+      "rank_fused": 30,
+      "rank_bm25": 31,
+      "rank_dense": 31,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/701",
+      "names": [
+        "While California",
+        "Gavin",
+        "Newsom",
+        "Stevensville",
+        "MT"
+      ],
+      "rank_fused": 49,
+      "rank_bm25": 59,
+      "rank_dense": 35,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/713",
+      "names": [
+        "Florida"
+      ],
+      "rank_fused": 4,
+      "rank_bm25": 6,
+      "rank_dense": 5,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/721",
+      "names": [
+        "UK"
+      ],
+      "rank_fused": 0,
+      "rank_bm25": 0,
+      "rank_dense": 3,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/722",
+      "names": [
+        "Democratic",
+        "Joe Biden",
+        "Social Security"
+      ],
+      "rank_fused": 19,
+      "rank_bm25": 23,
+      "rank_dense": 24,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/728",
+      "names": [
+        "China",
+        "Nigeria"
+      ],
+      "rank_fused": 3022,
+      "rank_bm25": 1728,
+      "rank_dense": 3022,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/737",
+      "names": [
+        "Tourism",
+        "Kenya",
+        "GDP"
+      ],
+      "rank_fused": 14,
+      "rank_bm25": 17,
+      "rank_dense": 7,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/751",
+      "names": [
+        "Democrats"
+      ],
+      "rank_fused": 106,
+      "rank_bm25": 650,
+      "rank_dense": 178,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/770",
+      "names": [
+        "Half",
+        "UK"
+      ],
+      "rank_fused": 12,
+      "rank_bm25": 10,
+      "rank_dense": 13,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/795",
+      "names": [
+        "Top White House",
+        "Dr",
+        "Anthony Fauci",
+        "Clinton Foundation"
+      ],
+      "rank_fused": 5,
+      "rank_bm25": 3,
+      "rank_dense": 20,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/798",
+      "names": [
+        "Central"
+      ],
+      "rank_fused": 37,
+      "rank_bm25": 366,
+      "rank_dense": 11,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/827",
+      "names": [
+        "As",
+        "April",
+        "UK"
+      ],
+      "rank_fused": 1,
+      "rank_bm25": 3,
+      "rank_dense": 1,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/829",
+      "names": [
+        "A",
+        "United States",
+        "Islam"
+      ],
+      "rank_fused": 0,
+      "rank_bm25": 0,
+      "rank_dense": 3,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/833",
+      "names": [
+        "No Covid-19",
+        "United States"
+      ],
+      "rank_fused": 372,
+      "rank_bm25": 525,
+      "rank_dense": 513,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/841",
+      "names": [
+        "United Nations Economic Commission",
+        "Africa",
+        "Africa"
+      ],
+      "rank_fused": 337,
+      "rank_bm25": 1704,
+      "rank_dense": 135,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/905",
+      "names": [
+        "North Carolina"
+      ],
+      "rank_fused": 8,
+      "rank_bm25": 8,
+      "rank_dense": 5,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/939",
+      "names": [
+        "British",
+        "David Icke"
+      ],
+      "rank_fused": 23,
+      "rank_bm25": 20,
+      "rank_dense": 52,
+      "entity_gate_keeps_a_gold_page": false,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/950",
+      "names": [
+        "An NHS",
+        "PPE",
+        "BBC"
+      ],
+      "rank_fused": 4,
+      "rank_bm25": 4,
+      "rank_dense": 12,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/955",
+      "names": [
+        "Video",
+        "Hindu"
+      ],
+      "rank_fused": 209,
+      "rank_bm25": 784,
+      "rank_dense": 228,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": false
+    },
+    {
+      "task": "averitec/train/963",
+      "names": [
+        "Alcohol",
+        "Covid-19"
+      ],
+      "rank_fused": 6,
+      "rank_bm25": 10,
+      "rank_dense": 5,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/968",
+      "names": [
+        "A Madagascan",
+        "Covid-Organics",
+        "COVID-19"
+      ],
+      "rank_fused": 7,
+      "rank_bm25": 59,
+      "rank_dense": 1,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/972",
+      "names": [
+        "There",
+        "COVID-19",
+        "COVID-19",
+        "COVID-19"
+      ],
+      "rank_fused": 31,
+      "rank_bm25": 44,
+      "rank_dense": 57,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    },
+    {
+      "task": "averitec/train/996",
+      "names": [
+        "India",
+        "Coronavirus"
+      ],
+      "rank_fused": 28,
+      "rank_bm25": 37,
+      "rank_dense": 39,
+      "entity_gate_keeps_a_gold_page": true,
+      "both_gates_keep_a_gold_page": true
+    }
+  ]
+}

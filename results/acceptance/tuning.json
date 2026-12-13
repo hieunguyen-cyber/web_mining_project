@@ -7,7 +7,7 @@
         "conflict_weight": 1.2,
         "min_gain": 0.12
       },
-      "objective": 1.0
+      "objective": 0.7333333333333333
     },
     {
       "parameters": {
@@ -16,7 +16,7 @@
         "conflict_weight": 0.9,
         "min_gain": 0.18
       },
-      "objective": 1.0
+      "objective": 0.7333333333333333
     },
     {
       "parameters": {
@@ -25,7 +25,7 @@
         "conflict_weight": 0.8,
         "min_gain": 0.2
       },
-      "objective": 0.6666666666666666
+      "objective": 0.7333333333333333
     }
   ],
   "selected": {
@@ -33,5 +33,6 @@
     "independence_weight": 0.8,
     "conflict_weight": 1.2,
     "min_gain": 0.12
-  }
+  },
+  "ties": 3
 }

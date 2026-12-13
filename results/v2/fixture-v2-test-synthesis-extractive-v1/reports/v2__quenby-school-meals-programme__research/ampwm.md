@@ -1,0 +1,5 @@
+The Quenby school meals programme reduced family food spending by 35.5 percent. [E1] However, The audit found no reduction in family food spending that could be attributed to the Quenby school meals programme. [E2]
+Pupil attendance rose after the Quenby school meals programme was introduced. [E3][E4]
+After the Quenby school meals programme began, pupil attendance grew. [E3][E4]
+The Quenby school meals programme reduced family food spending by 35.5 percent. [E1]
+There was a increase in food waste in schools following the Quenby school meals programme. [E5]

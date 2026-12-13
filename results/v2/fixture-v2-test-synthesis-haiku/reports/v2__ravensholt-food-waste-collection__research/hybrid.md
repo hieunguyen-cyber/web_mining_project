@@ -1,0 +1,1 @@
+Council disposal costs fell by 32.5 percent after the Ravensholt food waste collection, so that statement is supported. [E1] Rat sightings rose by 34.5 percent after the collection, so that statement is supported. [E2] No listed evidence addresses landfill waste, so the insufficient label on that statement stands.

@@ -1,0 +1,2 @@
+The Applied Policy Lab reports that council electricity costs were cut by roughly 20 percent [E1]. The Public Evidence Centre reports that night-time road collisions fell by 29 percent [E2], and the Morning Ledger reports a 30.5 percent drop [E3], so both sources contradict an increase. The Northgate Institute reports that light pollution rose by 21.5 percent [E4]. No evidence in this set addresses tourist visits, evening footfall or bat activity.
+Gap: geographic, methodological, stakeholder and temporal perspectives have no evidence.

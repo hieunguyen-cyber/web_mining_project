@@ -1,0 +1,2 @@
+Methane emissions from waste fell by 29 percent according to the Community Research Trust, [E1] and a second item from the same source reports a 23.5 percent decrease. [E2] The two magnitudes differ but agree in direction. Council disposal costs fell by 17 percent. [E3] The Community Newsletter says it is possible that household recycling participation increased. [E4] The listed evidence does not address landfill waste, rat sightings or tourist visits.
+Gap: closed-consultation, geographic, methodological perspectives have no listed evidence.

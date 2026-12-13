@@ -1,0 +1,1 @@
+The Corravale street lighting upgrade raised light pollution by roughly 13.5 percent, according to the Community Research Trust. [E1] This is the only listed evidence, from a single source, so no other effects of the upgrade can be assessed from it.

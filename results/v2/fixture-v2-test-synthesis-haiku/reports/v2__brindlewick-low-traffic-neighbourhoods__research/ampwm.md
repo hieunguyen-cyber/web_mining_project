@@ -1,0 +1,1 @@
+The Survey Cooperative reports that emergency response times rose by roughly 33 percent in Brindlewick. [E1] The Watchdog Trust qualifies its finding: an audit found no increase in trade at local shops that could be attributed to the neighbourhoods. [E2]

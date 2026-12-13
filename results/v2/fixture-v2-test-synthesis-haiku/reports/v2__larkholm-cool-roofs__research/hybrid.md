@@ -1,0 +1,1 @@
+Heat-related hospital admissions were cut by roughly 12 percent after the Larkholm cool roofs, according to the Civic Data Office. [E1] Comfort in low-income housing improved, as the Evaluation Collective and the Evening Courier both report. [E2][E3] Indoor summer temperatures were cut by roughly 30 percent, according to the Halden Policy Group. [E4]

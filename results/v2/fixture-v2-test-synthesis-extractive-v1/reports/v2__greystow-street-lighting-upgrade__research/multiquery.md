@@ -1,0 +1,5 @@
+After the Greystow street lighting upgrade began, evening footfall grew. [E1]
+The Greystow street lighting upgrade increased light pollution. [E2]
+The Greystow street lighting upgrade reduced night-time road collisions. [E3][E4]
+According to the Applied Policy Lab, the Greystow street lighting upgrade reduced council electricity costs. [E5]
+After the Greystow street lighting upgrade began, night-time road collisions dropped. [E4][E3]

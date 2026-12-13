@@ -1,0 +1,1 @@
+Bat activity fell by 11 percent after the Ilsmoor street lighting upgrade was introduced, according to the Evening Courier. [E1] No other listed evidence reports on bat activity or on any other effect of the upgrade, so the finding rests on a single source.

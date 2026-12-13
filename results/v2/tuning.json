@@ -1,0 +1,110 @@
+{
+  "trials": [
+    {
+      "parameters": {
+        "coverage_weight": 1.0,
+        "independence_weight": 0.4,
+        "conflict_weight": 0.6
+      },
+      "objective": 0.6548611111111111
+    },
+    {
+      "parameters": {
+        "coverage_weight": 1.0,
+        "independence_weight": 0.4,
+        "conflict_weight": 1.2
+      },
+      "objective": 0.6840277777777778
+    },
+    {
+      "parameters": {
+        "coverage_weight": 1.0,
+        "independence_weight": 0.8,
+        "conflict_weight": 0.6
+      },
+      "objective": 0.6663194444444445
+    },
+    {
+      "parameters": {
+        "coverage_weight": 1.0,
+        "independence_weight": 0.8,
+        "conflict_weight": 1.2
+      },
+      "objective": 0.6763888888888889
+    },
+    {
+      "parameters": {
+        "coverage_weight": 1.5,
+        "independence_weight": 0.4,
+        "conflict_weight": 0.6
+      },
+      "objective": 0.6583333333333333
+    },
+    {
+      "parameters": {
+        "coverage_weight": 1.5,
+        "independence_weight": 0.4,
+        "conflict_weight": 1.2
+      },
+      "objective": 0.6767361111111111
+    },
+    {
+      "parameters": {
+        "coverage_weight": 1.5,
+        "independence_weight": 0.8,
+        "conflict_weight": 0.6
+      },
+      "objective": 0.6631944444444444
+    },
+    {
+      "parameters": {
+        "coverage_weight": 1.5,
+        "independence_weight": 0.8,
+        "conflict_weight": 1.2
+      },
+      "objective": 0.6763888888888889
+    },
+    {
+      "parameters": {
+        "coverage_weight": 2.0,
+        "independence_weight": 0.4,
+        "conflict_weight": 0.6
+      },
+      "objective": 0.6541666666666667
+    },
+    {
+      "parameters": {
+        "coverage_weight": 2.0,
+        "independence_weight": 0.4,
+        "conflict_weight": 1.2
+      },
+      "objective": 0.6767361111111111
+    },
+    {
+      "parameters": {
+        "coverage_weight": 2.0,
+        "independence_weight": 0.8,
+        "conflict_weight": 0.6
+      },
+      "objective": 0.6715277777777778
+    },
+    {
+      "parameters": {
+        "coverage_weight": 2.0,
+        "independence_weight": 0.8,
+        "conflict_weight": 1.2
+      },
+      "objective": 0.6836805555555556
+    }
+  ],
+  "selected": {
+    "coverage_weight": 1.0,
+    "independence_weight": 0.4,
+    "conflict_weight": 1.2
+  },
+  "ties": 1,
+  "embedder": "hf-embed/1965a9f8126873bd",
+  "nli": "transformer/f4198e21605d1c5b/t1/p0.5",
+  "tasks": 24,
+  "split": "dev"
+}

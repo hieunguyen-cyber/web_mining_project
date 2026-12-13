@@ -1,0 +1,1 @@
+Trade at local shops grew 17 percent after the Norbridge low-traffic neighbourhoods began, according to the Halden Policy Group. [E1] Nitrogen dioxide levels were cut by roughly 35 percent, according to the Applied Policy Lab. [E2] The listed evidence does not address emergency response times.

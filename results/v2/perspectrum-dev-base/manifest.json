@@ -1,0 +1,28 @@
+{
+  "source": "https://raw.githubusercontent.com/CogComp/perspectrum/b42c27b85f20f2a35c0a0895698fa242ccf160ab/data/dataset/",
+  "commit": "b42c27b85f20f2a35c0a0895698fa242ccf160ab",
+  "license": "CC BY-SA 4.0 (see license.txt in the source)",
+  "split": "dev",
+  "min_clusters": 2,
+  "claims": 114,
+  "clusters": 794,
+  "gold_status": {
+    "disputed": 98,
+    "refuted": 7,
+    "supported": 9
+  },
+  "pages": 1168,
+  "file_sha256": {
+    "perspectrum_with_answers_v1.0.json": "39d0391d26ebe21efb1cc3162abcc3c4212d2eadfb07514129c3015d6f6ae1f1",
+    "perspective_pool_v1.0.json": "d4d4e78c4777ea971d26546a8819aa9e02c5a68ffff45e10b40ca0cb91b43ae4",
+    "evidence_pool_v1.0.json": "752408354a69277fb245a2c1ca9039a4a8835ad5550d8c43ffa7072fcad7a429",
+    "dataset_split_v1.0.json": "5ba5296f6e5956c44a2fd014b15a3f7c10b9a253451162932acaf217f20cd7da",
+    "license.txt": "e74cf0a67a45f86f07464dbd5cb1333bea2e24bfcb4551044c5e3943a4bd04aa"
+  },
+  "sha256": {
+    "snapshot.json": "fe8ead0c240b492ec2e52106631262c2f91b4826b140d33b3343b559ce72fbc0",
+    "tasks.json": "fc8cdeaca892c43cb99b168f74ba4423483f7e871226bfe6a01b0fcb5e5a9648",
+    "gold.json": "909dbe5f350451d6aab3b7623ee7062e21fd6863950c0c6cfe424d492469300a",
+    "rubric.json": "4fde1b2df5582e834b649ed4c91e2fad030a278320a7a3f0c1c85b56f010cae5"
+  }
+}

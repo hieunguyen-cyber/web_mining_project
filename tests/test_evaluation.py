@@ -29,11 +29,17 @@ def test_gold_is_independent_and_precision_is_exact(index, task):
     bad = deepcopy(result)
     for st in bad["statements"]:
         for e in st["citations"]:
-            e["start"] += 1
+            e["end"] += 1  # the cited span now runs past the gold span
     wrong = score(bad, g)["metrics"]
     assert wrong["citation_precision"] == 0 and wrong["audit_completeness"] == 0
-    assert wrong["unsupported_claim_rate"] == 1
+    # A one-character segmentation shift is not a stance error under soft matching.
+    assert wrong["citation_precision_soft"] == good["citation_precision_soft"]
     assert good["citation_precision"] > wrong["citation_precision"]
+    moved = deepcopy(result)
+    for st in moved["statements"]:
+        for e in st["citations"]:
+            e["canonical"] = e["url"] = "https://elsewhere.example/other"
+    assert score(moved, g)["metrics"]["unsupported_claim_rate"] == 1
     empty = score(result, {})
     assert (
         empty["metrics"]["aspect_coverage"] is None
@@ -49,7 +55,9 @@ def test_no_credit_for_wrong_passage_offsets(index, task):
     assert score(result, gold)["metrics"]["recall_at_k"] == 0
 
 
-def test_supported_summary_is_flagged_when_gold_contains_a_real_refutation(index, task):
+def test_supported_summary_is_one_sided_when_gold_contains_a_real_refutation(
+    index, task
+):
     result = run(task, index)
     first = next(row for row in result["statements"] if row["status"] == "supported")
     edges = [
@@ -73,7 +81,9 @@ def test_supported_summary_is_flagged_when_gold_contains_a_real_refutation(index
         }
     )
     metrics = score(result, {"edges": edges})["metrics"]
-    assert metrics["unsupported_claim_rate"] > 0
+    # m2: the omission is one-sidedness, not a lack of support for what was cited.
+    assert metrics["one_sided_rate"] > 0
+    assert metrics["unsupported_claim_rate"] == 0
 
 
 def test_true_budget_matching_and_paired_unit(index, task):
@@ -89,7 +99,7 @@ def test_true_budget_matching_and_paired_unit(index, task):
         repeats=2,
         save_run=lambda t, v, r, out: seen.append(out),
     )
-    assert len(ev["rows"]) == 2 * 2 * 13
+    assert len(ev["rows"]) == 2 * 2 * len(VARIANTS) == 2 * 2 * 15
     assert all(
         s["budget"] == asdict(b)
         and s["snapshot"] == index.snapshot.version
@@ -97,6 +107,8 @@ def test_true_budget_matching_and_paired_unit(index, task):
         for s in seen
     )
     assert ev["paired_bootstrap"]["hybrid"]["search_calls"]["n_tasks"] == 2
+    assert "p_holm" in ev["paired_bootstrap"]["hybrid"]["search_calls"]
+    assert {s["oracle_perspectives"] for s in seen} == {False, True}
     assert paired_ci([0, 0])["ci95"] == [0, 0]
     with pytest.raises(ValueError, match="unique"):
         evaluate([task, task], {}, index, b)
@@ -248,10 +260,9 @@ def test_cli_run_and_replay_files(tmp_path):
     )
     result = read(out / "run.json")
     assert result["statements"] and result["resources"]["pages_fetched"] > 0
-    assert (
-        result["statements"][0]["citations"][0]["url"]
-        in (out / "report.md").read_text()
-    )
+    assert result["statements"][0]["citations"][0]["url"] in (
+        out / "report.md"
+    ).read_text(encoding="utf-8")
     with pytest.raises(SystemExit) as exc:
         main(
             [
