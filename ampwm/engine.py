@@ -66,6 +66,10 @@ class Budget:
     study_bonus: float = 0.0
     review_bonus: float = 0.0
     effect_matching: bool = False
+    # 0 keeps the raw retrieval score (v0.2-v0.4 runs replay unchanged). Above 0,
+    # the score is min-max scaled within the hit list and multiplied by this weight,
+    # so it lives on the same 0-1 scale as the bonus and penalty terms below.
+    relevance_weight: float = 0.0
     # Shared graph and planner thresholds.
     top_m: int = 8
     min_relevance: float = 0.0
@@ -321,8 +325,18 @@ def select(hits, system, disabled, graph, b, action, k, encode, prior=None):
     # Snippets that state a finding are more likely to hold evidence than ones that
     # only mention the topic (meeting notes, announcements).
     findings = [is_finding(h.snippet) for h in hits]
+    relevance = [h.score for h in hits]
+    if b.relevance_weight:
+        # Retrieval scores in one hit list span only a few hundredths of cosine;
+        # unscaled, the bonuses below decide the order on their own.
+        low, high = min(relevance), max(relevance)
+        span = high - low
+        relevance = [
+            b.relevance_weight * ((r - low) / span if span > 0 else 1.0)
+            for r in relevance
+        ]
     utility = [
-        h.score
+        relevance[i]
         + b.gap_bonus * max(0.0, float(gap[i]))
         + b.source_bonus * (h.page.publisher.strip().casefold() not in known)
         - b.duplicate_penalty * max(0.0, float(duplicate[i]))

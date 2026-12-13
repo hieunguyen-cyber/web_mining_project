@@ -237,7 +237,13 @@ def test_soft_metrics_and_statistics():
         ]
     }
     m = score(result, gold)["metrics"]
+    # The cited span [0, 20) lies inside the gold span [0, 22): a strict match (m2).
+    assert m["citation_precision"] == 1 and m["citation_precision_soft"] == 1
+    wider = dict(gold, edges=[dict(gold["edges"][0], end=18)])
+    m = score(result, wider)["metrics"]
+    # [0, 20) is not inside [0, 18): soft (IoU 0.9) but not strict.
     assert m["citation_precision"] == 0 and m["citation_precision_soft"] == 1
+    m = score(result, gold)["metrics"]
     assert m["grounded_accuracy"] == 1 and m["unsupported_claim_rate"] == 0
     assert holm({"a": 0.01, "b": 0.04, "c": 0.03}) == pytest.approx(
         {"a": 0.03, "c": 0.06, "b": 0.06}

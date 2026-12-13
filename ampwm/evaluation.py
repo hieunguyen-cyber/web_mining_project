@@ -9,14 +9,14 @@ stance errors.
 import hashlib
 import itertools
 import random
-from collections import Counter, defaultdict
+from collections import defaultdict
 from dataclasses import asdict, replace
 from itertools import combinations
 from statistics import mean
 
 import numpy as np
 
-from .common import url_key
+from .common import overlap, url_key
 from .engine import SYSTEMS, run
 from .similarity import span_match
 
@@ -74,6 +74,41 @@ def _derived_status(stances):
     return "insufficient"
 
 
+def _strict(pred, gold_rows):
+    """Gold rows whose span contains the predicted span (same claim, URL, stance)."""
+    url = url_key(pred["url"])
+    return [
+        n
+        for n, g in enumerate(gold_rows)
+        if url_key(g["url"]) == url
+        and _norm(g["claim"]) == _norm(pred["claim"])
+        and g.get("stance") == pred["stance"]
+        and (
+            g.get("start") is None
+            or (g["start"] <= pred["start"] and pred["end"] <= g["end"])
+        )
+    ]
+
+
+def map_claim(text, gold_claims):
+    """The gold claim a statement is about: the same normalised text, else the gold
+    claim with the highest content-term Jaccard (ties by text), else None."""
+    claim = _norm(text)
+    if claim in gold_claims:
+        return claim
+    scored = [(overlap(g, claim), g) for g in gold_claims]
+    best = min(scored, key=lambda x: (-x[0], x[1]), default=(0, None))
+    return best[1] if best[0] > 0 else None
+
+
+def balanced(pairs, value):
+    """Mean over gold classes of the mean of ``value(pair)`` within each class."""
+    by = defaultdict(list)
+    for pair in pairs:
+        by[pair[1]].append(value(pair))
+    return mean(mean(v) for v in by.values()) if by else None
+
+
 def _soft(pred, gold_rows, *, claim=True, stance=True):
     """Gold rows matched by a predicted citation under the soft rule."""
     url = url_key(pred["url"])
@@ -92,7 +127,9 @@ def _soft(pred, gold_rows, *, claim=True, stance=True):
     return hits
 
 
-def score(result, gold, k=10):
+def score(result, gold, k=10, pages=None):
+    """Score one run. ``pages`` (canonical URL -> text), when given, is the snapshot
+    the citation offsets are audited against."""
     graph = result["graph"]
     nodes = {n["id"]: n for n in graph["nodes"]}
     docs = {
@@ -126,44 +163,45 @@ def score(result, gold, k=10):
     if "verdict" in gold and len(result["statements"]) == 1:
         only = _norm(result["statements"][0]["claim"])
         gold_status.setdefault(only, STATUS.get(str(gold["verdict"]).lower()))
-    predicted, predicted_soft = set(), set()
+    predicted = set()
     citations = []
     audited, count = 0, 0
-    unsupported, assertions = 0, 0
+    unsupported, one_sided, assertions = 0, 0, 0
     status_hits, grounded, labeled_claims, abstained, answerable = 0, 0, 0, 0, 0
+    status_pairs = []
     errors = []
-    # Open research: the system words its own claims, so a statement is mapped to the
-    # gold proposition whose evidence passages its citations hit most often.
-    agnostic = bool(gold.get("claim_agnostic"))
-    mapped = []
+    # A statement is scored against the gold claim it is about, chosen from its text
+    # alone (never from the citations being scored); see map_claim.
+    gold_claims = sorted(set(gold_status) | set(expected_stances))
     for s in result["statements"]:
         hits = set()
-        rows = [dict(c, claim=s["claim"], url=c["canonical"]) for c in s["citations"]]
-        claim = _norm(s["claim"])
-        if agnostic:
-            votes = Counter(
-                _norm(edges[n]["claim"])
-                for row in rows
-                for n in _soft(row, edges, claim=False, stance=False)
-            )
-            claim = min(votes, key=lambda c: (-votes[c], c)) if votes else None
-        mapped.append(claim)
+        claim = map_claim(s["claim"], gold_claims)
+        rows = [
+            dict(c, claim=claim or s["claim"], url=c["canonical"])
+            for c in s["citations"]
+        ]
         for row, citation in zip(rows, s["citations"]):
             citations.append(row)
-            key = identity(row)
-            predicted.add(key)
-            for n in _soft(row, edges, claim=not agnostic):
-                if agnostic and _norm(edges[n]["claim"]) != claim:
-                    continue
-                predicted_soft.add(n)
+            predicted.add(identity(row))
+            for n in _soft(row, edges):
                 hits.add(edges[n]["stance"])
             count += 1
-            node = nodes.get(citation["passage"], {})
+            if pages is not None:
+                text = pages.get(url_key(citation["canonical"]))
+                ok = (
+                    text is not None
+                    and text[citation["start"] : citation["end"]] == citation["quote"]
+                )
+            else:
+                node = nodes.get(citation["passage"], {})
+                ok = (
+                    node.get("text") == citation["quote"]
+                    and node.get("document") == citation["document"]
+                    and node.get("start") == citation["start"]
+                    and node.get("end") == citation["end"]
+                )
             audited += int(
-                node.get("text") == citation["quote"]
-                and node.get("document") == citation["document"]
-                and node.get("start") == citation["start"]
-                and node.get("end") == citation["end"]
+                ok
                 and bool(
                     citation["method"]
                     and citation["timestamp"]
@@ -177,13 +215,13 @@ def score(result, gold, k=10):
             "supported": {"supports"},
             "insufficient": set(),
         }[s["status"]]
-        if s["status"] != "insufficient" and not (agnostic and claim is None):
+        if s["status"] != "insufficient" and claim is not None:
             assertions += 1
-            stances = expected_stances[claim]
-            omitted = (s["status"] == "supported" and "refutes" in stances) or (
+            stances = expected_stances.get(claim, set())
+            one_sided += (s["status"] == "supported" and "refutes" in stances) or (
                 s["status"] == "refuted" and "supports" in stances
             )
-            if labeled and (not needed <= hits or omitted):
+            if labeled and not needed <= hits:
                 unsupported += 1
                 errors.append(
                     {"category": "unsupported assessment", "claim": s["claim"]}
@@ -196,8 +234,9 @@ def score(result, gold, k=10):
             if truth != "insufficient":
                 answerable += 1
                 abstained += s["status"] == "insufficient"
-            if correct and (not labeled or needed <= hits):
-                grounded += 1
+            is_grounded = correct and (not labeled or needed <= hits)
+            grounded += is_grounded
+            status_pairs.append([s["status"], truth, bool(is_grounded)])
             if not correct:
                 errors.append(
                     {
@@ -233,13 +272,21 @@ def score(result, gold, k=10):
     origins = {url_key(url): group for url, group in gold.get("origins", {}).items()}
     known = {origins[key[0]] for key in all_evidence if key[0] in origins}
     found_origins = {origins[key[0]] for key in found if key[0] in origins}
-    perspective_recalls, perspective_strict = {}, {}
+    perspective_recalls, perspective_strict, perspective_stance = {}, {}, {}
+    # A citation carries a gold stance when some gold edge at its location agrees.
+    stance_ok = [bool(_soft(c, edges, claim=False)) for c in citations]
     for lens, rubric in gold.get("perspectives", {}).items():
         covered = [
             any(_soft(c, [r], claim=False, stance=False) for c in citations)
             for r in rubric
         ]
         perspective_recalls[lens] = ratio(sum(covered), len(rubric))
+        if labeled and rubric:
+            perspective_stance[lens] = any(
+                ok and _soft(c, [r], claim=False, stance=False)
+                for c, ok in zip(citations, stance_ok)
+                for r in rubric
+            )
         if all("claim" in r and "stance" in r for r in rubric):
             criteria = {identity(r) for r in rubric}
             perspective_strict[lens] = ratio(len(criteria & predicted), len(criteria))
@@ -253,24 +300,19 @@ def score(result, gold, k=10):
     ]
     valid_strict = [v for v in perspective_strict.values() if v is not None]
 
-    def stance_only(keys):
-        return {i for i in keys if i[-1] in {"supports", "refutes"}}
-
-    p, t = stance_only(predicted), stance_only(expected)
-    soft_pred = [c for c in citations if c["stance"] in {"supports", "refutes"}]
-    soft_tp_pred = sum(1 for c in soft_pred if _soft(c, edges, claim=not agnostic))
+    sr_pred = [c for c in citations if c["stance"] in {"supports", "refutes"}]
     gold_sr = [n for n, e in enumerate(edges) if e["stance"] in {"supports", "refutes"}]
-    soft_tp_gold = len(
-        {n for c in soft_pred for n in _soft(c, edges, claim=not agnostic)}
-        & set(gold_sr)
-    )
-    soft_precision = ratio(soft_tp_pred, len(soft_pred))
-    soft_recall = ratio(soft_tp_gold, len(gold_sr))
-    soft_f1 = (
-        2 * soft_precision * soft_recall / (soft_precision + soft_recall)
-        if soft_precision and soft_recall
-        else (0.0 if labeled and (soft_pred or gold_sr) else None)
-    )
+
+    def edge_f1(match):
+        tp_pred = sum(1 for c in sr_pred if match(c, edges))
+        tp_gold = len({n for c in sr_pred for n in match(c, edges)} & set(gold_sr))
+        precision = ratio(tp_pred, len(sr_pred))
+        recall = ratio(tp_gold, len(gold_sr))
+        if precision and recall:
+            return 2 * precision * recall / (precision + recall)
+        return 0.0 if labeled and (sr_pred or gold_sr) else None
+
+    soft_f1, strict_f1 = edge_f1(_soft), edge_f1(_strict)
     # Provenance: clustering quality over retrieved, labelled pages.
     labelled = [d for d in result["retrieved"] if docs.get(d) in origins]
     clusters = graph["clusters"]
@@ -399,20 +441,25 @@ def score(result, gold, k=10):
             "aspect_coverage_strict": ratio(
                 sum(r > 0 for r in valid_strict), len(valid_strict)
             ),
-            "citation_precision": ratio(len(predicted & expected), len(predicted))
-            if labeled
-            else None,
-            "citation_precision_soft": ratio(
-                sum(1 for c in citations if _soft(c, edges, claim=not agnostic)),
-                len(citations),
+            "aspect_coverage_stance": ratio(
+                sum(perspective_stance.values()), len(perspective_stance)
+            ),
+            "citation_precision": ratio(
+                sum(1 for c in citations if _strict(c, edges)), len(citations)
             )
             if labeled
             else None,
-            "stance_f1": ratio(2 * len(p & t), len(p) + len(t)) if labeled else None,
+            "citation_precision_soft": ratio(
+                sum(1 for c in citations if _soft(c, edges)), len(citations)
+            )
+            if labeled
+            else None,
+            "stance_f1": strict_f1 if labeled else None,
             "stance_f1_soft": soft_f1 if labeled else None,
             "unsupported_claim_rate": ratio(unsupported, assertions)
             if labeled
             else None,
+            "one_sided_rate": ratio(one_sided, assertions) if labeled else None,
             "false_corroboration_rate": ratio(fc, fc_n),
             "cluster_pair_accuracy": ratio(accuracy, pair_total),
             "cluster_pair_precision": pp,
@@ -422,6 +469,7 @@ def score(result, gold, k=10):
             **result["resources"],
         },
         "labels": {"verdict": [verdict, expected_verdict]} if expected_verdict else {},
+        "statuses": status_pairs,
         "per_perspective": perspective_recalls,
         "errors": errors,
     }
@@ -531,6 +579,81 @@ def evaluate(
                 rows.append(
                     dict(task=task["id"], variant=name, repeat=repeat, **scored)
                 )
+    first = rows[0] if rows else None
+    return {
+        "snapshot": index.snapshot.version,
+        "model": getattr(nli, "version", "lexical-nli-en/2"),
+        "generator": "extractive-v2",
+        "retriever": getattr(index, "version", "unknown"),
+        "budget": asdict(budget),
+        "k": k,
+        "repeats": repeats,
+        "variants": {
+            v: dict(VARIANTS[v], disabled=list(VARIANTS[v]["disabled"]))
+            for v in variants
+        },
+        **summarize(rows, variants, golds),
+        "n_tasks": len(tasks),
+        "rows": rows if first else [],
+    }
+
+
+POOLED = {
+    "status_balanced_accuracy": lambda pairs: balanced(pairs, lambda p: p[0] == p[1]),
+    "grounded_balanced_accuracy": lambda pairs: balanced(pairs, lambda p: p[2]),
+    "status_macro_f1": lambda pairs: macro_f1([(p[0], p[1]) for p in pairs]),
+}
+
+
+def pooled_ci(by_task_a, by_task_b, metric, seed=17, draws=2000):
+    """Paired task bootstrap of a metric pooled over statements (A minus B)."""
+    tasks = sorted(by_task_a.keys() & by_task_b.keys())
+    if not tasks:
+        return None
+
+    def value(by, chosen):
+        return metric([p for t in chosen for p in by[t]])
+
+    observed_a, observed_b = value(by_task_a, tasks), value(by_task_b, tasks)
+    if observed_a is None or observed_b is None:
+        return None
+    rng = random.Random(seed)
+    samples = []
+    for _ in range(draws):
+        chosen = rng.choices(tasks, k=len(tasks))
+        a, b = value(by_task_a, chosen), value(by_task_b, chosen)
+        if a is not None and b is not None:
+            samples.append(a - b)
+    below = sum(s <= 0 for s in samples) / len(samples)
+    above = sum(s >= 0 for s in samples) / len(samples)
+    return {
+        "n_tasks": len(tasks),
+        "difference": observed_a - observed_b,
+        "ci95": np.percentile(samples, [2.5, 97.5]).tolist(),
+        "p_value": min(1.0, 2 * min(below, above)),
+    }
+
+
+def majority_reference(golds, task_ids):
+    """Scores of always answering the most frequent gold status."""
+    truths = [
+        STATUS.get(str(s).lower(), s)
+        for t in task_ids
+        for s in golds.get(t, {}).get("claims", {}).values()
+    ]
+    if not truths:
+        return None
+    top = max(sorted(set(truths)), key=truths.count)
+    pairs = [(top, g, False) for g in truths]
+    return {
+        "majority_status": top,
+        "status_accuracy": mean(p[0] == p[1] for p in pairs),
+        **{m: f(pairs) for m, f in POOLED.items() if m != "grounded_balanced_accuracy"},
+    }
+
+
+def summarize(rows, variants, golds=None):
+    """Summaries, paired comparisons and success targets for scored rows."""
     grouped = aggregate(rows)
     summary = {
         v: {m: mean(vals.values()) for (name, m), vals in grouped.items() if name == v}
@@ -544,6 +667,14 @@ def evaluate(
         ]
         if pairs:
             summary[v]["verdict_macro_f1"] = macro_f1(pairs)
+    statuses = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        statuses[r["variant"]][r["task"]] += r.get("statuses", [])
+    for v in variants:
+        pooled = [p for ps in statuses[v].values() for p in ps]
+        if pooled:
+            for m, f in POOLED.items():
+                summary[v][m] = f(pooled)
     comparisons = {}
     if "ampwm" in variants:
         for v in variants:
@@ -557,6 +688,9 @@ def evaluate(
                 diffs[m] = paired_ci(
                     [vals[t] - other[t] for t in sorted(vals.keys() & other.keys())]
                 )
+            for m, f in POOLED.items():
+                if statuses["ampwm"] and statuses[v]:
+                    diffs[m] = pooled_ci(statuses["ampwm"], statuses[v], f)
             comparisons[v] = diffs
         metrics = {m for d in comparisons.values() for m in d}
         for m in metrics:
@@ -603,24 +737,14 @@ def evaluate(
             "threshold": threshold,
             "met": None if gain is None else gain >= threshold,
         }
-    first = rows[0] if rows else None
+    reference = (
+        majority_reference(golds, sorted({r["task"] for r in rows})) if golds else None
+    )
     return {
-        "snapshot": index.snapshot.version,
-        "model": getattr(nli, "version", "lexical-nli-en/2"),
-        "generator": "extractive-v2",
-        "retriever": getattr(index, "version", "unknown"),
-        "budget": asdict(budget),
-        "k": k,
-        "repeats": repeats,
-        "variants": {
-            v: dict(VARIANTS[v], disabled=list(VARIANTS[v]["disabled"]))
-            for v in variants
-        },
         "summary": summary,
         "paired_bootstrap": comparisons,
         "targets": targets,
-        "n_tasks": len(tasks),
-        "rows": rows if first else [],
+        **({"majority_reference": reference} if reference else {}),
     }
 
 
@@ -639,6 +763,7 @@ TUNABLE = {
     "duplicate_penalty",
     "copy_penalty",
     "finding_bonus",
+    "relevance_weight",
     "min_hit_score",
     "min_topic_ratio",
     "top_m",

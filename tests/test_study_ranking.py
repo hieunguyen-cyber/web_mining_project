@@ -35,6 +35,22 @@ class TestStudyRanking(unittest.TestCase):
         self.assertEqual(study_signal(Hit(page, 1)), 0)
         self.assertEqual(study_signal(Hit(page, 1, snippet="We surveyed riders.")), 1)
 
+    def test_relevance_weight_rescales_retrieval_score(self):
+        graph = SimpleNamespace(planner=None, nodes={}, pages=[], evidence={})
+        # Close retrieval scores, as in real hit lists: a bonus decides the raw order.
+        best = Hit(SimpleNamespace(title="A", publisher="A"), 0.42, snippet="topic")
+        finding = Hit(SimpleNamespace(title="B", publisher="B"), 0.38,
+                      snippet="The study found a 12% increase.")
+
+        def first(budget):
+            return select(
+                [best, finding], "ampwm", (), graph, budget, "search", 1,
+                lambda texts: np.zeros((len(texts), 2)),
+            )[0]
+
+        self.assertIs(first(Budget()), finding)
+        self.assertIs(first(Budget(relevance_weight=1.0)), best)
+
     def test_only_enabled_for_ampwm(self):
         graph = SimpleNamespace(planner=None, nodes={}, pages=[], evidence={})
         hits = [

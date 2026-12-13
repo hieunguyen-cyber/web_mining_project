@@ -29,7 +29,7 @@ def test_gold_is_independent_and_precision_is_exact(index, task):
     bad = deepcopy(result)
     for st in bad["statements"]:
         for e in st["citations"]:
-            e["start"] += 1
+            e["end"] += 1  # the cited span now runs past the gold span
     wrong = score(bad, g)["metrics"]
     assert wrong["citation_precision"] == 0 and wrong["audit_completeness"] == 0
     # A one-character segmentation shift is not a stance error under soft matching.
@@ -55,7 +55,9 @@ def test_no_credit_for_wrong_passage_offsets(index, task):
     assert score(result, gold)["metrics"]["recall_at_k"] == 0
 
 
-def test_supported_summary_is_flagged_when_gold_contains_a_real_refutation(index, task):
+def test_supported_summary_is_one_sided_when_gold_contains_a_real_refutation(
+    index, task
+):
     result = run(task, index)
     first = next(row for row in result["statements"] if row["status"] == "supported")
     edges = [
@@ -79,7 +81,9 @@ def test_supported_summary_is_flagged_when_gold_contains_a_real_refutation(index
         }
     )
     metrics = score(result, {"edges": edges})["metrics"]
-    assert metrics["unsupported_claim_rate"] > 0
+    # m2: the omission is one-sidedness, not a lack of support for what was cited.
+    assert metrics["one_sided_rate"] > 0
+    assert metrics["unsupported_claim_rate"] == 0
 
 
 def test_true_budget_matching_and_paired_unit(index, task):

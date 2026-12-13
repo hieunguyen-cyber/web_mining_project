@@ -171,3 +171,75 @@ Recorded in the order they were made. None was motivated by a test-split result.
     lenses with an evidence page among the first k pages read, whatever stance the
     graph gave it (the proposal's per-perspective recall). It does not change any
     other metric.
+14. **Metric revision m2 (after the Perspectrum test run; every policy scored the
+    same way).** A read-only audit of `ampwm/evaluation.py` against the proposal's
+    measurements found defects that do not depend on which policy wins. The fixes
+    below were written down here before any run was rescored. They change scoring
+    only: no policy, configuration, corpus or gold file changes, and every saved run
+    is rescored as it is (`scripts/rescore.py`, output in `results/v2/<name>-m2/`).
+    The original `results/v2/<name>/` files stay as they were.
+    - *Claim mapping.* A statement is matched to the gold claim with the same
+      normalised text, otherwise to the gold claim with the highest content-term
+      Jaccard (`common.overlap`; ties by text; none when the overlap is 0). This
+      replaces, for open research tasks, the mapping by the gold claim whose evidence
+      the statement's own citations hit most, which used the citations being scored
+      to pick the claim they are scored against. It also scores statements that
+      split a verification claim into parts (2 Perspectrum test tasks were unscored).
+    - *Strict span match.* A citation matches a gold edge strictly when the claim,
+      URL and stance agree and the cited span lies inside the gold span. Exact offset
+      identity could not match when gold units are paragraphs (Perspectrum) and
+      citations are sentences. Used by `citation_precision` and `stance_f1`, which
+      are now computed like their soft versions (per citation; recall per gold edge).
+      The soft rule is unchanged.
+    - *Unsupported assessments.* An assessment is unsupported when its verified
+      citations lack a stance the assessment needs. Asserting *supported* or
+      *refuted* while gold also holds the opposite stance is no longer counted here;
+      it is reported as `one_sided_rate`. Abstentions are reported by the existing
+      `abstention_rate`.
+    - *Class imbalance.* `status_balanced_accuracy` and `grounded_balanced_accuracy`
+      (mean over gold status classes of the per-class rate) and `status_macro_f1`
+      are added, pooled over all scored statements of a policy, with a paired task
+      bootstrap for AMP-WM minus each variant. A `majority` reference row gives the
+      scores of always answering the most frequent gold status.
+    - *Stance-aware coverage.* `aspect_coverage_stance`: a lens counts when a
+      citation hits one of its rubric pages with a stance the gold edges give that
+      page. Reported next to `aspect_coverage`, which is unchanged.
+    - *Audit completeness* is checked against the snapshot text
+      (`page.text[start:end] == quote`) instead of against the graph node the
+      quote was copied from.
+    The primary metrics (aspect coverage, unsupported claim rate, grounded accuracy)
+    and the success thresholds keep their roles. Where a definition changed, both
+    values are reported.
+
+15. **Perspectrum v0.5: relevance scaling in page selection and NLI candidate depth
+    (exploratory; the Perspectrum test split was already seen in deviation 13).**
+    A dev diagnosis after m2 found two causes of low scores.
+    - *Page selection.* AMP-WM's `select()` adds bonuses and penalties of 0.1–0.3
+      to a raw retrieval score that varies by about 0.05 within a hit list, so the
+      bonuses set the order alone. AMP-WM's queries returned more evidence pages than
+      the baselines' (top-k hits 0.59 evidence), but the pages it read were 0.36
+      evidence (STORM 0.43). New coefficient `relevance_weight`: when above 0, the
+      retrieval score is min-max scaled within the hit list and multiplied by it.
+      0 keeps the old rule, so earlier runs replay unchanged. Baselines do not call
+      `select()`.
+    - *NLI candidate depth.* `top_m`, shared by every policy, sends only the 8
+      sentences most similar to a claim to NLI. On dev this left about half of the
+      gold lenses on read pages without a citation.
+    Grid, chosen on Perspectrum dev only, AMP-WM only, before any new test run:
+    `top_m` ∈ {16, 24, 32} × `relevance_weight` ∈ {1, 2, 4}, other coefficients as
+    in `configs/perspectrum.json`. Selection by the preregistered objective (mean of
+    aspect coverage and grounded accuracy, minus 0.1 × calls / budget). The chosen
+    `top_m` applies to every policy. The test split is then run once with all
+    variants, and every result is labelled exploratory.
+    *Chosen (dev, before the test run):* `top_m` 32, `relevance_weight` 1
+    (`configs/perspectrum-v05.json`; objective 0.497, next best 0.488 and 0.485 at
+    `top_m` 32, then ≤0.463 at 24 and ≤0.402 at 16). The choice lies on the edge of
+    the grid. Dev also shows that a larger `top_m` lowers `status_balanced_accuracy`
+    (0.399 at 16, 0.322 at 24, 0.296 at 32; majority answer 0.333): more candidate
+    sentences give more claims both stances, and so more *disputed* answers, the
+    majority gold class. Part of the grounded-accuracy gain is therefore
+    majority-class drift. Both balanced metrics are reported next to it.
+    *Fixture v2 check (dev, after the Perspectrum test run):* on fixture dev,
+    AMP-WM's objective falls from 0.620 to 0.520 with `relevance_weight` 1 and to
+    0.578 with `top_m` 32. The fixture and FEVER configurations are therefore left
+    unchanged.

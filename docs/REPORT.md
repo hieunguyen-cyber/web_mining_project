@@ -17,6 +17,7 @@ Hai vòng cải thiện thăm dò sửa bộ stance dùng chung cho mọi chính
 
 - **v0.3** ([mục riêng](#vòng-cải-thiện-v03-thăm-dò)) thêm hai luật stance. FEVER score của AMP-WM tăng từ 0,413 lên 0,523; AVeriTeC giảm nhẹ; fixture không đổi.
 - **v0.4** ([mục riêng](#vòng-cải-thiện-v04-thăm-dò)) thay mô hình NLI bằng checkpoint huấn luyện thêm trên FEVER-NLI và giữ hai luật v0.3. FEVER score của AMP-WM tăng lên 0,670, verdict đúng lên 0,740. AVeriTeC vẫn gần mức ngẫu nhiên. Trên cả hai benchmark, AMP-WM không khác có ý nghĩa so với baseline nào.
+- **Perspectrum v0.5** ([mục riêng](#perspectrum-v05-sửa-bước-chọn-trang-và-độ-sâu-nli-thăm-dò)) sửa hai nguyên nhân gốc của điểm thấp: bước chọn trang của AMP-WM bỏ qua độ liên quan, và chỉ 8 câu mỗi claim được đưa sang NLI. Trên test, độ phủ của AMP-WM tăng từ 0,473 lên 0,644 và grounded accuracy từ 0,234 lên 0,418, ngang baseline nhưng chưa hơn.
 - **Chẩn đoán AVeriTeC** ([mục riêng](#chẩn-đoán-averitec-trên-tập-tune-thăm-dò)), làm trên một tập tune từ split train. Ngay cả với bằng chứng gold hoàn hảo, NLI chỉ đạt 0,30–0,40 verdict đúng, nên nút thắt là bước kết luận chứ không phải truy xuất. Luật v0.3 bị tắt cho AVeriTeC.
 
 AMP-WM có độ chính xác có căn cứ (grounded accuracy) cao nhất trong sáu chính sách (0,828), nhưng chênh lệch so với STORM (0,827) gần bằng 0. Ưu thế rõ nhất nằm ở task kiểm chứng (0,767 so với 0,743 của multiquery và 0,717 của STORM). Ở task nghiên cứu mở, multiquery phủ nhiều góc nhìn hơn và STORM có kết luận có căn cứ hơn.
@@ -85,6 +86,116 @@ Cùng cấu hình, chỉ thay trần lượt tìm (số trang = 2 × số lượ
 | Confidence | 0,215 | 0,288 | 0,317 | 0,433 | 0,521 | 0,391 | 0,778 |
 
 AUBC độ phủ của AMP-WM (0,603) cao hơn hybrid (0,534), nên phần AUBC của H4 đạt theo tiêu chí đã đăng ký. Tuy vậy AMP-WM chỉ dẫn đầu ở ngân sách rất thấp (1–2 lượt). Từ 5 lượt trở lên đường cong gần như phẳng (0,690 → 0,706) trong khi multiquery và STORM vẫn tăng; ở 8 lượt AMP-WM xếp sau cả hybrid. Điều này khớp với ablation luật dừng: AMP-WM dừng trước khi dùng hết ngân sách, nên ngân sách lớn không được tận dụng.
+
+## Sửa metric (m2) và ablation
+
+Một lượt kiểm tra code đánh giá tìm ra các lỗi không phụ thuộc chính sách nào thắng. Định nghĩa sửa được ghi trước khi chấm lại ([sai lệch 14](PREREGISTRATION.md#deviations-after-freezing)). Chỉ cách chấm thay đổi: các lượt chạy đã lưu được chấm lại nguyên vẹn bằng [scripts/rescore.py](../scripts/rescore.py), không chạy lại chính sách nào, và mọi chính sách được chấm như nhau. Kết quả gốc trong `results/v2/<tên>/` giữ nguyên; kết quả mới nằm trong `results/v2/<tên>-m2/`.
+
+| Lỗi | Sửa |
+|---|---|
+| Câu trả lời của task nghiên cứu được gán vào claim gold mà chính các trích dẫn của nó trúng nhiều nhất, tức dùng thứ đang chấm để chọn đáp án | Gán theo nội dung câu: trùng văn bản, nếu không thì claim gold có Jaccard từ nội dung cao nhất |
+| Bản nghiêm của precision trích dẫn và stance F1 đòi trùng offset tuyệt đối, nên trên Perspectrum (gold là cả đoạn, trích dẫn là câu) gần như bằng 0 | Khớp nghiêm khi đoạn trích nằm trong span gold cùng claim, URL và stance |
+| Tỷ lệ thiếu căn cứ tính cả lỗi "chỉ nêu một phía" (kết luận *supported* khi gold có cả phản bác), nên trên Perspectrum nó gần như là tỷ lệ sai nhãn | Tách thành `one_sided_rate` riêng |
+| 82,6% claim Perspectrum test có nhãn *disputed*: luôn trả lời *disputed* đạt status accuracy 0,826 | Thêm độ chính xác cân bằng lớp, macro-F1 và dòng tham chiếu nhãn đa số |
+| Độ phủ không xét stance | Thêm `aspect_coverage_stance` |
+| `audit_completeness` so trích dẫn với chính nút nó được chép từ, nên luôn bằng 1 | So với văn bản snapshot |
+
+**Kết quả m2, ba chỉ số chính** (AMP-WM trừ baseline mạnh nhất; CI95 bootstrap ghép cặp):
+
+| Bộ dữ liệu | Độ phủ góc nhìn | Grounded accuracy | Tỷ lệ thiếu căn cứ |
+|---|---|---|---|
+| Perspectrum test (184) | 0,473; STORM 0,512 (−0,040 [−0,062; −0,017]) | 0,234; hybrid 0,288 (−0,054 [−0,109; 0,000]) | 0,483; STORM 0,416 (+0,062 [+0,006; +0,113]) |
+| Fixture v2 test (48) | 0,560; multiquery 0,579 (−0,019 [−0,119; +0,081]) | **0,772**; STORM 0,752 (+0,025 [−0,030; +0,079]); multiquery 0,695 (+0,076, p Holm = 0,029) | 0,089; multiquery 0,054 (+0,034 [−0,022; +0,094]) |
+| FEVER v4 (300) | — | 0,685; confidence 0,681 (+0,003) | 0,178; confidence 0,184 |
+
+- Trên Perspectrum, sau khi sửa, các metric từng hỏng có giá trị đọc được (precision trích dẫn 0,004 → 0,528; stance F1 0,001 → 0,288), nhưng thứ hạng không đổi: AMP-WM xếp sau STORM, hybrid, multiquery và GraphRAG-style ở độ phủ và grounded accuracy. Status accuracy cân bằng lớp của mọi chính sách (0,38–0,45) chỉ nhỉnh hơn mức 0,333 của nhãn đa số.
+- Trên fixture, cách gán claim mới làm grounded accuracy của mọi chính sách giảm (AMP-WM 0,828 → 0,772, multiquery 0,790 → 0,695, STORM 0,827 → 0,752). AMP-WM giảm ít nhất nên cao nhất, và hơn multiquery, hybrid, GraphRAG-style có ý nghĩa sau Holm; chênh lệch với STORM không có ý nghĩa.
+- Không giả thuyết H1, H2 nào đạt ở cả hai bộ.
+
+**Ablation m2** (biến thể trừ AMP-WM đầy đủ; ** p Holm < 0,05 trên 7 ablation, * p < 0,05 chưa hiệu chỉnh; [bảng đầy đủ](../results/v2/ablation-m2.json)):
+
+| Bỏ thành phần | Perspectrum: độ phủ / độ phủ có stance / recall góc nhìn | Fixture: độ phủ / grounded / false corroboration | FEVER: FEVER score / trang đọc |
+|---|---|---|---|
+| Planner | +0,005 / −0,001 / +0,016 | −0,060 / −0,023 / 0 | −0,013 / +0,03 |
+| Phản hồi từ đồ thị | **+0,041\*\*** / +0,023\* / **+0,089\*\*** | −0,065 / −0,026 / 0 | −0,027 / **+2,67\*\*** |
+| Phụ thuộc nguồn | 0 / 0 / 0 | 0 / 0 / **+0,295\*\*** | 0 / 0 |
+| Tìm phản chứng | −0,001 / +0,002 / 0 | **−0,137\*\*** / −0,010 / 0 | −0,013 / **−0,70\*\*** |
+| Luật dừng | 0 / 0 / 0 | +0,017 / −0,004 / 0 | −0,030 / **+1,61\*\*** |
+| Planner + phản hồi | +0,016 / +0,012 / −0,007 | **−0,252\*\*** / **−0,164\*\*** / 0 | −0,017 / **+0,36\*\*** |
+| Phụ thuộc nguồn + phản chứng | −0,001 / +0,002 / 0 | **−0,137\*\*** / −0,010 / **+0,560\*\*** | −0,013 / **−0,70\*\*** |
+
+- **Phụ thuộc nguồn** là đóng góp rõ nhất và ổn định nhất: bỏ nó làm false corroboration trên fixture tăng từ 0 lên 0,295 (0,560 khi bỏ cùng tìm phản chứng). Trên Perspectrum và FEVER, nó không có tác dụng vì kho không có bản sao hay nguồn dẫn lại.
+- **Tìm phản chứng** đóng góp lớn nhất cho độ phủ trên fixture (−0,137 khi bỏ).
+- **Planner và phản hồi** bổ trợ nhau trên fixture: bỏ riêng từng cái mất khoảng 0,06 độ phủ (không có ý nghĩa sau Holm), bỏ cả hai mất 0,252 độ phủ và 0,164 grounded.
+- **Phản hồi từ đồ thị gây hại trên Perspectrum**: bỏ nó làm độ phủ tăng 0,041 và recall góc nhìn tăng 0,089, đưa AMP-WM lên ngang STORM. Đây là nguyên nhân chính khiến AMP-WM thua baseline trên benchmark này.
+- **Luật dừng** chủ yếu tiết kiệm chi phí: trên FEVER, bỏ nó tăng 1,6 trang đọc mỗi claim mà không cải thiện chất lượng. Trên Perspectrum, luật này không bao giờ kích hoạt.
+
+## Perspectrum v0.5: sửa bước chọn trang và độ sâu NLI (thăm dò)
+
+Tập test Perspectrum đã được xem ở [sai lệch 13](PREREGISTRATION.md#deviations-after-freezing), nên mọi số trong mục này là **thăm dò**. Lưới tham số và quy tắc chọn được ghi trước khi chạy test ([sai lệch 15](PREREGISTRATION.md#deviations-after-freezing)).
+
+**Hai nguyên nhân gốc** (chẩn đoán trên dev, trong `results/v2/perspectrum-dev-diag-*`):
+
+1. **Bước chọn trang của AMP-WM bỏ qua độ liên quan.** `select()` cộng các khoản thưởng và phạt 0,1–0,3 vào điểm truy xuất thô. Điểm này chỉ chênh khoảng 0,05 trong một danh sách kết quả, nên các khoản thưởng tự quyết định thứ tự. Truy vấn của AMP-WM tìm ra nhiều trang bằng chứng hơn baseline (59% trong top-k), nhưng trang nó thực sự đọc chỉ 36% là bằng chứng (STORM 43%). *Sửa:* hệ số `relevance_weight`. Khi lớn hơn 0, điểm truy xuất được chuẩn hoá min-max trong danh sách rồi nhân với hệ số, nên cùng thang 0–1 với các khoản thưởng. Mặc định là 0, nên các lượt chạy cũ phát lại y nguyên. Baseline không gọi `select()`.
+2. **Chỉ 8 câu mỗi claim được đưa sang NLI** (`top_m`, dùng chung cho mọi chính sách). Trang đã đọc phủ khoảng 80% góc nhìn gold, nhưng trang được trích dẫn chỉ phủ khoảng 50%. *Sửa:* tăng `top_m`; giá trị mới áp cho mọi chính sách.
+
+**Chọn trên dev** (chỉ AMP-WM; mục tiêu = trung bình độ phủ và grounded accuracy − 0,1 × lượt tìm / ngân sách):
+
+| `top_m` | `relevance_weight` 1 | 2 | 4 | Status accuracy cân bằng (rw = 1) |
+|---|---:|---:|---:|---:|
+| 8 (cũ, rw = 0) | 0,277 | | | 0,402 |
+| 16 | 0,402 | 0,399 | 0,398 | 0,399 |
+| 24 | 0,456 | 0,455 | 0,463 | 0,322 |
+| 32 | **0,497** | 0,488 | 0,485 | 0,296 |
+
+Cấu hình chọn là `top_m` 32, `relevance_weight` 1 ([configs/perspectrum-v05.json](../configs/perspectrum-v05.json)). Giá trị này nằm ở biên lưới. Mục tiêu vẫn tăng theo `top_m`, nhưng status accuracy cân bằng giảm xuống dưới mức nhãn đa số (0,333). Lý do: càng nhiều câu ứng viên thì càng nhiều claim có cả hai stance, nên càng nhiều kết luận *disputed*, vốn là nhãn gold đa số. Vì vậy một phần mức tăng grounded accuracy là trôi về nhãn đa số.
+
+**Kết quả test** (184 task, chạy một lần với mọi biến thể; [comparison.md](../results/v2/perspectrum-test-v05/comparison.md)):
+
+| Chính sách | Độ phủ | Độ phủ có stance | Recall góc nhìn | Grounded | Grounded cân bằng | Thiếu căn cứ |
+|---|---:|---:|---:|---:|---:|---:|
+| AMP-WM m2 (cũ) | 0,473 | 0,364 | 0,688 | 0,234 | 0,256 | 0,483 |
+| **AMP-WM v0.5** | **0,644** | **0,518** | **0,779** | **0,418** | 0,235 | 0,464 |
+| Hybrid | 0,661 | 0,531 | 0,781 | 0,435 | 0,213 | 0,470 |
+| Multiquery | 0,658 | 0,527 | 0,787 | 0,429 | 0,239 | 0,456 |
+| STORM | 0,656 | 0,522 | 0,777 | 0,413 | 0,217 | 0,475 |
+| GraphRAG-style | 0,660 | 0,531 | 0,779 | 0,429 | 0,211 | 0,473 |
+| Confidence | 0,424 | 0,341 | 0,491 | 0,185 | 0,293 | 0,549 |
+
+- **Điểm tuyệt đối tăng mạnh:**
+  - Độ phủ của AMP-WM tăng từ 0,473 lên 0,644 (+0,17).
+  - Độ phủ có stance tăng từ 0,364 lên 0,518.
+  - Grounded accuracy tăng từ 0,234 lên 0,418.
+  - Recall góc nhìn tăng từ 0,688 lên 0,779, ngang baseline. Điều này cho thấy bước chọn trang đã hết bỏ sót trang liên quan.
+- **So sánh tương đối:** AMP-WM ngang baseline, không hơn.
+  - Độ phủ thấp hơn hybrid và GraphRAG-style 0,016 (CI95 [−0,030; −0,004], p Holm = 0,041).
+  - Độ phủ thấp hơn multiquery 0,014 (p Holm = 0,061) và STORM 0,011 (không có ý nghĩa).
+  - Grounded accuracy và tỷ lệ thiếu căn cứ: không khác biệt nào có ý nghĩa (grounded so với STORM +0,005).
+  - H1 (+0,10 độ phủ) và H2 (−15% thiếu căn cứ) không đạt.
+- **Grounded accuracy cân bằng lớp của mọi chính sách giảm** (AMP-WM 0,256 → 0,235). Mức tăng grounded nằm chủ yếu ở nhãn *disputed*. Muốn kết luận đúng các nhãn thiểu số cần sửa luật status, chưa làm ở đây.
+
+**Ablation v0.5** (biến thể trừ AMP-WM đầy đủ; ** p Holm < 0,05, * p < 0,05 chưa hiệu chỉnh; [ablation-v05.json](../results/v2/ablation-v05.json)):
+
+| Bỏ thành phần | Độ phủ | Độ phủ có stance | Recall góc nhìn | Grounded | Lượt tìm | Trang đọc |
+|---|---:|---:|---:|---:|---:|---:|
+| Planner | +0,003 | +0,006 | +0,001 | +0,011 | **−0,85\*\*** | **−1,63\*\*** |
+| Phản hồi từ đồ thị | +0,011 | +0,004 | −0,002 | −0,005 | −0,02 | −0,07 |
+| Phụ thuộc nguồn | 0 | 0 | 0 | 0 | 0 | 0 |
+| Tìm phản chứng | −0,007 | −0,007 | −0,011\* | 0 | **−0,12\*\*** | **−0,23\*\*** |
+| Luật dừng | 0 | 0 | 0 | 0 | +0,04\* | +0,05 |
+| Planner + phản hồi | **−0,052\*\*** | **−0,034\*\*** | **−0,086\*\*** | −0,033 | **−3,13\*\*** | **−6,11\*\*** |
+| Phụ thuộc nguồn + phản chứng | −0,007 | −0,007 | −0,011\* | 0 | **−0,12\*\*** | **−0,23\*\*** |
+
+- **Phản hồi từ đồ thị không còn gây hại.** Trước khi sửa, bỏ nó làm độ phủ tăng 0,041 và recall góc nhìn tăng 0,089. Giờ chênh lệch còn +0,011 và −0,002, đều không có ý nghĩa. Điều này xác nhận lỗi nằm ở thang điểm của `select()`, chứ không phải ở ý tưởng dùng phản hồi.
+- **Planner không cải thiện chất lượng nhưng tốn thêm** 0,85 lượt tìm và 1,6 trang mỗi claim. Lens của planner chung chung (kinh tế, địa lý, an toàn) và không khớp với cụm luận điểm tranh luận.
+- **Bỏ cả planner và phản hồi** làm mất 0,052 độ phủ và 0,086 recall góc nhìn. Tuy nhiên biến thể này chỉ dùng một nửa ngân sách (5,6 so với 11,7 trang), nên đây là so sánh không cùng chi phí.
+- **Phụ thuộc nguồn và luật dừng không có tác dụng trên Perspectrum**, như ở m2: kho không có bản sao, và ngân sách hết trước khi luật dừng kích hoạt.
+
+**Fixture v2 không đổi cấu hình.** Trên dev của fixture (24 task, chỉ AMP-WM):
+- `relevance_weight` 1 làm mục tiêu giảm từ 0,620 xuống 0,520.
+- `top_m` 32 làm mục tiêu giảm xuống 0,578.
+
+Các khoản thưởng trong `select()` được tinh chỉnh trên fixture. Ở đó chúng khớp với mẫu câu của bộ sinh dữ liệu, nhưng không chuyển được sang văn bản tranh luận thật. Fixture và FEVER giữ cấu hình cũ, và kết quả m2 của chúng ở mục trên không đổi. Cấu hình tốt nhất khác nhau theo bộ dữ liệu, nên mỗi bộ cần tham số riêng chọn trên dev.
 
 ## Bộ stance
 
